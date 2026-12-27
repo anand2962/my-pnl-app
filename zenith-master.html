@@ -6,31 +6,37 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Z8 Master" />
-  <meta id="themeColorMeta" name="theme-color" content="#f4f6f9" />
+  <meta id="themeColorMeta" name="theme-color" content="#eeede8" />
   <link id="appleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favIcon" rel="icon" type="image/png" href="" />
-  <title>ZENITH-8 PRO — Master Quant Terminal</title>
+  <title>ZENITH-8 PRO — Hardware Quant Instrument</title>
   <script>
+    // Precision Hardware Z8 Ceramic/Graphite Vector Icon (512x512)
     (function() {
       try {
         var c = document.createElement("canvas");
         c.width = 512; c.height = 512;
         var ctx = c.getContext("2d");
-        var g = ctx.createLinearGradient(0, 0, 512, 512);
-        g.addColorStop(0, "#0f172a"); g.addColorStop(0.55, "#1e3a8a"); g.addColorStop(1, "#2563eb");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
-        ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(420, 90, 210, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = "#10b981"; ctx.lineWidth = 22; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.fillStyle = "#181a1f"; ctx.fillRect(0, 0, 512, 512);
+        // Subtle machined bezel
+        ctx.strokeStyle = "#2d313a"; ctx.lineWidth = 10;
+        ctx.strokeRect(20, 20, 472, 472);
+        // Orange hardware LED dot
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath(); ctx.arc(432, 76, 18, 0, Math.PI * 2); ctx.fill();
+        // Green equity trace
+        ctx.strokeStyle = "#10b981"; ctx.lineWidth = 20; ctx.lineCap = "round"; ctx.lineJoin = "round";
         ctx.beginPath();
-        ctx.moveTo(64, 388); ctx.lineTo(170, 340); ctx.lineTo(255, 368); ctx.lineTo(355, 278); ctx.lineTo(448, 224);
+        ctx.moveTo(64, 378); ctx.lineTo(168, 336); ctx.lineTo(250, 362); ctx.lineTo(348, 272); ctx.lineTo(444, 218);
         ctx.stroke();
-        ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(448, 224, 22, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#ffffff"; ctx.font = "800 185px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("Z8", 64, 232);
-        ctx.fillStyle = "rgba(16,185,129,0.22)"; ctx.fillRect(64, 418, 210, 44);
-        ctx.fillStyle = "#6ee7b7"; ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("QUANT PRO", 86, 450);
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath(); ctx.arc(444, 218, 20, 0, Math.PI * 2); ctx.fill();
+        // Monogram
+        ctx.fillStyle = "#f5f4f0"; ctx.font = "800 178px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("Z8", 60, 224);
+        ctx.fillStyle = "#262a33"; ctx.fillRect(62, 412, 232, 46);
+        ctx.fillStyle = "#a1a8b8"; ctx.font = "700 24px ui-monospace, Menlo, monospace";
+        ctx.fillText("QUANT · INST", 82, 444);
         var url = c.toDataURL("image/png");
         document.getElementById("appleIcon").href = url;
         document.getElementById("favIcon").href = url;
@@ -39,63 +45,145 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
+    /* ================================================================
+       TACTILE INDUSTRIAL HARDWARE MINIMALISM (Porcelain White Default)
+       ================================================================ */
     :root {
-      --bg: #f4f6f9; --topbar-bg: rgba(244, 246, 249, 0.94); --card: #ffffff; --card-2: #f8fafc;
-      --hero-bg: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
-      --border: #e2e8f0; --row-border: #eef2f6; --text: #0f172a; --muted: #64748b;
-      --green: #059669; --green-bg: rgba(5, 150, 105, 0.12);
-      --red: #dc2626; --red-bg: rgba(220, 38, 38, 0.11);
-      --amber: #d97706; --amber-bg: rgba(217, 119, 6, 0.13);
-      --accent: #2563eb; --accent-bg: rgba(37, 99, 235, 0.11);
-      --purple: #7c3aed; --purple-bg: rgba(124, 58, 237, 0.12);
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --cal-empty: #f8fafc;
-      --cal-pos-1: #d1fae5; --cal-pos-1-txt: #065f46; --cal-pos-2: #6ee7b7; --cal-pos-2-txt: #064e3b; --cal-pos-3: #10b981; --cal-pos-3-txt: #ffffff;
-      --cal-neg-1: #fee2e2; --cal-neg-1-txt: #991b1b; --cal-neg-2: #fca5a5; --cal-neg-2-txt: #7f1d1d; --cal-neg-3: #ef4444; --cal-neg-3-txt: #ffffff;
+      --bg: #eeede8;
+      --topbar-bg: rgba(238, 237, 232, 0.92);
+      --card: #f8f7f3;
+      --card-2: #efeee9;
+      --well: #e5e4de;
+      --key-face: #ffffff;
+      --key-edge: #d1d0c8;
+      --key-hi: #ffffff;
+      --border: #d7d6ce;
+      --row-border: #e5e4de;
+      --text: #16181c;
+      --muted: #666970;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Hardware Signal Accents */
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.13);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.12);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.14);
+      --accent: #ea580c;        /* Braun / TE Signal Orange */
+      --accent-edge: #b93d04;
+      --accent-bg: rgba(234, 88, 12, 0.12);
+      --cobalt: #2563eb;
+      --cobalt-bg: rgba(37, 99, 235, 0.11);
+      --purple: #6d28d9;
+      --purple-bg: rgba(109, 40, 217, 0.11);
+
+      /* Tactile Molded Shadows */
+      --chassis-shadow: 0 2px 0 #d5d4cc, 0 6px 16px rgba(22, 24, 28, 0.05), inset 0 1px 0 #ffffff;
+      --well-shadow: inset 0 2px 5px rgba(22, 24, 28, 0.09), 0 1px 0 #ffffff;
+      --key-shadow: 0 3px 0 var(--key-edge), 0 4px 6px rgba(22, 24, 28, 0.06), inset 0 1px 0 var(--key-hi);
+      --key-press: 0 1px 0 var(--key-edge), inset 0 1px 2px rgba(22, 24, 28, 0.08);
+
+      /* Mechanical Keycap Calendar */
+      --cal-empty: #f0efe9;
+      --cal-pos-1: #dff7eb; --cal-pos-1-edge: #a7e3c5; --cal-pos-1-txt: #065f46;
+      --cal-pos-2: #9de8c4; --cal-pos-2-edge: #5cc998; --cal-pos-2-txt: #064e3b;
+      --cal-pos-3: #059669; --cal-pos-3-edge: #046c4e; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: #fde4e4; --cal-neg-1-edge: #f3b5b5; --cal-neg-1-txt: #991b1b;
+      --cal-neg-2: #f8b4b4; --cal-neg-2-edge: #e07a7a; --cal-neg-2-txt: #7f1d1d;
+      --cal-neg-3: #dc2626; --cal-neg-3-edge: #991b1b; --cal-neg-3-txt: #ffffff;
+      --led-off: #d7d6ce;
+      --receipt-bg: #fffefb;
     }
+
+    /* Anodized Matte Graphite Dark Mode */
     [data-theme="dark"] {
-      --bg: #0b0f19; --topbar-bg: rgba(11, 15, 25, 0.94); --card: #131a2a; --card-2: #1a2338;
-      --hero-bg: linear-gradient(145deg, #162238 0%, #101726 100%);
-      --border: #24304a; --row-border: rgba(36, 48, 74, 0.55); --text: #f1f5f9; --muted: #94a3b8;
-      --green: #10b981; --green-bg: rgba(16, 185, 129, 0.16);
-      --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.16);
-      --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.16);
-      --accent: #3b82f6; --accent-bg: rgba(59, 130, 246, 0.18);
-      --purple: #a78bfa; --purple-bg: rgba(167, 139, 250, 0.16);
-      --shadow: none;
-      --cal-empty: #161f32;
-      --cal-pos-1: rgba(16,185,129,0.18); --cal-pos-1-txt: #6ee7b7; --cal-pos-2: rgba(16,185,129,0.42); --cal-pos-2-txt: #ecfdf5; --cal-pos-3: #059669; --cal-pos-3-txt: #ffffff;
-      --cal-neg-1: rgba(239,68,68,0.18); --cal-neg-1-txt: #fca5a5; --cal-neg-2: rgba(239,68,68,0.42); --cal-neg-2-txt: #fef2f2; --cal-neg-3: #dc2626; --cal-neg-3-txt: #ffffff;
+      --bg: #131519;
+      --topbar-bg: rgba(19, 21, 25, 0.93);
+      --card: #1b1e24;
+      --card-2: #22262e;
+      --well: #101216;
+      --key-face: #262b34;
+      --key-edge: #0c0e11;
+      --key-hi: rgba(255, 255, 255, 0.07);
+      --border: #2c313b;
+      --row-border: #262a33;
+      --text: #f1f2f4;
+      --muted: #8f96a3;
+
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --accent: #f97316;
+      --accent-edge: #9a3412;
+      --accent-bg: rgba(249, 115, 22, 0.17);
+      --cobalt: #60a5fa;
+      --cobalt-bg: rgba(96, 165, 250, 0.16);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.16);
+
+      --chassis-shadow: 0 2px 0 #0a0c0f, 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --well-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04);
+      --key-shadow: 0 3px 0 #0a0c0f, 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --key-press: 0 1px 0 #0a0c0f, inset 0 1px 3px rgba(0, 0, 0, 0.45);
+
+      --cal-empty: #1e2229;
+      --cal-pos-1: #133127; --cal-pos-1-edge: #0a1f18; --cal-pos-1-txt: #6ee7b7;
+      --cal-pos-2: #12523c; --cal-pos-2-edge: #092e22; --cal-pos-2-txt: #d1fae5;
+      --cal-pos-3: #059669; --cal-pos-3-edge: #035c40; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: #371c1f; --cal-neg-1-edge: #210e10; --cal-neg-1-txt: #fca5a5;
+      --cal-neg-2: #662328; --cal-neg-2-edge: #3d1215; --cal-neg-2-txt: #fee2e2;
+      --cal-neg-3: #dc2626; --cal-neg-3-edge: #7f1d1d; --cal-neg-3-txt: #ffffff;
+      --led-off: #2c313c;
+      --receipt-bg: #171a20;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text);
-      padding-top: env(safe-area-inset-top); padding-bottom: calc(78px + env(safe-area-inset-bottom));
-      min-height: 100vh; transition: background 0.2s ease, color 0.2s ease;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(rgba(128, 128, 128, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .num { font-variant-numeric: tabular-nums; }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
     .amber { color: var(--amber); }
 
     /* Setup / Login */
     .login-wrap { min-height: 92vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .login-card { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
-    .login-card h1 { margin: 0 0 5px; font-size: 21px; }
+    .login-card {
+      width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; box-shadow: var(--chassis-shadow);
+    }
+    .login-card h1 { margin: 0 0 5px; font-size: 20px; letter-spacing: -0.4px; }
     .login-card p { margin: 0 0 16px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
-    .sec-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-bottom: 12px; }
-    .sec-box h3 { margin: 0 0 8px; font-size: 12.5px; color: var(--accent); }
-    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .sec-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: var(--well-shadow); }
+    .sec-box h3 { margin: 0 0 8px; font-size: 11.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); }
+    label { display: block; font-size: 10px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
     input, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 14px; margin-bottom: 10px; outline: none; font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--key-face); color: var(--text); font-size: 13.5px; margin-bottom: 10px; outline: none; font-family: inherit;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
     }
     input:focus, textarea:focus { border-color: var(--accent); }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 11px; background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
-    .btn:active { opacity: 0.85; }
-    .err-msg { color: var(--red); font-size: 12.5px; margin-top: 8px; text-align: center; }
+    .btn {
+      width: 100%; padding: 12px; border: 1px solid var(--accent-edge); border-radius: 10px;
+      background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 800; letter-spacing: 0.3px;
+      cursor: pointer; box-shadow: 0 3px 0 var(--accent-edge), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-edge); }
+    .err-msg { color: var(--red); font-size: 12px; margin-top: 8px; text-align: center; font-weight: 600; }
 
     /* App Shell */
     .app { max-width: 860px; margin: 0 auto; padding: 8px 13px; display: none; }
@@ -104,210 +192,360 @@
       padding: 8px 2px 10px; position: sticky; top: 0;
       background: var(--topbar-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 30;
     }
-    .topbar h2 { margin: 0; font-size: 16.5px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 6px; }
-    .pro-pill { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--accent-bg); color: var(--accent); }
-    .topbar small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-    .icon-btns { display: flex; gap: 5px; }
-    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 6px 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
-    .icon-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    /* Top 3-Way Switcher */
-    .mode-switch {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
-      padding: 4px; margin-bottom: 10px; box-shadow: var(--shadow);
+    .topbar h2 { margin: 0; font-size: 15.5px; letter-spacing: -0.2px; display: flex; align-items: center; gap: 7px; font-weight: 800; }
+    .hw-led { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); display: inline-block; flex-shrink: 0; }
+    .pro-pill {
+      font-size: 9px; font-family: var(--mono); font-weight: 800; padding: 2px 6px; border-radius: 5px;
+      background: var(--well); border: 1px solid var(--border); color: var(--accent); letter-spacing: 0.5px;
     }
-    .mode-btn { border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 8px 4px; border-radius: 9px; cursor: pointer; }
-    .mode-btn.active { background: var(--accent); color: #fff; }
-    .mode-btn.active-audit { background: #0f172a; color: #fff; }
-    [data-theme="dark"] .mode-btn.active-audit { background: var(--green); color: #0b0f19; }
+    .topbar small { display: block; font-size: 10px; font-family: var(--mono); color: var(--muted); margin-top: 2px; }
+    .icon-btns { display: flex; gap: 6px; }
+    .icon-btn {
+      background: var(--key-face); border: 1px solid var(--border); color: var(--text);
+      border-radius: 9px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+      box-shadow: var(--key-shadow); transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .icon-btn:active { transform: translateY(2px); box-shadow: var(--key-press); }
+    .icon-btn.primary {
+      background: var(--accent); border-color: var(--accent-edge); color: #fff;
+      box-shadow: 0 3px 0 var(--accent-edge), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .icon-btn.primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-edge); }
 
-    /* Controls Card */
-    .ctrl-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 11px 12px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .ctrl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
-    .ctrl-head-title { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .ctrl-toggle-btn { font-size: 11px; font-weight: 700; color: var(--accent); background: none; border: none; padding: 2px 4px; cursor: pointer; }
-    .cap-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 7px; }
-    .post-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
-    .pill-btn { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 7px 4px; border-radius: 9px; cursor: pointer; }
-    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .cost-grid-3 { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 7px; padding-top: 7px; border-top: 1px solid var(--row-border); }
-    .cost-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
-    .sel { width: 100%; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 7px 7px; font-size: 12px; font-weight: 600; outline: none; }
-    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
-    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
-    .seg-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 6px 2px; border-radius: 7px; cursor: pointer; }
-    .seg-btn.on { background: var(--green); color: #fff; }
-    .seg-btn.act { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    /* Tactile 3-Way Hardware Rocker Switch */
+    .mode-switch {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--well); border: 1px solid var(--border); border-radius: 13px;
+      padding: 5px; margin-bottom: 11px; box-shadow: var(--well-shadow);
+    }
+    .mode-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 11px; font-family: var(--mono); font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
+      padding: 8px 4px; border-radius: 9px; cursor: pointer; transition: all 0.12s ease;
+    }
+    .mode-btn.active {
+      background: var(--key-face); color: var(--text); border-color: var(--border);
+      box-shadow: var(--key-shadow);
+    }
+    .mode-btn.active-audit {
+      background: var(--accent); color: #fff; border-color: var(--accent-edge);
+      box-shadow: 0 3px 0 var(--accent-edge), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
 
-    .range-bar { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--row-border); scrollbar-width: none; }
+    /* Hardware Controls Deck */
+    .ctrl-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 11px 12px; margin-bottom: 11px; box-shadow: var(--chassis-shadow);
+    }
+    .ctrl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .ctrl-head-title { font-size: 10px; font-family: var(--mono); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .ctrl-toggle-btn {
+      font-size: 10.5px; font-family: var(--mono); font-weight: 800; color: var(--accent);
+      background: var(--well); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer;
+    }
+    .cap-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
+    .post-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--key-face); color: var(--muted);
+      font-size: 11px; font-family: var(--mono); font-weight: 800; padding: 7px 3px; border-radius: 8px;
+      cursor: pointer; box-shadow: var(--key-shadow); transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .pill-btn:active { transform: translateY(2px); box-shadow: var(--key-press); }
+    .pill-btn.active {
+      background: var(--accent); border-color: var(--accent-edge); color: #fff;
+      box-shadow: 0 2px 0 var(--accent-edge), inset 0 1px 0 rgba(255,255,255,0.28);
+      transform: translateY(1px);
+    }
+    .cost-grid-3 { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 7px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .cost-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .sel {
+      width: 100%; background: var(--key-face); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 7px 7px; font-size: 11.5px; font-family: var(--mono); font-weight: 700; outline: none;
+      box-shadow: 0 2px 0 var(--key-edge), inset 0 1px 0 var(--key-hi);
+    }
+    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; background: var(--well); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 3px; box-shadow: var(--well-shadow); }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--well); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 3px; box-shadow: var(--well-shadow); }
+    .seg-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 10.5px; font-family: var(--mono); font-weight: 800; padding: 5px 2px; border-radius: 6px; cursor: pointer;
+    }
+    .seg-btn.on { background: var(--green); color: #fff; box-shadow: 0 2px 0 #046c4e, inset 0 1px 0 rgba(255,255,255,0.25); }
+    .seg-btn.act { background: var(--key-face); color: var(--text); border-color: var(--border); box-shadow: 0 2px 0 var(--key-edge); }
+
+    .range-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 1px 4px; margin-top: 8px; border-top: 1px dashed var(--border); scrollbar-width: none; }
     .range-bar::-webkit-scrollbar { display: none; }
-    .rng-pill { flex-shrink: 0; border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
-    .rng-pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .rng-pill {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--key-face); color: var(--muted);
+      font-size: 10.5px; font-family: var(--mono); font-weight: 800; padding: 5px 10px; border-radius: 7px;
+      cursor: pointer; box-shadow: 0 2px 0 var(--key-edge);
+    }
+    .rng-pill:active { transform: translateY(1px); box-shadow: var(--key-press); }
+    .rng-pill.active { background: var(--text); color: var(--bg); border-color: var(--text); box-shadow: none; transform: translateY(1px); }
     .custom-dates { display: none; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
     .custom-dates input { margin-bottom: 0; padding: 6px 8px; font-size: 12px; }
 
-    /* Bottom Tab Bar */
+    /* Hardware Dock Bottom Navigation */
     .tabbar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--topbar-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 6px 5px calc(6px + env(safe-area-inset-bottom)); z-index: 40;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+      padding: 7px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 40;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
     }
-    .tab-btn { border: none; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; padding: 4px 2px; border-radius: 10px; cursor: pointer; }
-    .tab-btn .ti { font-size: 16px; line-height: 1.1; }
-    .tab-btn.active { color: var(--accent); background: var(--accent-bg); }
+    .tab-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 9.5px; font-family: var(--mono); font-weight: 800; text-transform: uppercase;
+      padding: 5px 2px; border-radius: 9px; cursor: pointer; transition: all 0.1s ease;
+    }
+    .tab-btn .ti { font-size: 15px; line-height: 1.1; }
+    .tab-btn.active {
+      color: var(--accent); background: var(--key-face); border-color: var(--border);
+      box-shadow: var(--key-shadow);
+    }
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
+    .tab-pane.active { display: block; animation: panelIn 0.18s ease-out; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero, Cards, KPIs */
-    .hero { background: var(--hero-bg); border: 1px solid var(--border); border-radius: 18px; padding: 15px 16px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    /* Recessed Kinetic Hero Display */
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 17px;
+      padding: 13px; margin-bottom: 11px; box-shadow: var(--chassis-shadow);
+    }
+    .hero-screen {
+      background: var(--well); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px; box-shadow: var(--well-shadow); position: relative; overflow: hidden;
+    }
+    .hero-screen::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 45%);
+    }
+    [data-theme="dark"] .hero-screen::after {
+      background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 45%);
+    }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .hero-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-    .hero-tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); color: var(--accent); white-space: nowrap; }
-    .hero-val { font-size: 31px; font-weight: 800; margin: 5px 0 7px; letter-spacing: -0.7px; }
-    .hero-strip { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--row-border); }
-    .hero-sub { display: flex; gap: 11px; flex-wrap: wrap; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .hero-label { font-size: 10px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+    .hero-tag {
+      font-size: 9.5px; font-family: var(--mono); font-weight: 800; padding: 3px 7px; border-radius: 6px;
+      background: var(--card); border: 1px solid var(--border); color: var(--accent); white-space: nowrap;
+    }
+    .hero-val { font-size: 32px; font-weight: 800; margin: 7px 0 8px; letter-spacing: -1px; line-height: 1.05; }
+    .hero-strip {
+      display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted);
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--border);
+    }
+    .hero-sub { display: flex; gap: 11px; flex-wrap: wrap; font-size: 10.5px; font-family: var(--mono); color: var(--muted); font-weight: 700; }
 
-    .ks-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .ks-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-    .ks-bar-bg { width: 100%; height: 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
-    .ks-bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+    /* Segmented Hardware LED Meter */
+    .led-strip {
+      display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px;
+      background: var(--well); border: 1px solid var(--border); border-radius: 7px;
+      padding: 4px; box-shadow: var(--well-shadow); margin: 7px 0;
+    }
+    .led-strip.mini { grid-template-columns: repeat(10, 1fr); margin: 6px 0 4px; padding: 3px; }
+    .led-seg { height: 9px; border-radius: 2px; background: var(--led-off); transition: background 0.2s ease, box-shadow 0.2s ease; }
+    .led-strip.mini .led-seg { height: 6px; }
+    .led-seg.g { background: var(--green); box-shadow: 0 0 6px rgba(16,185,129,0.5); }
+    .led-seg.y { background: var(--amber); box-shadow: 0 0 6px rgba(245,158,11,0.5); }
+    .led-seg.r { background: var(--red); box-shadow: 0 0 6px rgba(220,38,38,0.55); }
+
+    .ks-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 12px 14px; margin-bottom: 11px; box-shadow: var(--chassis-shadow);
+    }
+    .ks-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-family: var(--mono); font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
     .ks-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; box-shadow: var(--shadow); }
-    .kpi-label { font-size: 10.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
-    .kpi-val { font-size: 17px; font-weight: 800; }
-    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+    /* Instrument KPI Tiles */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 11px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 12px; box-shadow: var(--chassis-shadow);
+    }
+    .kpi-label { font-size: 9.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    .kpi-val { font-size: 16.5px; font-weight: 800; }
+    .kpi-sub { font-size: 10px; color: var(--muted); margin-top: 3px; }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .card-title { font-size: 13.5px; font-weight: 700; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .card-title span { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .chart-box { position: relative; height: 210px; width: 100%; }
-    .chart-box-sm { position: relative; height: 145px; width: 100%; }
+    /* Molded Chassis Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 11px; box-shadow: var(--chassis-shadow);
+    }
+    .card-title {
+      font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800;
+      margin: 0 0 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+    }
+    .card-title span { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0; }
+    .chart-box { position: relative; height: 205px; width: 100%; background: var(--well); border: 1px solid var(--border); border-radius: 11px; padding: 8px 6px 4px; box-shadow: var(--well-shadow); }
+    .chart-box-sm { position: relative; height: 145px; width: 100%; background: var(--well); border: 1px solid var(--border); border-radius: 11px; padding: 8px 6px 4px; box-shadow: var(--well-shadow); }
 
     .audit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .audit-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; }
-    .audit-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
-    .audit-val { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+    .audit-item { background: var(--well); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; box-shadow: var(--well-shadow); }
+    .audit-lbl { font-size: 9.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; }
+    .audit-val { font-size: 14.5px; font-weight: 800; margin-top: 3px; }
 
-    /* ===== BT vs FT GO-LIVE AUDIT STYLES ===== */
+    /* ===== BT vs FT GO-LIVE HARDWARE COCKPIT ===== */
     .verdict-banner {
-      border-radius: 18px; padding: 15px 16px; margin-bottom: 10px; border: 1.5px solid var(--border);
-      background: var(--card); box-shadow: var(--shadow);
+      border-radius: 17px; padding: 14px 15px; margin-bottom: 11px; border: 1.5px solid var(--border);
+      background: var(--card); box-shadow: var(--chassis-shadow);
     }
-    .verdict-banner.v-green { border-color: var(--green); background: linear-gradient(145deg, var(--card) 0%, var(--green-bg) 100%); }
-    .verdict-banner.v-yellow { border-color: var(--amber); background: linear-gradient(145deg, var(--card) 0%, var(--amber-bg) 100%); }
-    .verdict-banner.v-red { border-color: var(--red); background: linear-gradient(145deg, var(--card) 0%, var(--red-bg) 100%); }
+    .verdict-banner.v-green { border-color: var(--green); }
+    .verdict-banner.v-yellow { border-color: var(--amber); }
+    .verdict-banner.v-red { border-color: var(--red); }
     .v-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .v-title { font-size: 17px; font-weight: 800; }
-    .v-pill { font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.4px; }
-    .vp-green { background: var(--green); color: #fff; }
-    .vp-yellow { background: var(--amber); color: #fff; }
-    .vp-red { background: var(--red); color: #fff; }
+    .v-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; }
+    .v-pill { font-size: 10px; font-family: var(--mono); font-weight: 800; padding: 4px 9px; border-radius: 6px; letter-spacing: 0.5px; white-space: nowrap; }
+    .vp-green { background: var(--green); color: #fff; box-shadow: 0 2px 0 #046c4e; }
+    .vp-yellow { background: var(--amber); color: #fff; box-shadow: 0 2px 0 #92400e; }
+    .vp-red { background: var(--red); color: #fff; box-shadow: 0 2px 0 #991b1b; }
     .v-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
-    .prog-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .prog-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; }
-    .prog-lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .prog-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+    .prog-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .prog-box { background: var(--well); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; box-shadow: var(--well-shadow); }
+    .prog-lbl { font-size: 9px; font-family: var(--mono); color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .prog-val { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
 
-    /* Gate 1 Scorecard Cards */
+    /* Gate 1 Hardware Module Cards */
     .gate-item {
       background: var(--card-2); border: 1px solid var(--border); border-left: 4px solid var(--border);
-      border-radius: 12px; padding: 11px 12px; margin-bottom: 8px;
+      border-radius: 11px; padding: 11px 12px; margin-bottom: 9px; box-shadow: inset 0 1px 0 var(--key-hi);
     }
     .gate-item.g-green { border-left-color: var(--green); }
     .gate-item.g-yellow { border-left-color: var(--amber); }
     .gate-item.g-red { border-left-color: var(--red); }
-    .gate-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .gate-name { font-size: 13px; font-weight: 800; }
-    .gate-val { font-size: 13px; font-weight: 800; }
+    .gate-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .gate-name { font-size: 12.5px; font-weight: 800; }
+    .gate-val { font-size: 12.5px; font-weight: 800; }
     .gate-rule { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
-    .gate-inputs { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--row-border); flex-wrap: wrap; }
-    .gate-inputs label { margin: 0; font-size: 10.5px; }
-    .mini-in { width: 58px !important; margin: 0 !important; padding: 4px 6px !important; font-size: 12px !important; text-align: center; font-weight: 700; }
-    .step-btn { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 7px; width: 26px; height: 26px; font-weight: 800; cursor: pointer; }
+    .gate-inputs { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
+    .gate-inputs label { margin: 0; font-size: 9.5px; }
+    .mini-in { width: 56px !important; margin: 0 !important; padding: 4px 6px !important; font-size: 12px !important; text-align: center; font-family: var(--mono); font-weight: 800; }
+    .step-btn {
+      border: 1px solid var(--border); background: var(--key-face); color: var(--text);
+      border-radius: 7px; width: 28px; height: 28px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 0 var(--key-edge);
+    }
+    .step-btn:active { transform: translateY(2px); box-shadow: none; }
 
     /* Tables */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th { text-align: left; font-size: 10px; color: var(--muted); padding: 7px 5px; border-bottom: 1px solid var(--border); font-weight: 700; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th {
+      text-align: left; font-size: 9.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.4px;
+      color: var(--muted); padding: 7px 5px; border-bottom: 1.5px solid var(--border); font-weight: 700; white-space: nowrap;
+    }
     td { padding: 8px 5px; border-bottom: 1px solid var(--row-border); white-space: nowrap; }
     th.r, td.r { text-align: right; }
     tr.active-row { background: var(--accent-bg); }
     tr.clickable { cursor: pointer; }
-    .ym-table th, .ym-table td { padding: 6px 5px; font-size: 11px; text-align: right; }
-    .ym-table th:first-child, .ym-table td:first-child { text-align: left; font-weight: 700; position: sticky; left: 0; background: var(--card); z-index: 2; }
-    .ym-pos { color: var(--green); font-weight: 600; }
-    .ym-neg { color: var(--red); font-weight: 700; background: var(--red-bg); border-radius: 4px; }
+    .ym-table th, .ym-table td { padding: 6px 5px; font-size: 10.5px; text-align: right; }
+    .ym-table th:first-child, .ym-table td:first-child { text-align: left; font-weight: 800; position: sticky; left: 0; background: var(--card); z-index: 2; }
+    .ym-pos { color: var(--green); font-weight: 700; }
+    .ym-neg { color: var(--red); font-weight: 800; background: var(--red-bg); border-radius: 4px; }
 
-    /* Calendar */
-    .cal-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
-    .cal-arrow { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .cal-arrow:disabled { opacity: 0.35; }
-    .cal-summary { display: flex; justify-content: space-between; align-items: center; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; margin-bottom: 9px; font-size: 12px; }
-    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .cal-weekdays div { text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); padding-bottom: 3px; }
-    .cal-cell { aspect-ratio: 1 / 1.08; border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--cal-empty); border: 1px solid transparent; user-select: none; }
-    .cal-cell.blank { background: transparent; }
+    /* 3D MECHANICAL KEYCAP CALENDAR */
+    .cal-nav { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
+    .cal-arrow {
+      background: var(--key-face); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: var(--key-shadow);
+    }
+    .cal-arrow:active { transform: translateY(2px); box-shadow: var(--key-press); }
+    .cal-arrow:disabled { opacity: 0.35; box-shadow: none; }
+    .cal-summary {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--well); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 11px; margin-bottom: 10px; font-size: 12px; box-shadow: var(--well-shadow);
+    }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-weekdays div { text-align: center; font-size: 9.5px; font-family: var(--mono); font-weight: 800; color: var(--muted); padding-bottom: 3px; text-transform: uppercase; }
+    .cal-cell {
+      aspect-ratio: 1 / 1.08; border-radius: 8px; padding: 4px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--cal-empty); border: 1px solid var(--border); user-select: none; position: relative;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .cal-cell.blank { background: transparent; border-color: transparent; }
     .cal-cell.has-trade { cursor: pointer; }
-    .cal-cell.selected { border: 2px solid var(--accent); transform: scale(1.03); }
-    .cal-day { font-size: 10px; font-weight: 700; opacity: 0.85; }
-    .cal-pnl { font-size: 9.5px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; max-width: 100%; }
-    .cal-p1 { background: var(--cal-pos-1); color: var(--cal-pos-1-txt); } .cal-p2 { background: var(--cal-pos-2); color: var(--cal-pos-2-txt); } .cal-p3 { background: var(--cal-pos-3); color: var(--cal-pos-3-txt); }
-    .cal-n1 { background: var(--cal-neg-1); color: var(--cal-neg-1-txt); } .cal-n2 { background: var(--cal-neg-2); color: var(--cal-neg-2-txt); } .cal-n3 { background: var(--cal-neg-3); color: var(--cal-neg-3-txt); }
-    .day-detail { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border); display: none; }
-    .day-detail-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    .day-margin-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .day-margin-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .cal-cell.has-trade:active { transform: translateY(2px); }
+    .cal-cell.selected {
+      outline: 2px solid var(--accent); outline-offset: 1px; transform: translateY(2px);
+    }
+    .cal-cell.selected::before {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--accent);
+    }
+    .cal-day { font-size: 9.5px; font-weight: 800; opacity: 0.85; }
+    .cal-pnl { font-size: 9px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; max-width: 100%; }
 
-    /* Badges & Rows */
-    .badge { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-right: 3px; }
-    .b-nifty { background: var(--accent-bg); color: var(--accent); }
+    .cal-p1 { background: var(--cal-pos-1); border-color: var(--cal-pos-1-edge); color: var(--cal-pos-1-txt); box-shadow: 0 3px 0 var(--cal-pos-1-edge), inset 0 1px 0 rgba(255,255,255,0.45); }
+    .cal-p2 { background: var(--cal-pos-2); border-color: var(--cal-pos-2-edge); color: var(--cal-pos-2-txt); box-shadow: 0 3px 0 var(--cal-pos-2-edge), inset 0 1px 0 rgba(255,255,255,0.35); }
+    .cal-p3 { background: var(--cal-pos-3); border-color: var(--cal-pos-3-edge); color: var(--cal-pos-3-txt); box-shadow: 0 3px 0 var(--cal-pos-3-edge), inset 0 1px 0 rgba(255,255,255,0.22); }
+    .cal-n1 { background: var(--cal-neg-1); border-color: var(--cal-neg-1-edge); color: var(--cal-neg-1-txt); box-shadow: 0 3px 0 var(--cal-neg-1-edge), inset 0 1px 0 rgba(255,255,255,0.45); }
+    .cal-n2 { background: var(--cal-neg-2); border-color: var(--cal-neg-2-edge); color: var(--cal-neg-2-txt); box-shadow: 0 3px 0 var(--cal-neg-2-edge), inset 0 1px 0 rgba(255,255,255,0.3); }
+    .cal-n3 { background: var(--cal-neg-3); border-color: var(--cal-neg-3-edge); color: var(--cal-neg-3-txt); box-shadow: 0 3px 0 var(--cal-neg-3-edge), inset 0 1px 0 rgba(255,255,255,0.22); }
+
+    /* THERMAL RECEIPT SLIP (Calendar Day Detail Drawer) */
+    .day-detail {
+      margin-top: 14px; padding: 14px 12px 10px;
+      background: var(--receipt-bg); border: 1px solid var(--border); border-top: 2px dashed var(--accent);
+      border-radius: 4px 4px 12px 12px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+      display: none; animation: slipPrint 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes slipPrint { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .receipt-stamp {
+      font-size: 9px; font-family: var(--mono); color: var(--muted); text-transform: uppercase;
+      letter-spacing: 1px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+    }
+    .day-detail-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; margin-bottom: 9px; }
+    .day-margin-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .day-margin-pill { background: var(--well); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; box-shadow: var(--well-shadow); }
+
+    /* Badges & Trade Rows */
+    .badge { display: inline-block; font-size: 9px; font-family: var(--mono); font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-right: 3px; letter-spacing: 0.2px; }
+    .b-nifty { background: var(--cobalt-bg); color: var(--cobalt); }
     .b-sensex { background: var(--purple-bg); color: var(--purple); }
     .b-ce, .b-ap { background: var(--green-bg); color: var(--green); }
     .b-pe, .b-c { background: var(--red-bg); color: var(--red); }
     .b-b, .b-tag { background: var(--amber-bg); color: var(--amber); }
-    .b-off { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
+    .b-off { background: var(--well); color: var(--muted); border: 1px solid var(--border); }
 
-    .trade-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--row-border); gap: 8px; }
+    .trade-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); gap: 8px; }
     .trade-item.tappable { cursor: pointer; }
     .trade-item:last-child { border-bottom: none; }
     .trade-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
     .trade-top { font-size: 12.5px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
-    .trade-prices { font-size: 11.5px; font-weight: 600; color: var(--text); }
-    .trade-meta { font-size: 10.5px; color: var(--muted); }
+    .trade-prices { font-size: 11px; font-weight: 700; color: var(--text); }
+    .trade-meta { font-size: 10px; color: var(--muted); }
     .trade-note-preview { font-size: 10.5px; color: var(--accent); font-style: italic; margin-top: 1px; }
     .trade-right { text-align: right; flex-shrink: 0; }
-    .trade-pnl { font-size: 14px; font-weight: 800; }
+    .trade-pnl { font-size: 13.5px; font-weight: 800; }
 
     .search-row { display: flex; gap: 7px; margin-bottom: 10px; }
-    .search-row input { margin-bottom: 0; padding: 9px 11px; font-size: 13px; background: var(--card-2); }
-    .corr-table th, .corr-table td { text-align: center; padding: 6px 4px; font-size: 10px; font-weight: 700; }
+    .search-row input { margin-bottom: 0; padding: 9px 11px; font-size: 12.5px; background: var(--well); box-shadow: var(--well-shadow); }
+    .corr-table th, .corr-table td { text-align: center; padding: 6px 4px; font-size: 9.5px; font-weight: 800; }
     .corr-table th:first-child, .corr-table td:first-child { text-align: left; max-width: 82px; overflow: hidden; text-overflow: ellipsis; }
-    .strat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; margin-bottom: 9px; }
+
+    .strat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 9px; box-shadow: 0 2px 0 var(--key-edge), inset 0 1px 0 var(--key-hi); }
     .strat-card.paused { opacity: 0.55; }
     .strat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
-    .strat-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--row-border); }
-    .sm-lbl { font-size: 9px; color: var(--muted); font-weight: 600; }
-    .sm-val { font-size: 11.5px; font-weight: 700; margin-top: 1px; }
+    .strat-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .sm-lbl { font-size: 8.5px; font-family: var(--mono); text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .sm-val { font-size: 11.5px; font-weight: 800; margin-top: 1px; }
     .strat-params { font-size: 10.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
 
     /* Modals */
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; padding: 10px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(19,21,25,0.68); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; padding: 10px; }
     .modal-bg.open { display: flex; }
-    .modal-sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: 0 12px 35px rgba(0,0,0,0.28); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-head h3 { margin: 0; font-size: 16px; }
-    .close-x { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 10px; font-weight: 700; cursor: pointer; }
+    .modal-sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 14px 36px rgba(0,0,0,0.35); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .modal-head h3 { margin: 0; font-size: 14.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.4px; }
+    .close-x { background: var(--key-face); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 10px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 0 var(--key-edge); }
     .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .chip { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 99px; cursor: pointer; }
-    .chip.active { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+    .chip { border: 1px solid var(--border); background: var(--key-face); color: var(--muted); font-size: 11px; font-family: var(--mono); font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 0 var(--key-edge); }
+    .chip.active { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); box-shadow: none; transform: translateY(1px); }
     .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .share-preview { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; display: block; }
-    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 700; z-index: 90; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-    .loading { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 14px; }
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #16181c; color: #f8f7f3; border: 1px solid #343842; padding: 9px 16px; border-radius: 9px; font-size: 12px; font-family: var(--mono); font-weight: 700; z-index: 90; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.28); }
+    .loading { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 13px; font-family: var(--mono); }
   </style>
 </head>
 <body>
@@ -317,23 +555,23 @@
   <!-- Setup / Connect Screen -->
   <div id="loginView" class="login-wrap">
     <div class="login-card">
-      <h1>ZENITH-8 PRO Master</h1>
+      <h1>ZENITH-8 PRO · MASTER</h1>
       <p>Apne dono Google Sheets ke Apps Script URLs aur PIN connect karein. Data sirf aapke device me private save hoga.</p>
       <div class="sec-box">
-        <h3>1. Z8 Quant (Backtest Master v3)</h3>
+        <h3>01 // Z8 Quant (Backtest Master v3)</h3>
         <label for="btUrlIn">Backtest Apps Script URL</label>
         <input id="btUrlIn" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
         <label for="btPinIn">Backtest PIN</label>
         <input id="btPinIn" type="password" inputmode="numeric" placeholder="PIN" />
       </div>
       <div class="sec-box">
-        <h3>2. Zenith 8 Pro (Forward Test Sheet)</h3>
+        <h3>02 // Zenith 8 Pro (Forward Test Sheet)</h3>
         <label for="ftUrlIn">Forward Test Apps Script URL</label>
         <input id="ftUrlIn" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
         <label for="ftPinIn">Forward Test PIN</label>
         <input id="ftPinIn" type="password" inputmode="numeric" placeholder="PIN" />
       </div>
-      <button class="btn" id="connectBtn" onclick="saveAndConnect()">Connect Master App</button>
+      <button class="btn" id="connectBtn" onclick="saveAndConnect()">CONNECT INSTRUMENT</button>
       <div id="loginErr" class="err-msg"></div>
     </div>
   </div>
@@ -342,30 +580,30 @@
   <div id="appView" class="app">
     <div class="topbar">
       <div>
-        <h2>ZENITH-8 PRO <span class="pro-pill">MASTER</span></h2>
-        <small id="lastSync">Loading...</small>
+        <h2><span class="hw-led"></span>ZENITH-8 PRO <span class="pro-pill">INST·V3</span></h2>
+        <small id="lastSync">BOOTING...</small>
       </div>
       <div class="icon-btns">
         <button class="icon-btn" onclick="openShareModal('summary')" title="Share P&L Card">📸</button>
-        <button id="addTradeTopBtn" class="icon-btn primary" onclick="openAddTradeModal()" style="display:none;">+ Trade</button>
+        <button id="addTradeTopBtn" class="icon-btn primary" onclick="openAddTradeModal()" style="display:none;">+ TRD</button>
         <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Theme">🌙</button>
         <button class="icon-btn" onclick="loadAllData(true)" title="Sync">↻</button>
         <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
       </div>
     </div>
 
-    <!-- 3-Way Master Switcher: BT | FT | BT vs FT Audit -->
+    <!-- 3-Way Hardware Rocker Switch: BT | FT | BT vs FT Audit -->
     <div class="mode-switch">
       <button id="mBtnBT" class="mode-btn active" onclick="setMode('BT')">Z8 Quant (BT)</button>
       <button id="mBtnFT" class="mode-btn" onclick="setMode('FT')">Forward Test</button>
       <button id="mBtnAUDIT" class="mode-btn" onclick="setMode('AUDIT')">BT vs FT Audit</button>
     </div>
 
-    <!-- Context Controls Card (BT & FT Modes) -->
+    <!-- Context Controls Deck (BT & FT Modes) -->
     <div id="ctrlCard" class="ctrl-card">
       <div class="ctrl-head">
-        <span id="ctrlSummary" class="ctrl-head-title">Controls</span>
-        <button id="ctrlToggleBtn" class="ctrl-toggle-btn" onclick="toggleControls()">Hide ▲</button>
+        <span id="ctrlSummary" class="ctrl-head-title">CONTROLS</span>
+        <button id="ctrlToggleBtn" class="ctrl-toggle-btn" onclick="toggleControls()">HIDE ▲</button>
       </div>
 
       <div id="ctrlBody">
@@ -434,7 +672,7 @@
           <button class="rng-pill" data-rng="30D" onclick="setRange('30D')">30D</button>
           <button class="rng-pill" data-rng="90D" onclick="setRange('90D')">90D</button>
           <button class="rng-pill" data-rng="YTD" onclick="setRange('YTD')">YTD</button>
-          <button class="rng-pill" data-rng="CUSTOM" onclick="setRange('CUSTOM')">Custom</button>
+          <button class="rng-pill" data-rng="CUSTOM" onclick="setRange('CUSTOM')">CUSTOM</button>
         </div>
         <div id="customDates" class="custom-dates">
           <div><label>From</label><input id="dtFrom" type="date" onchange="recomputeAndRender()" /></div>
@@ -443,13 +681,12 @@
       </div>
     </div>
 
-    <div id="loadingBox" class="loading">Sheets se data load ho raha hai...</div>
+    <div id="loadingBox" class="loading">SYNCING TELEMETRY FROM SHEETS...</div>
 
     <!-- ================================================================== -->
-    <!-- DEDICATED VIEW: BT vs FT GO-LIVE AUDIT (NO MERGING — PURE COMPARE) -->
+    <!-- DEDICATED VIEW: BT vs FT GO-LIVE AUDIT (HARDWARE COCKPIT)          -->
     <!-- ================================================================== -->
     <div id="auditView" style="display:none;">
-      <!-- Cost Alignment Bar -->
       <div class="ctrl-card" style="padding:10px 12px;">
         <div class="cost-grid-2" style="margin-top:0;">
           <div>
@@ -468,8 +705,8 @@
             </div>
           </div>
         </div>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:7px;">
-          Benchmark: <b>1-Lot Base Backtest</b> (Exact match to Forward Test 1-lot qty) · All 4 Gate-1 live deployment checks below.
+        <div style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-top:8px;">
+          BENCHMARK: <b>1-LOT BASE BACKTEST</b> (EXACT MATCH TO FT 1-LOT QTY) · GATE-1 LIVE DEPLOYMENT CHECKS
         </div>
       </div>
 
@@ -496,93 +733,97 @@
         </div>
       </div>
 
-      <!-- GATE 1: 4-METRIC FORWARD TEST SCORECARD -->
+      <!-- GATE 1: 4-METRIC FORWARD TEST SCORECARD WITH SEGMENTED LED METERS -->
       <div class="card">
-        <div class="card-title">Gate 1: Forward Test Scorecard <span>Green / Yellow / Red Rules</span></div>
+        <div class="card-title">Gate 1 · Forward Test Scorecard <span>LED Cockpit Rules</span></div>
 
         <!-- Gate 1.1: Trade / Signal Parity -->
         <div id="gCardParity" class="gate-item">
           <div class="gate-head">
-            <div class="gate-name">1. Trade / Signal Parity</div>
+            <div class="gate-name">01 · Trade / Signal Parity</div>
             <div id="gValParity" class="gate-val num">—</div>
           </div>
+          <div id="gLedParity" class="led-strip mini"></div>
           <div class="gate-rule">
             Green: <b>>= 95%</b> exact match · Yellow: <b>85%–94%</b> · Red: <b>< 85%</b> (settings/DTE mismatch)
           </div>
-          <div id="gPaceNote" style="font-size:10.5px;color:var(--accent);margin-top:4px;font-weight:600;"></div>
+          <div id="gPaceNote" style="font-size:10px;font-family:var(--mono);color:var(--cobalt);margin-top:4px;font-weight:700;"></div>
           <div class="gate-inputs">
-            <label>Same-Date AlgoTest CSV Check — Matched:</label>
+            <label>Same-Date AlgoTest CSV — Matched:</label>
             <input id="inParityMatch" class="mini-in" type="number" min="0" placeholder="12" onchange="saveGateManual()" />
             <label>/ BT Expected:</label>
             <input id="inParityExp" class="mini-in" type="number" min="0" placeholder="12" onchange="saveGateManual()" />
           </div>
         </div>
 
-        <!-- Gate 1.2: Avg Entry/Exit Fill Gap (Realized Slippage %) -->
+        <!-- Gate 1.2: Avg Entry/Exit Fill Gap -->
         <div id="gCardSlip" class="gate-item">
           <div class="gate-head">
-            <div class="gate-name">2. Avg Entry/Exit Fill Gap (Live Slippage)</div>
+            <div class="gate-name">02 · Avg Entry/Exit Fill Gap (Live Slip)</div>
             <div id="gValSlip" class="gate-val num">0.00% / side</div>
           </div>
+          <div id="gLedSlip" class="led-strip mini"></div>
           <div class="gate-rule">
             Green: <b><= 0.75%</b>/side · Yellow: <b>0.75%–1.25%</b>/side · Red: <b>> 1.50%</b>/side (edge erosion)
           </div>
-          <div id="gSlipSub" style="font-size:10.5px;color:var(--muted);margin-top:4px;font-weight:600;"></div>
+          <div id="gSlipSub" style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-top:4px;font-weight:700;"></div>
         </div>
 
         <!-- Gate 1.3: Candle-Close Integrity -->
         <div id="gCardWick" class="gate-item">
           <div class="gate-head">
-            <div class="gate-name">3. Candle-Close Integrity</div>
+            <div class="gate-name">03 · Candle-Close Integrity</div>
             <div id="gValWick" class="gate-val num">0 incidents</div>
           </div>
+          <div id="gLedWick" class="led-strip mini"></div>
           <div class="gate-rule">
             Green: <b>0</b> freak-wick exits · Yellow: <b>1</b> minor gap overshoot · Red: <b>2+</b> premature intra-min SL hits
           </div>
-          <div id="gWickAuto" style="font-size:10.5px;color:var(--amber);margin-top:4px;font-weight:600;"></div>
+          <div id="gWickAuto" style="font-size:10px;font-family:var(--mono);color:var(--amber);margin-top:4px;font-weight:700;"></div>
           <div class="gate-inputs">
-            <label>Verified Wick / Gap Overshoot Count:</label>
+            <label>Verified Wick / Gap Count:</label>
             <button class="step-btn" onclick="stepWick(-1)">−</button>
             <span id="inWickCnt" class="num" style="font-weight:800;min-width:22px;text-align:center;">0</span>
             <button class="step-btn" onclick="stepWick(1)">+</button>
-            <span style="font-size:10px;color:var(--muted);">(Auto-includes trades tagged Freak Wick / Gap Overshoot)</span>
+            <span style="font-size:10px;color:var(--muted);">(+ auto-counts Freak Wick / Gap tags)</span>
           </div>
         </div>
 
         <!-- Gate 1.4: 1-Month P&L Reality Check -->
         <div id="gCardPnl" class="gate-item">
           <div class="gate-head">
-            <div class="gate-name">4. 1-Month P&L Reality Check</div>
+            <div class="gate-name">04 · 1-Month P&L Reality Check</div>
             <div id="gValPnl" class="gate-val num">₹0</div>
           </div>
+          <div id="gLedPnl" class="led-strip mini"></div>
           <div class="gate-rule">
             Green: Any P&L (even mild red > -₹8K) · Yellow: Loss <b>₹8,000–₹14,945</b> · Red: Loss <b>> ₹15,000</b>/month
           </div>
-          <div id="gPnlSub" style="font-size:10.5px;color:var(--muted);margin-top:4px;font-weight:600;"></div>
+          <div id="gPnlSub" style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-top:4px;font-weight:700;"></div>
         </div>
       </div>
 
       <!-- LIVE REALIZED SLIPPAGE DEEP DIVE + BT RE-PRICER -->
       <div class="card">
-        <div class="card-title">Live Realized Slippage & BT Edge Impact <span>Trigger vs Trade Price</span></div>
+        <div class="card-title">Live Realized Slippage & BT Re-Pricer <span>Trigger vs Trade</span></div>
         <div class="audit-grid" style="margin-bottom:10px;">
           <div class="audit-item">
-            <div class="audit-lbl">Avg Live Slippage / Side</div>
+            <div class="audit-lbl">Avg Live Slip / Side</div>
             <div id="auSlipAvg" class="audit-val num">0.00%</div>
             <div id="auSlipEnEx" class="kpi-sub num">En 0% · Ex 0%</div>
           </div>
           <div class="audit-item">
-            <div class="audit-lbl">Total Slippage Cost (FT)</div>
+            <div class="audit-lbl">Total Slip Cost (FT)</div>
             <div id="auSlipRs" class="audit-val num neg">₹0</div>
             <div id="auSlipPerTrd" class="kpi-sub num">Avg ₹0 / trade</div>
           </div>
           <div class="audit-item">
-            <div class="audit-lbl">35M BT @ 1.00% Baseline</div>
+            <div class="audit-lbl">35M BT @ 1.00% Base</div>
             <div id="auBtAt1" class="audit-val num">₹0</div>
             <div id="auBtAt1Rm" class="kpi-sub num">1-Lot R/MDD: 0.00</div>
           </div>
           <div class="audit-item">
-            <div class="audit-lbl">35M BT @ Your LIVE Slip %</div>
+            <div class="audit-lbl">35M BT @ LIVE Slip %</div>
             <div id="auBtAtLive" class="audit-val num pos">₹0</div>
             <div id="auBtAtLiveRm" class="kpi-sub num">Live-Adjusted R/MDD</div>
           </div>
@@ -592,18 +833,18 @@
 
       <!-- FT CUMULATIVE EQUITY vs BT EXPECTED PACE CHART -->
       <div class="card">
-        <div class="card-title">FT Equity vs BT Expected Pace <span>Same Active Days Comparison</span></div>
+        <div class="card-title">FT Equity vs BT Expected Pace <span>Active Days Trajectory</span></div>
         <div class="chart-box"><canvas id="paceChart"></canvas></div>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;">
-          <span><b style="color:var(--accent);">━</b> Actual FT Cumulative</span>
-          <span><b style="color:var(--green);">╌</b> 1-Lot BT Avg Pace</span>
-          <span><b style="color:var(--amber);">╌</b> Live Reality (-35% Haircut)</span>
+        <div style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-top:7px;display:flex;gap:12px;flex-wrap:wrap;">
+          <span><b style="color:var(--accent);">━</b> ACTUAL FT CUM</span>
+          <span><b style="color:var(--green);">╌</b> 1-LOT BT PACE</span>
+          <span><b style="color:var(--amber);">╌</b> LIVE (-35% HAIRCUT)</span>
         </div>
       </div>
 
-      <!-- PORTFOLIO SIDE-BY-SIDE BENCHMARK (BT 1-LOT vs LIVE FT) -->
+      <!-- PORTFOLIO SIDE-BY-SIDE BENCHMARK -->
       <div class="card">
-        <div class="card-title">Portfolio Benchmark: BT 1-Lot vs Live FT <span>Apples-to-Apples</span></div>
+        <div class="card-title">Portfolio Benchmark · BT 1-Lot vs Live FT <span>Apples-to-Apples</span></div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -614,20 +855,14 @@
         </div>
       </div>
 
-      <!-- 8-STRATEGY LIVE AUDIT (BT vs FT PER ENGINE) -->
+      <!-- 8-STRATEGY LIVE AUDIT -->
       <div class="card">
-        <div class="card-title">Strategy-Wise Audit (8 Engines) <span>Which Engines Are Delivering?</span></div>
+        <div class="card-title">Strategy-Wise Audit (8 Engines) <span>Engine Health</span></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Strategy</th>
-                <th class="r">FT Trd</th>
-                <th class="r">BT→FT WR%</th>
-                <th class="r">BT→FT Exp</th>
-                <th class="r">Live Slip%</th>
-                <th class="r">FT Net</th>
-                <th class="r">Action</th>
+                <th>Strategy</th><th class="r">FT Trd</th><th class="r">BT→FT WR%</th><th class="r">BT→FT Exp</th><th class="r">Live Slip%</th><th class="r">FT Net</th><th class="r">Action</th>
               </tr>
             </thead>
             <tbody id="auStratBody"></tbody>
@@ -635,9 +870,9 @@
         </div>
       </div>
 
-      <!-- MONTH-BY-MONTH 2–3 MONTH GO-LIVE TRACKER -->
+      <!-- MONTH-BY-MONTH TRACKER -->
       <div class="card">
-        <div class="card-title">Month-by-Month Forward Test Log <span>2–3 Month Live Decision Tracker</span></div>
+        <div class="card-title">Month-by-Month Forward Test Log <span>2–3 Month Go-Live Log</span></div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -656,30 +891,33 @@
       <!-- TAB 1: OVERVIEW -->
       <div id="tab-overview" class="tab-pane active">
         <div class="hero">
-          <div class="hero-top">
-            <div id="hLabel" class="hero-label">Total Net P&L</div>
-            <div id="hTag" class="hero-tag">Z8 Pro</div>
-          </div>
-          <div id="hNet" class="hero-val num">₹0</div>
-          <div class="hero-strip">
-            <span id="hGross" class="num">Gross: ₹0</span>
-            <span id="hBrok" class="num">Brok: -₹0</span>
-            <span id="hTax" class="num">Taxes: -₹0</span>
-          </div>
-          <div class="hero-sub">
-            <span id="hRoiMo">Mo ROI: 0%</span>
-            <span id="hRoiAnn">Ann ROI: 0%</span>
-            <span id="hGreenMo">0 Green Mo</span>
-            <span id="hDays">0 Days</span>
+          <div class="hero-screen">
+            <div class="hero-top">
+              <div id="hLabel" class="hero-label">TOTAL NET P&L</div>
+              <div id="hTag" class="hero-tag">Z8 PRO</div>
+            </div>
+            <div id="hNet" class="hero-val num">₹0</div>
+            <div class="hero-strip">
+              <span id="hGross" class="num">Gross: ₹0</span>
+              <span id="hBrok" class="num">Brok: -₹0</span>
+              <span id="hTax" class="num">Taxes: -₹0</span>
+            </div>
+            <div class="hero-sub">
+              <span id="hRoiMo">Mo ROI: 0%</span>
+              <span id="hRoiAnn">Ann ROI: 0%</span>
+              <span id="hGreenMo">0 Green Mo</span>
+              <span id="hDays">0 Days</span>
+            </div>
           </div>
         </div>
 
+        <!-- Segmented LED Kill-Switch Meter -->
         <div class="ks-card">
           <div class="ks-top">
-            <span>🛡️ Drawdown Kill-Switch Meter</span>
-            <span id="ksStatus" class="num pos">0% Used · SAFE</span>
+            <span>🛡️ DD Kill-Switch Telemetry</span>
+            <span id="ksStatus" class="num pos">0% · SAFE</span>
           </div>
-          <div class="ks-bar-bg"><div id="ksFill" class="ks-bar-fill" style="width:0%;background:var(--green);"></div></div>
+          <div id="ksLedStrip" class="led-strip"></div>
           <div class="ks-meta num">
             <span id="ksCurDD">Current DD: ₹0</span>
             <span id="ksMaxDD">Max DD: ₹0</span>
@@ -699,12 +937,12 @@
             <div id="kRMDD" class="kpi-sub num">R/MDD: 0.00</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">Peak Margin % Capital</div>
+            <div class="kpi-label">Peak Margin % Cap</div>
             <div id="kCapUse" class="kpi-val num">0%</div>
             <div id="kMrgVal" class="kpi-sub num">Peak: ₹0</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">Profit Factor / Best Day</div>
+            <div class="kpi-label">Profit Factor / Best</div>
             <div id="kPf" class="kpi-val num">0.00</div>
             <div id="kBW" class="kpi-sub num">Best / Worst</div>
           </div>
@@ -726,12 +964,12 @@
         </div>
       </div>
 
-      <!-- TAB 2: CALENDAR -->
+      <!-- TAB 2: CALENDAR (3D MECHANICAL KEYCAPS + THERMAL RECEIPT SLIP) -->
       <div id="tab-calendar" class="tab-pane">
         <div class="card">
           <div class="card-title">
-            Daily P&L Calendar
-            <button class="icon-btn" style="padding:4px 8px;font-size:11px;" onclick="openShareModal('calendar')">📸 Share Month</button>
+            Daily P&L Keycap Matrix
+            <button class="icon-btn" style="padding:4px 8px;font-size:10.5px;" onclick="openShareModal('calendar')">📸 SHARE</button>
           </div>
           <div class="cal-nav">
             <button id="calPrevBtn" class="cal-arrow" onclick="stepCalMonth(-1)">◀</button>
@@ -740,14 +978,16 @@
           </div>
           <div class="cal-summary">
             <span id="calMoPnl" class="num" style="font-weight:800;">₹0</span>
-            <span id="calMoStats" style="color:var(--muted);">0G / 0R days</span>
+            <span id="calMoStats" class="num" style="color:var(--muted);font-size:11px;">0G / 0R days</span>
           </div>
           <div class="cal-weekdays"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
           <div id="calGrid" class="cal-grid"></div>
 
+          <!-- Thermal Receipt Slip Day Detail -->
           <div id="dayDetailBox" class="day-detail">
+            <div class="receipt-stamp">── ZENITH-8 DAILY EXECUTION SLIP ──</div>
             <div class="day-detail-head">
-              <span id="dayDetailDate">Date</span>
+              <span id="dayDetailDate" class="num">Date</span>
               <span id="dayDetailTotal" class="num">₹0</span>
             </div>
             <div class="day-margin-bar">
@@ -770,12 +1010,12 @@
       <!-- TAB 3: QUANT DEEP -->
       <div id="tab-quant" class="tab-pane">
         <div id="slipTrackerCard" class="card">
-          <div class="card-title">Actual Realized Slippage Tracker <span>Trigger vs Trade Price</span></div>
+          <div class="card-title">Realized Slippage Tracker <span>Trigger vs Trade</span></div>
           <div class="audit-grid" style="margin-bottom:10px;">
-            <div class="audit-item"><div class="audit-lbl">Total Realized Slippage</div><div id="slTotRs" class="audit-val num neg">₹0</div></div>
-            <div class="audit-item"><div class="audit-lbl">Avg Slippage / Side</div><div id="slAvgPct" class="audit-val num">0.00%</div></div>
+            <div class="audit-item"><div class="audit-lbl">Total Realized Slip</div><div id="slTotRs" class="audit-val num neg">₹0</div></div>
+            <div class="audit-item"><div class="audit-lbl">Avg Slip / Side</div><div id="slAvgPct" class="audit-val num">0.00%</div></div>
             <div class="audit-item"><div class="audit-lbl">Entry vs Exit Slip</div><div id="slSplit" class="audit-val num" style="font-size:12px;">0% / 0%</div></div>
-            <div class="audit-item"><div class="audit-lbl">Gate-1 Status (<=0.75%)</div><div id="slVerdict" class="audit-val pos" style="font-size:12.5px;">Clear Pass</div></div>
+            <div class="audit-item"><div class="audit-lbl">Gate-1 (<=0.75%)</div><div id="slVerdict" class="audit-val pos" style="font-size:12px;">Clear Pass</div></div>
           </div>
           <div class="table-wrap">
             <table>
@@ -786,7 +1026,7 @@
         </div>
 
         <div id="holdCard" class="card">
-          <div class="card-title">Holding Duration Analysis <span>Entry → Exit Minutes</span></div>
+          <div class="card-title">Holding Duration Analysis <span>Entry → Exit Min</span></div>
           <div class="audit-grid">
             <div class="audit-item"><div class="audit-lbl">Avg Winning Hold</div><div id="hdWin" class="audit-val num pos">0 min</div></div>
             <div class="audit-item"><div class="audit-lbl">Avg Losing Hold</div><div id="hdLoss" class="audit-val num neg">0 min</div></div>
@@ -796,7 +1036,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title">Weekday Performance (Mon–Fri)</div>
+          <div class="card-title">Weekday Performance <span>Mon – Fri</span></div>
           <div class="chart-box-sm"><canvas id="wdChart"></canvas></div>
           <div class="table-wrap" style="margin-top:8px;">
             <table>
@@ -832,8 +1072,8 @@
       <div id="tab-journal" class="tab-pane">
         <div class="card">
           <div class="card-title">
-            <span id="jrTitle" style="color:var(--text);font-size:13.5px;font-weight:700;">Trade Journal</span>
-            <button id="jrAddBtn" class="icon-btn primary" style="padding:5px 9px;font-size:11.5px;" onclick="openAddTradeModal()">+ Add Trade</button>
+            <span id="jrTitle" style="color:var(--text);font-size:11.5px;font-weight:800;text-transform:uppercase;">Trade Journal</span>
+            <button id="jrAddBtn" class="icon-btn primary" style="padding:5px 9px;font-size:11px;" onclick="openAddTradeModal()">+ ADD</button>
           </div>
           <div class="search-row">
             <input id="tradeSearch" type="search" placeholder="Search strike, symbol, strategy, tag or note..." oninput="renderJournalTab()" />
@@ -847,15 +1087,15 @@
         <div class="card">
           <div class="card-title">
             8 Strategy Engines
-            <div class="seg-2" style="width:160px;">
-              <button id="btnStSc" class="seg-btn on" onclick="setStratView('SCALED')">Active</button>
-              <button id="btnStSo" class="seg-btn" onclick="setStratView('SOLO')">1L Solo</button>
+            <div class="seg-2" style="width:155px;">
+              <button id="btnStSc" class="seg-btn on" onclick="setStratView('SCALED')">ACTIVE</button>
+              <button id="btnStSo" class="seg-btn" onclick="setStratView('SOLO')">1L SOLO</button>
             </div>
           </div>
           <div id="stratCardsList"></div>
         </div>
         <div id="matrixCard" class="card">
-          <div class="card-title">15-Scenario 3-Posture Matrix <span>Tap row to activate</span></div>
+          <div class="card-title">15-Scenario 3-Posture Matrix <span>Tap row to load</span></div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -869,7 +1109,7 @@
     </div>
   </div>
 
-  <!-- Bottom Tab Bar (Shown in BT & FT modes) -->
+  <!-- Hardware Bottom Dock -->
   <nav id="tabBar" class="tabbar" style="display:none;">
     <button class="tab-btn active" onclick="switchTab('overview', this)"><span class="ti">📊</span>Overview</button>
     <button class="tab-btn" onclick="switchTab('calendar', this)"><span class="ti">📅</span>Calendar</button>
@@ -885,12 +1125,12 @@
         <h3>Trade Note & Mistake Tag</h3>
         <button class="close-x" onclick="closeModal('noteModal')">✕</button>
       </div>
-      <div id="nmMeta" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
-      <label>Quick Tag (Freak Wick / Gap Overshoot auto-updates Gate-1)</label>
+      <div id="nmMeta" class="num" style="font-size:11px;color:var(--muted);margin-bottom:10px;"></div>
+      <label>Quick Tag (Freak Wick / Gap Overshoot updates Gate-1)</label>
       <div class="tag-chips" id="tagChips"></div>
       <label for="nmNote">Trade Note / Observation</label>
       <textarea id="nmNote" rows="3" placeholder="Execution, slippage ya candle-close observation likhein..."></textarea>
-      <button id="nmSaveBtn" class="btn" onclick="saveTradeNote()">Save to Google Sheet</button>
+      <button id="nmSaveBtn" class="btn" onclick="saveTradeNote()">SAVE TO GOOGLE SHEET</button>
     </div>
   </div>
 
@@ -934,7 +1174,7 @@
       </div>
       <label>Note (Optional)</label>
       <input id="atNote" type="text" placeholder="Manual entry ya adjustment note" />
-      <button id="atSaveBtn" class="btn" onclick="submitManualTrade()">Add Trade to Google Sheet</button>
+      <button id="atSaveBtn" class="btn" onclick="submitManualTrade()">ADD TRADE TO SHEET</button>
     </div>
   </div>
 
@@ -946,13 +1186,13 @@
         <button class="close-x" onclick="closeModal('shareModal')">✕</button>
       </div>
       <div class="seg-2" style="margin-bottom:10px;">
-        <button id="shBtnSum" class="seg-btn act" onclick="renderShareCanvas('summary')">Summary Card</button>
-        <button id="shBtnCal" class="seg-btn" onclick="renderShareCanvas('calendar')">Monthly Calendar</button>
+        <button id="shBtnSum" class="seg-btn act" onclick="renderShareCanvas('summary')">SUMMARY</button>
+        <button id="shBtnCal" class="seg-btn" onclick="renderShareCanvas('calendar')">CALENDAR</button>
       </div>
       <canvas id="shareCanvas" style="display:none;"></canvas>
       <img id="shareImg" class="share-preview" alt="P&L Card Preview" />
       <p style="font-size:11px;color:var(--muted);margin:0 0 10px;text-align:center;">Capital & account details hidden. Tap Share ya image long-press karke Save karein.</p>
-      <button class="btn" onclick="nativeShareCard()">Share / Save Image</button>
+      <button class="btn" onclick="nativeShareCard()">SHARE / SAVE IMAGE</button>
     </div>
   </div>
 
@@ -971,7 +1211,7 @@
   const TAG_OPTIONS = ["Rule Followed", "Slippage Spike", "Freak Wick", "Gap Overshoot", "Event Day", "Manual Exit"];
 
   let BT = null, FT = null;
-  let mode = "AUDIT"; // BT | FT | AUDIT
+  let mode = "AUDIT";
   let activeTab = "overview";
   let selCap = "₹1L", selPosture = "Balanced", taxBT = 1;
   let brokFT = 10, taxFT = 1;
@@ -981,6 +1221,7 @@
   let gateManual = { matched: "", expected: "", extraWicks: 0 };
 
   let state = null;
+  let lastHeroVal = 0, heroAnimFrame = null;
   let eqChart = null, ddChart = null, wdChart = null, slipChart = null, paceChart = null;
   const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
@@ -1008,13 +1249,44 @@
     clearTimeout(window._tt); window._tt = setTimeout(() => { t.style.display = "none"; }, 2400);
   }
 
+  /* Kinetic Odometer Roll for Hero Readout */
+  function animateHeroRs(el, target) {
+    const end = Math.round(Number(target) || 0);
+    const start = lastHeroVal;
+    lastHeroVal = end;
+    el.className = `hero-val num ${end >= 0 ? "pos" : "neg"}`;
+    if (heroAnimFrame) cancelAnimationFrame(heroAnimFrame);
+    if (start === end) { el.textContent = fmtRs(end); return; }
+    const t0 = performance.now(), dur = 260;
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtRs(start + (end - start) * ease);
+      if (p < 1) heroAnimFrame = requestAnimationFrame(step);
+      else el.textContent = fmtRs(end);
+    }
+    heroAnimFrame = requestAnimationFrame(step);
+  }
+
+  /* Segmented LED Strip Renderer */
+  function renderLedStrip(elId, count, total, colorClass) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const lit = Math.max(0, Math.min(total, Math.round(count)));
+    let html = "";
+    for (let i = 0; i < total; i++) {
+      html += `<div class="led-seg ${i < lit ? colorClass : ""}"></div>`;
+    }
+    el.innerHTML = html;
+  }
+
   /* Theme */
   function applyTheme(t) {
     const th = t === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", th);
     localStorage.setItem(K.THEME, th);
     const b = document.getElementById("themeBtn"); if (b) b.textContent = th === "dark" ? "☀️" : "🌙";
-    const m = document.getElementById("themeColorMeta"); if (m) m.content = th === "dark" ? "#0b0f19" : "#f4f6f9";
+    const m = document.getElementById("themeColorMeta"); if (m) m.content = th === "dark" ? "#131519" : "#eeede8";
   }
   function toggleTheme() {
     applyTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
@@ -1025,7 +1297,7 @@
   function toggleControls() {
     ctrlOpen = !ctrlOpen;
     document.getElementById("ctrlBody").style.display = ctrlOpen ? "block" : "none";
-    document.getElementById("ctrlToggleBtn").textContent = ctrlOpen ? "Hide ▲" : "Edit ▼";
+    document.getElementById("ctrlToggleBtn").textContent = ctrlOpen ? "HIDE ▲" : "EDIT ▼";
   }
   function buildPills() {
     document.getElementById("capPills").innerHTML = CAPS.map(c => `<button class="pill-btn ${c === selCap ? "active" : ""}" onclick="selCap='${c}';buildPills();recomputeAndRender()">${c}</button>`).join("");
@@ -1150,13 +1422,12 @@
     return list.filter(x => getDateFn(x) >= cut);
   }
 
-  /* ================= BACKTEST ENGINE ================= */
+  /* ================= BACKTEST ENGINE (UNCHANGED) ================= */
   function getActiveScenario() {
     return BT ? (BT.scenarios.find(s => s.key === `${selCap}|${selPosture}`) || BT.scenarios[0]) : null;
   }
   function getBase1LotScenario() {
     if (!BT) return null;
-    // 1-Lot Base = all 8 strategies at 1 lot (₹50K|Balanced or ₹1L|Defensive)
     return BT.scenarios.find(s => s.key === "₹1L|Defensive") ||
       BT.scenarios.find(s => s.key === "₹50K|Balanced") ||
       { key: "1L_BASE", capLabel: "₹1L", posture: "1-Lot", capVal: 100000, activeStrats: 8, totalLots: 8, lots: [1,1,1,1,1,1,1,1], acts: [1,1,1,1,1,1,1,1], rawP95: 19307, mcRatio: 2.56 };
@@ -1228,7 +1499,7 @@
     }));
   }
 
-  /* ================= FORWARD TEST ENGINE ================= */
+  /* ================= FORWARD TEST ENGINE (UNCHANGED) ================= */
   function parseTimeMin(str, fallback) {
     if (typeof fallback === "number" && !isNaN(fallback)) return fallback;
     const m = String(str || "").trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/);
@@ -1314,7 +1585,7 @@
     return { trades, dailyRows };
   }
 
-  /* ================= AGGREGATOR ================= */
+  /* ================= AGGREGATOR (UNCHANGED) ================= */
   function aggregateDaily(dailyRows, capital, killLimit, p95Override = null) {
     let net = 0, gross = 0, tax = 0, brok = 0, activeDays = 0, winDays = 0, lossDays = 0;
     let sumW = 0, sumL = 0, bestDay = -Infinity, worstDay = Infinity;
@@ -1395,10 +1666,10 @@
     let dailyRows = [], capital = ftCap, killLimit = ftKill, p95Override = null;
     if (mode === "BT" && btEval) {
       dailyRows = btEval.dailyRows; capital = sc.capVal; p95Override = btEval.p95Mrg;
-      document.getElementById("ctrlSummary").textContent = `${selCap} · ${selPosture} · ${(slip*100).toFixed(2)}% Slip · ₹${brokBT} · Tax ${taxBT?"ON":"OFF"}`;
+      document.getElementById("ctrlSummary").textContent = `${selCap} · ${selPosture} · ${(slip*100).toFixed(2)}% SLIP · ₹${brokBT} · TAX ${taxBT?"ON":"OFF"}`;
     } else if (mode === "FT" && ftEval) {
       dailyRows = ftEval.dailyRows; capital = ftCap; killLimit = ftKill;
-      document.getElementById("ctrlSummary").textContent = `FT Live · ₹${brokFT}/ord · Tax ${taxFT?"ON":"OFF"} · Cap ₹${inr.format(ftCap)}`;
+      document.getElementById("ctrlSummary").textContent = `FT LIVE · ₹${brokFT}/ORD · TAX ${taxFT?"ON":"OFF"} · CAP ₹${inr.format(ftCap)}`;
     } else if (mode === "AUDIT" && ftAll) {
       dailyRows = ftAll.dailyRows; capital = ftCap; killLimit = ftKill;
     }
@@ -1421,7 +1692,7 @@
   }
 
   /* ================================================================== */
-  /* DEDICATED BT vs FT GO-LIVE AUDIT RENDERER                          */
+  /* DEDICATED BT vs FT GO-LIVE AUDIT RENDERER (WITH LED METERS)        */
   /* ================================================================== */
   function renderAuditView() {
     if (!BT || !state.ftAll) return;
@@ -1430,13 +1701,11 @@
     const ftDaily = state.ftAll.dailyRows;
     const ftAgg = aggregateDaily(ftDaily, 100000, 14945, null);
 
-    // 1-Lot Base Backtest @ 1.00% slip, matching Audit brok & tax toggles
     const baseSc = getBase1LotScenario();
     const bt1Ev = evalBT(baseSc, 0.01, taxFT, brokFT, false);
     const bt1Agg = aggregateDaily(bt1Ev.dailyRows, 100000, 14945, bt1Ev.p95Mrg);
     const bt1Solo = evalBTSolo(0.01, taxFT, brokFT);
 
-    // Realized Slippage Calculations
     const nTrd = ftTrades.length;
     let totSlipRs = 0, sumAvgSlip = 0, sumEnSlip = 0, sumExSlip = 0;
     ftTrades.forEach(t => {
@@ -1446,7 +1715,6 @@
     const avgEnPct = nTrd ? sumEnSlip / nTrd : 0;
     const avgExPct = nTrd ? sumExSlip / nTrd : 0;
 
-    // Re-price 35M 1-Lot BT at user's LIVE realized slippage %
     const liveSlipDec = Math.max(0, avgSlipPct / 100);
     const btAtLiveEv = evalBT(baseSc, liveSlipDec, taxFT, brokFT, false);
     const btAtLiveAgg = aggregateDaily(btAtLiveEv.dailyRows, 100000, 14945, btAtLiveEv.p95Mrg);
@@ -1461,18 +1729,21 @@
     const btTradesPerDay = 664 / (bt1Agg.activeDays || 384);
     const expectedForDays = Math.round(btTradesPerDay * ftAgg.activeDays);
     document.getElementById("gCardParity").className = `gate-item g-${g1Stat}`;
-    document.getElementById("gValParity").textContent = parityPct !== null ? `${parityPct.toFixed(1)}% (${mVal}/${eVal})` : "Enter CSV Check";
+    document.getElementById("gValParity").textContent = parityPct !== null ? `${parityPct.toFixed(1)}% (${mVal}/${eVal})` : "ENTER CSV";
     document.getElementById("gValParity").className = `gate-val num ${g1Stat==="green"?"pos":(g1Stat==="red"?"neg":"amber")}`;
-    document.getElementById("gPaceNote").textContent = `Auto Trade Cadence: ${nTrd} FT trades across ${ftAgg.activeDays} active days (BT 1-Lot avg ~${expectedForDays} trades for ${ftAgg.activeDays} days)`;
+    renderLedStrip("gLedParity", parityPct !== null ? (parityPct / 10) : 5, 10, g1Stat==="green"?"g":(g1Stat==="red"?"r":"y"));
+    document.getElementById("gPaceNote").textContent = `CADENCE: ${nTrd} FT trades across ${ftAgg.activeDays} days (BT 1L avg ~${expectedForDays})`;
 
-    // --- GATE 1.2: Avg Entry/Exit Fill Gap (Realized Slippage %) ---
+    // --- GATE 1.2: Avg Entry/Exit Fill Gap ---
     let g2Stat = "green";
     if (avgSlipPct > 1.50) g2Stat = "red";
     else if (avgSlipPct > 0.75) g2Stat = "yellow";
     document.getElementById("gCardSlip").className = `gate-item g-${g2Stat}`;
     document.getElementById("gValSlip").textContent = `${avgSlipPct.toFixed(2)}% / side`;
     document.getElementById("gValSlip").className = `gate-val num ${g2Stat==="green"?"pos":(g2Stat==="red"?"neg":"amber")}`;
-    document.getElementById("gSlipSub").textContent = `Entry Avg: ${avgEnPct.toFixed(2)}% · Exit Avg: ${avgExPct.toFixed(2)}% · Total Slippage: ${totSlipRs>=0?"-":"+"}₹${inr.format(Math.abs(Math.round(totSlipRs)))}`;
+    const slipLit = Math.max(1, Math.min(10, Math.round((Math.max(0, avgSlipPct) / 1.8) * 10)));
+    renderLedStrip("gLedSlip", g2Stat==="green" ? Math.max(2, 10 - slipLit) : slipLit, 10, g2Stat==="green"?"g":(g2Stat==="red"?"r":"y"));
+    document.getElementById("gSlipSub").textContent = `ENTRY ${avgEnPct.toFixed(2)}% · EXIT ${avgExPct.toFixed(2)}% · TOTAL ${totSlipRs>=0?"-":"+"}₹${inr.format(Math.abs(Math.round(totSlipRs)))}`;
 
     // --- GATE 1.3: Candle-Close Integrity ---
     const taggedWicks = ftTrades.filter(t => /wick|overshoot|premature/i.test(t.tag || "")).length;
@@ -1483,9 +1754,10 @@
     document.getElementById("gValWick").textContent = `${totalWickIncidents} incident${totalWickIncidents===1?"":"s"}`;
     document.getElementById("gValWick").className = `gate-val num ${g3Stat==="green"?"pos":(g3Stat==="red"?"neg":"amber")}`;
     document.getElementById("inWickCnt").textContent = gateManual.extraWicks || 0;
+    renderLedStrip("gLedWick", g3Stat==="green" ? 10 : (g3Stat==="yellow" ? 5 : 9), 10, g3Stat==="green"?"g":(g3Stat==="red"?"r":"y"));
     document.getElementById("gWickAuto").textContent = suspectFastLoss.length
-      ? `Auto-Check: ${suspectFastLoss.length} quick-SL trade(s) <=1 min (${suspectFastLoss.map(x => x.date.slice(5) + " " + x.strategy.split(" ").slice(-1)[0]).join(", ")}) — inspect in Journal & tag if freak wick.`
-      : `Auto-Check: 0 trades exited in <=1 min at a loss.`;
+      ? `AUTO-SCAN: ${suspectFastLoss.length} fast-SL <=1m (${suspectFastLoss.map(x => x.date.slice(5) + " " + x.strategy.split(" ").slice(-1)[0]).join(", ")}) — inspect & tag if freak wick.`
+      : `AUTO-SCAN: 0 losing trades exited in <=1 min.`;
 
     // --- GATE 1.4: 1-Month P&L Reality Check ---
     const ftMonths = Array.from(ftAgg.monthMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
@@ -1497,21 +1769,22 @@
     document.getElementById("gCardPnl").className = `gate-item g-${g4Stat}`;
     document.getElementById("gValPnl").textContent = fmtRs(checkPnl);
     document.getElementById("gValPnl").className = `gate-val num ${g4Stat==="green"?"pos":(g4Stat==="red"?"neg":"amber")}`;
+    const pnlLit = g4Stat === "green" ? (checkPnl >= 0 ? 10 : 7) : (g4Stat === "yellow" ? 6 : 10);
+    renderLedStrip("gLedPnl", pnlLit, 10, g4Stat==="green"?"g":(g4Stat==="red"?"r":"y"));
     document.getElementById("gPnlSub").textContent = worstMo
-      ? `Worst FT Month: ${fmtMonthLabel(worstMo[0])} (${fmtRs(worstMo[1])}) · Overall FT Net: ${fmtRs(ftAgg.net)}`
+      ? `WORST MONTH: ${fmtMonthLabel(worstMo[0])} (${fmtRs(worstMo[1])}) · OVERALL FT: ${fmtRs(ftAgg.net)}`
       : "No forward test trades yet";
 
-    // --- OVERALL GO-LIVE VERDICT BANNER ---
+    // --- OVERALL VERDICT BANNER ---
     const statsArr = [g1Stat, g2Stat, g3Stat, g4Stat];
-    const hasRed = statsArr.includes("red");
-    const hasYellow = statsArr.includes("yellow");
+    const hasRed = statsArr.includes("red"), hasYellow = statsArr.includes("yellow");
     let vClass = "v-green", pClass = "vp-green", pTxt = "CLEAR PASS", vTitle = "Gate 1 Passing — Track Toward Live";
     let vDesc = `Active sample: ${ftAgg.activeDays} days (${ftMonths.length} month${ftMonths.length===1?"":"s"}). `;
     if (hasRed) {
-      vClass = "v-red"; pClass = "vp-red"; pTxt = "HOLD LIVE LAUNCH"; vTitle = "Red Flag Detected — Hold Live Deployment";
+      vClass = "v-red"; pClass = "vp-red"; pTxt = "HOLD LIVE"; vTitle = "Red Flag Detected — Hold Live Deployment";
       vDesc += "Kam se kam ek Gate-1 metric RED zone me hai (slippage >1.5%, parity <85%, ya monthly loss >₹15K). Pehle root cause fix karein.";
     } else if (ftAgg.activeDays < 11) {
-      vClass = "v-yellow"; pClass = "vp-yellow"; pTxt = `COLLECTING (${ftAgg.activeDays}/11d)`; vTitle = "Month 1 In Progress — Keep Forward Testing";
+      vClass = "v-yellow"; pClass = "vp-yellow"; pTxt = `COLLECT (${ftAgg.activeDays}/11d)`; vTitle = "Month 1 In Progress — Keep Forward Testing";
       vDesc += "Minimum 1 month (~11 active days) Gate-1 audit ke liye aur 2–3 months (~22–33 active days) final live confidence ke liye complete karein.";
     } else if (hasYellow) {
       vClass = "v-yellow"; pClass = "vp-yellow"; pTxt = "INVESTIGATE"; vTitle = "Yellow Flags — Investigate Before Live";
@@ -1526,7 +1799,7 @@
     document.getElementById("vPill").textContent = pTxt;
     document.getElementById("vDesc").textContent = vDesc;
     document.getElementById("auDaysProg").textContent = `${ftAgg.activeDays} / 33d (3M)`;
-    document.getElementById("auSlipTop").textContent = `${avgSlipPct.toFixed(2)}%/side`;
+    document.getElementById("auSlipTop").textContent = `${avgSlipPct.toFixed(2)}%/s`;
     document.getElementById("auSlipTop").className = `prog-val num ${g2Stat==="green"?"pos":(g2Stat==="red"?"neg":"amber")}`;
     document.getElementById("auNetTop").textContent = fmtRs(ftAgg.net);
     document.getElementById("auNetTop").className = `prog-val num ${ftAgg.net>=0?"pos":"neg"}`;
@@ -1534,28 +1807,27 @@
     // --- LIVE SLIPPAGE DEEP-DIVE & BT RE-PRICER ---
     document.getElementById("auSlipAvg").textContent = `${avgSlipPct.toFixed(2)}%`;
     document.getElementById("auSlipAvg").className = `audit-val num ${g2Stat==="green"?"pos":(g2Stat==="red"?"neg":"amber")}`;
-    document.getElementById("auSlipEnEx").textContent = `Entry ${avgEnPct.toFixed(2)}% · Exit ${avgExPct.toFixed(2)}%`;
+    document.getElementById("auSlipEnEx").textContent = `En ${avgEnPct.toFixed(2)}% · Ex ${avgExPct.toFixed(2)}%`;
     document.getElementById("auSlipRs").textContent = `${totSlipRs>=0?"-":"+"}₹${inr.format(Math.abs(Math.round(totSlipRs)))}`;
-    document.getElementById("auSlipPerTrd").textContent = `Avg ${nTrd ? fmtRs(-totSlipRs/nTrd) : "₹0"} / trade`;
+    document.getElementById("auSlipPerTrd").textContent = `Avg ${nTrd ? fmtRs(-totSlipRs/nTrd) : "₹0"} / trd`;
 
     document.getElementById("auBtAt1").textContent = fmtRs(bt1Agg.net);
     document.getElementById("auBtAt1Rm").textContent = `Ann R/MDD: ${bt1Agg.annRMDD.toFixed(2)}`;
     document.getElementById("auBtAtLive").textContent = fmtRs(btAtLiveAgg.net);
     document.getElementById("auBtAtLive").className = `audit-val num ${btAtLiveAgg.net >= bt1Agg.net ? "pos" : "amber"}`;
-    document.getElementById("auBtAtLiveRm").textContent = `Ann R/MDD: ${btAtLiveAgg.annRMDD.toFixed(2)} (@ ${avgSlipPct.toFixed(2)}%)`;
+    document.getElementById("auBtAtLiveRm").textContent = `R/MDD: ${btAtLiveAgg.annRMDD.toFixed(2)} (@ ${avgSlipPct.toFixed(2)}%)`;
 
-    // Top 3 Worst Slippage Trades in FT
     const worstSlips = ftTrades.slice().sort((a, b) => b.avgSlipPct - a.avgSlipPct).slice(0, 3);
     document.getElementById("auWorstSlips").innerHTML = worstSlips.length
-      ? `<div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;">Highest Slippage Fills (Inspect):</div>` +
+      ? `<div style="font-size:10px;font-family:var(--mono);font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Highest Slippage Fills (Inspect):</div>` +
         worstSlips.map(t => `
-          <div style="display:flex;justify-content:space-between;font-size:11px;padding:5px 0;border-top:1px solid var(--row-border);">
-            <span><b>${t.date.slice(5)}</b> · ${t.strategy} (${t.strike}${t.type})</span>
-            <span class="num ${t.avgSlipPct>1.25?"neg":"amber"}" style="font-weight:700;">+${t.avgSlipPct.toFixed(2)}%/s (-₹${Math.round(t.slipRs)})</span>
+          <div style="display:flex;justify-content:space-between;font-size:11px;padding:6px 0;border-top:1px dashed var(--border);">
+            <span><b class="num">${t.date.slice(5)}</b> · ${t.strategy} (${t.strike}${t.type})</span>
+            <span class="num ${t.avgSlipPct>1.25?"neg":"amber"}" style="font-weight:800;">+${t.avgSlipPct.toFixed(2)}%/s (-₹${Math.round(t.slipRs)})</span>
           </div>`).join("")
       : "";
 
-    // --- PORTFOLIO SIDE-BY-SIDE BENCHMARK ---
+    // --- PORTFOLIO BENCHMARK TABLE ---
     const btAvgDayNet = bt1Agg.activeDays ? bt1Agg.net / bt1Agg.activeDays : 0;
     const ftAvgDayNet = ftAgg.activeDays ? ftAgg.net / ftAgg.activeDays : 0;
     const benchRows = [
@@ -1568,13 +1840,13 @@
     ];
     document.getElementById("auBenchBody").innerHTML = benchRows.map(r => `
       <tr>
-        <td style="font-weight:600;">${r[0]}</td>
+        <td style="font-weight:700;">${r[0]}</td>
         <td class="r num" style="color:var(--muted);">${r[1]}</td>
-        <td class="r num" style="font-weight:700;">${r[2]}</td>
+        <td class="r num" style="font-weight:800;">${r[2]}</td>
         <td class="r">${r[3]}</td>
       </tr>`).join("");
 
-    // --- 8-STRATEGY BT vs FT AUDIT TABLE ---
+    // --- 8-STRATEGY AUDIT TABLE ---
     const ftByStrat = {};
     ftTrades.forEach(t => {
       const k = t.strategy.toLowerCase();
@@ -1584,14 +1856,10 @@
 
     document.getElementById("auStratBody").innerHTML = bt1Solo.map(b => {
       const f = ftByStrat[b.name.toLowerCase()] || { n: 0, w: 0, net: 0, slipSum: 0 };
-      const ftWr = f.n ? (f.w / f.n) * 100 : null;
-      const ftExp = f.n ? f.net / f.n : null;
-      const ftSlip = f.n ? f.slipSum / f.n : null;
-
+      const ftWr = f.n ? (f.w / f.n) * 100 : null, ftExp = f.n ? f.net / f.n : null, ftSlip = f.n ? f.slipSum / f.n : null;
       let actBadge = `<span class="badge b-off">NO TRADES</span>`;
-      if (f.n > 0 && f.n < 3) {
-        actBadge = ftSlip > 1.5 ? `<span class="badge b-c">SLIP HIGH</span>` : `<span class="badge b-off">LOW SAMPLE</span>`;
-      } else if (f.n >= 3) {
+      if (f.n > 0 && f.n < 3) actBadge = ftSlip > 1.5 ? `<span class="badge b-c">SLIP HIGH</span>` : `<span class="badge b-off">LOW SAMPLE</span>`;
+      else if (f.n >= 3) {
         if (ftSlip > 1.5 || ftExp < -300) actBadge = `<span class="badge b-c">PAUSE/FIX</span>`;
         else if (ftExp >= b.exp * 0.5 && ftSlip <= 1.25) actBadge = `<span class="badge b-ap">DEPLOY</span>`;
         else actBadge = `<span class="badge b-b">MONITOR</span>`;
@@ -1601,13 +1869,13 @@
         <td class="r num">${f.n}</td>
         <td class="r num">${b.winPct.toFixed(0)}%→<b>${ftWr!==null?ftWr.toFixed(0)+"%":"—"}</b></td>
         <td class="r num">${fmtCompact(b.exp)}→<b class="${ftExp>=0?"pos":"neg"}">${ftExp!==null?fmtCompact(ftExp):"—"}</b></td>
-        <td class="r num ${ftSlip>1.5?"neg":(ftSlip>0.75?"amber":"pos")}" style="font-weight:700;">${ftSlip!==null?ftSlip.toFixed(2)+"%":"—"}</td>
-        <td class="r num ${f.net>=0?"pos":"neg"}" style="font-weight:700;">${f.n?fmtRs(f.net):"—"}</td>
+        <td class="r num ${ftSlip>1.5?"neg":(ftSlip>0.75?"amber":"pos")}" style="font-weight:800;">${ftSlip!==null?ftSlip.toFixed(2)+"%":"—"}</td>
+        <td class="r num ${f.net>=0?"pos":"neg"}" style="font-weight:800;">${f.n?fmtRs(f.net):"—"}</td>
         <td class="r">${actBadge}</td>
       </tr>`;
     }).join("");
 
-    // --- MONTH-BY-MONTH 2-3 MONTH LOG ---
+    // --- MONTH-BY-MONTH LOG ---
     const moStats = new Map();
     ftDaily.forEach(d => {
       const ym = d.date.slice(0, 7);
@@ -1622,45 +1890,41 @@
       const gTxt = gCls === "b-ap" ? "PASS" : (gCls === "b-b" ? "WATCH" : "HOLD");
       return `<tr>
         <td style="font-weight:700;">${fmtMonthLabel(ym)}</td>
-        <td class="r num">${m.days}</td>
-        <td class="r num">${m.trades}</td>
+        <td class="r num">${m.days}</td><td class="r num">${m.trades}</td>
         <td class="r num ${ms>1.5?"neg":(ms>0.75?"amber":"pos")}">${ms.toFixed(2)}%</td>
-        <td class="r num ${m.net>=0?"pos":"neg"}" style="font-weight:700;">${fmtRs(m.net)}</td>
+        <td class="r num ${m.net>=0?"pos":"neg"}" style="font-weight:800;">${fmtRs(m.net)}</td>
         <td class="r"><span class="badge ${gCls}">${gTxt}</span></td>
       </tr>`;
     }).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No forward test months yet</td></tr>`;
 
-    // --- FT EQUITY vs BT EXPECTED PACE CHART ---
+    // --- FT EQUITY vs BT PACE CHART ---
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const tickCol = isDark ? "#94a3b8" : "#64748b";
-    const gridCol = isDark ? "rgba(36,48,74,0.55)" : "rgba(148,163,184,0.22)";
+    const tickCol = isDark ? "#8f96a3" : "#666970", gridCol = isDark ? "rgba(255,255,255,0.06)" : "rgba(22,24,28,0.08)";
     const labels = ftDaily.map(d => d.date.slice(5));
     let ftCum = 0;
     const ftSeries = [], btPaceSeries = [], livePaceSeries = [];
     ftDaily.forEach((d, idx) => {
-      ftCum += d.net;
-      ftSeries.push(Math.round(ftCum));
+      ftCum += d.net; ftSeries.push(Math.round(ftCum));
       btPaceSeries.push(Math.round(btAvgDayNet * (idx + 1)));
       livePaceSeries.push(Math.round(btAvgDayNet * 0.65 * (idx + 1)));
     });
-
     if (paceChart) paceChart.destroy();
     paceChart = new Chart(document.getElementById("paceChart").getContext("2d"), {
       type: "line",
       data: {
         labels,
         datasets: [
-          { label: "FT Actual", data: ftSeries, borderColor: "#2563eb", backgroundColor: "rgba(37,99,235,0.12)", borderWidth: 2.5, fill: true, pointRadius: 3.5, tension: 0.2 },
-          { label: "BT 1L Pace", data: btPaceSeries, borderColor: "#10b981", borderDash: [6, 4], borderWidth: 2, fill: false, pointRadius: 0 },
-          { label: "Live -35%", data: livePaceSeries, borderColor: "#f59e0b", borderDash: [4, 4], borderWidth: 1.8, fill: false, pointRadius: 0 }
+          { label: "FT Actual", data: ftSeries, borderColor: "#ea580c", backgroundColor: "rgba(234,88,12,0.12)", borderWidth: 2.5, fill: true, pointRadius: 3.5, tension: 0.2 },
+          { label: "BT 1L Pace", data: btPaceSeries, borderColor: "#059669", borderDash: [6, 4], borderWidth: 2, fill: false, pointRadius: 0 },
+          { label: "Live -35%", data: livePaceSeries, borderColor: "#d97706", borderDash: [4, 4], borderWidth: 1.8, fill: false, pointRadius: 0 }
         ]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: tickCol, font: { size: 10 } }, grid: { display: false } },
-          y: { ticks: { color: tickCol, font: { size: 10 }, callback: v => "₹" + (Math.abs(v)>=1000 ? (v/1000).toFixed(1)+"k" : v) }, grid: { color: gridCol } }
+          x: { ticks: { color: tickCol, font: { size: 9.5, family: "ui-monospace, Menlo, monospace" } }, grid: { display: false } },
+          y: { ticks: { color: tickCol, font: { size: 9.5, family: "ui-monospace, Menlo, monospace" }, callback: v => "₹" + (Math.abs(v)>=1000 ? (v/1000).toFixed(1)+"k" : v) }, grid: { color: gridCol } }
         }
       }
     });
@@ -1669,10 +1933,9 @@
   /* ================= STANDARD BT & FT VIEWS ================= */
   function renderOverview() {
     const a = state.agg;
-    document.getElementById("hLabel").textContent = mode === "BT" ? `Z8 Quant Backtest (${selCap} ${selPosture})` : "Zenith 8 Pro Forward Test";
-    document.getElementById("hTag").textContent = dateRange === "ALL" ? `Cap ₹${inr.format(a.capital)}` : `${dateRange} · Cap ₹${inr.format(a.capital)}`;
-    const hNet = document.getElementById("hNet");
-    hNet.textContent = fmtRs(a.net); hNet.className = `hero-val num ${a.net >= 0 ? "pos" : "neg"}`;
+    document.getElementById("hLabel").textContent = mode === "BT" ? `Z8 QUANT BACKTEST · ${selCap} ${selPosture}` : "ZENITH-8 PRO · FORWARD TEST";
+    document.getElementById("hTag").textContent = dateRange === "ALL" ? `CAP ₹${inr.format(a.capital)}` : `${dateRange} · ₹${inr.format(a.capital)}`;
+    animateHeroRs(document.getElementById("hNet"), a.net);
     document.getElementById("hGross").textContent = `Gross: ${fmtRs(a.gross)}`;
     document.getElementById("hBrok").textContent = `Brok: -₹${inr.format(Math.round(a.brok))}`;
     document.getElementById("hTax").textContent = `Taxes: -₹${inr.format(Math.round(a.tax))}`;
@@ -1681,13 +1944,14 @@
     document.getElementById("hGreenMo").textContent = `${a.greenMo}/${a.totalMo} Green Mo`;
     document.getElementById("hDays").textContent = `${a.activeDays} Active Days`;
 
+    // Segmented LED Kill-Switch Meter (16 LEDs)
     const displayPct = Math.min(100, ((mode === "BT" ? a.maxDD : a.curDD) / (a.killLimit || 1)) * 100);
-    const ksBar = document.getElementById("ksFill"); ksBar.style.width = `${displayPct.toFixed(1)}%`;
-    let ksCol = "var(--green)", ksTxt = "SAFE";
-    if (displayPct >= 90) { ksCol = "var(--red)"; ksTxt = "KILL-SWITCH BREACH"; }
-    else if (displayPct >= 60) { ksCol = "var(--amber)"; ksTxt = "CAUTION"; }
-    ksBar.style.background = ksCol;
-    const stEl = document.getElementById("ksStatus"); stEl.textContent = `${displayPct.toFixed(1)}% · ${ksTxt}`; stEl.style.color = ksCol;
+    let ksCol = "var(--green)", ksTxt = "SAFE", ledCls = "g";
+    if (displayPct >= 90) { ksCol = "var(--red)"; ksTxt = "KILL-SWITCH BREACH"; ledCls = "r"; }
+    else if (displayPct >= 60) { ksCol = "var(--amber)"; ksTxt = "CAUTION"; ledCls = "y"; }
+    renderLedStrip("ksLedStrip", Math.round((displayPct / 100) * 16), 16, ledCls);
+    const stEl = document.getElementById("ksStatus");
+    stEl.textContent = `${displayPct.toFixed(1)}% · ${ksTxt}`; stEl.style.color = ksCol;
     document.getElementById("ksCurDD").textContent = `Current DD: -₹${inr.format(Math.round(a.curDD))}`;
     document.getElementById("ksMaxDD").textContent = `Hist Max DD: -₹${inr.format(Math.round(a.maxDD))}`;
     document.getElementById("ksLimit").textContent = `Limit: -₹${inr.format(Math.round(a.killLimit))}`;
@@ -1706,7 +1970,7 @@
     const years = Object.keys(a.yr).sort();
     let html = `<thead><tr><th>Year</th>` + MONTHS.map(m => `<th>${m}</th>`).join("") + `<th>Total</th><th>Max DD</th></tr></thead><tbody>`;
     years.forEach(y => {
-      html += `<tr><td>${y}</td>`;
+      html += `<tr><td class="num">${y}</td>`;
       for (let m = 1; m <= 12; m++) {
         const ym = `${y}-${String(m).padStart(2, "0")}`;
         if (a.monthMap.has(ym)) { const v = a.monthMap.get(ym); html += `<td class="num ${v >= 0 ? "ym-pos" : "ym-neg"}">${fmtCompact(v)}</td>`; }
@@ -1742,7 +2006,7 @@
       if (a.dailyMap.has(ds)) { const v = a.dailyMap.get(ds); moPnl += v; if (v > 0) gD++; else if (v < 0) rD++; if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v); }
     }
     const moEl = document.getElementById("calMoPnl"); moEl.textContent = fmtRs(moPnl); moEl.className = `num ${moPnl >= 0 ? "pos" : "neg"}`;
-    document.getElementById("calMoStats").textContent = `${gD} Green · ${rD} Red days`;
+    document.getElementById("calMoStats").textContent = `${gD}G · ${rD}R DAYS`;
 
     let html = "";
     for (let i = 0; i < startOff; i++) html += `<div class="cal-cell blank"></div>`;
@@ -1760,7 +2024,7 @@
 
     if (selectedCalDate && a.dailyDetail.has(selectedCalDate)) {
       const dd = a.dailyDetail.get(selectedCalDate);
-      document.getElementById("dayDetailDate").textContent = `${selectedCalDate} (${dd.items.length} ${dd.items.length===1?"trade":"trades"})`;
+      document.getElementById("dayDetailDate").textContent = `${selectedCalDate} (${dd.items.length} ${dd.items.length===1?"TRD":"TRDS"})`;
       const totEl = document.getElementById("dayDetailTotal"); totEl.textContent = fmtRs(dd.net); totEl.className = `num ${dd.net >= 0 ? "pos" : "neg"}`;
       document.getElementById("dayM1Val").textContent = `₹${inr.format(Math.round(dd.peakMargin))}`;
       document.getElementById("dayM1Sub").textContent = `Max ${dd.maxConc} open · Tot ₹${inr.format(Math.round(dd.totalMargin))}`;
@@ -1846,10 +2110,10 @@
       document.getElementById("slAvgPct").textContent = `${avgPct.toFixed(2)}% / side`;
       document.getElementById("slSplit").textContent = `En ${(sumEnPct/n).toFixed(2)}% · Ex ${(sumExPct/n).toFixed(2)}%`;
       const v = document.getElementById("slVerdict");
-      v.textContent = avgPct <= 0.75 ? "Green (Clear Pass)" : (avgPct <= 1.25 ? "Yellow (Investigate)" : "Red (Edge Erosion)");
-      v.className = `audit-val ${avgPct <= 0.75 ? "pos" : (avgPct <= 1.25 ? "amber" : "neg")}`;
+      v.textContent = avgPct <= 0.75 ? "GREEN · PASS" : (avgPct <= 1.25 ? "YELLOW · WATCH" : "RED · EROSION");
+      v.className = `audit-val num ${avgPct <= 0.75 ? "pos" : (avgPct <= 1.25 ? "amber" : "neg")}`;
       document.getElementById("slStratBody").innerHTML = Array.from(byS.entries()).map(([k, val]) => `
-        <tr><td style="font-weight:600;">${k}</td><td class="r num">${val.n}</td>
+        <tr><td style="font-weight:700;">${k}</td><td class="r num">${val.n}</td>
         <td class="r num ${(val.pctSum/val.n)>1.5?"neg":((val.pctSum/val.n)>0.75?"amber":"pos")}">${(val.pctSum/val.n).toFixed(2)}%</td>
         <td class="r num ${val.slipRs>0?"neg":"pos"}">${val.slipRs>0?"-":"+"}₹${inr.format(Math.abs(Math.round(val.slipRs)))}</td></tr>`).join("");
       document.getElementById("hdWin").textContent = `${wCnt ? Math.round(wHold / wCnt) : 0} min`;
@@ -1857,15 +2121,15 @@
       document.getElementById("hdAll").textContent = `${Math.round(allHold / n)} min`;
       document.getElementById("hdMinMax").textContent = `${minH === Infinity ? 0 : minH}m / ${maxH}m`;
       document.getElementById("slotTableBody").innerHTML = slots.map(s => `
-        <tr><td style="font-weight:700;">${s.lbl}</td><td class="r num">${s.n}</td>
+        <tr><td style="font-weight:700;" class="num">${s.lbl}</td><td class="r num">${s.n}</td>
         <td class="r num">${s.n?Math.round(s.w/s.n*100):0}%</td><td class="r num">${s.n?(s.slip/s.n).toFixed(2)+"%":"—"}</td>
-        <td class="r num ${s.pnl>=0?"pos":"neg"}" style="font-weight:700;">${fmtRs(s.pnl)}</td></tr>`).join("");
+        <td class="r num ${s.pnl>=0?"pos":"neg"}" style="font-weight:800;">${fmtRs(s.pnl)}</td></tr>`).join("");
     }
 
     document.getElementById("wdTableBody").innerHTML = [1,2,3,4,5].map(i => {
       const d = a.wd[i], wr = d.active ? Math.round(d.wins / d.active * 100) : 0, avg = d.active ? d.pnl / d.active : 0;
       return `<tr><td style="font-weight:700;">${WEEKDAYS[i]}</td><td class="r num">${d.active}</td><td class="r num">${wr}%</td>
-        <td class="r num ${avg>=0?"pos":"neg"}">${fmtRs(avg)}</td><td class="r num ${d.pnl>=0?"pos":"neg"}" style="font-weight:700;">${fmtRs(d.pnl)}</td></tr>`;
+        <td class="r num ${avg>=0?"pos":"neg"}">${fmtRs(avg)}</td><td class="r num ${d.pnl>=0?"pos":"neg"}" style="font-weight:800;">${fmtRs(d.pnl)}</td></tr>`;
     }).join("");
 
     const showBTEx = BT && mode === "BT";
@@ -1879,8 +2143,8 @@
         cHtml += `<tr><td>S${i+1} ${BT.strategies[i].name.split(" ")[1]||""}</td>`;
         for (let j = 0; j < 8; j++) {
           const val = i === j ? 1 : pearson(solo[i].series, solo[j].series);
-          let bg = "var(--accent-bg)", col = "var(--text)";
-          if (i === j) { bg = "var(--card-2)"; col = "var(--muted)"; }
+          let bg = "var(--cobalt-bg)", col = "var(--text)";
+          if (i === j) { bg = "var(--well)"; col = "var(--muted)"; }
           else if (val >= 0.25) { bg = "var(--red-bg)"; col = "var(--red)"; }
           else if (val >= 0.10) { bg = "var(--amber-bg)"; col = "var(--amber)"; }
           else if (val <= -0.05) { bg = "var(--green-bg)"; col = "var(--green)"; }
@@ -1905,13 +2169,13 @@
     let items = [];
     if (mode === "FT" && state.ftEval) {
       items = state.ftEval.trades.slice().reverse();
-      document.getElementById("jrTitle").textContent = "Forward Test Journal (Tap trade to Tag/Note)";
+      document.getElementById("jrTitle").textContent = "FT Journal (Tap to Tag/Note)";
     } else if (state.btEval) {
       state.btEval.dailyRows.slice().reverse().forEach(r => r.items.forEach(it => items.push(it)));
-      document.getElementById("jrTitle").textContent = "Backtest Strategy Fills (Latest 80)";
+      document.getElementById("jrTitle").textContent = "BT Strategy Fills (Latest 80)";
     }
     if (q) items = items.filter(it => `${it.date} ${it.strategy} ${it.instrument} ${it.symbol||""} ${it.strike||""} ${it.type||""} ${it.tag||""} ${it.note||""}`.toLowerCase().includes(q));
-    document.getElementById("journalList").innerHTML = items.slice(0, 80).map(it => renderItemRow(it, true)).join("") || `<div style="text-align:center;color:var(--muted);padding:20px;">No matching trades found</div>`;
+    document.getElementById("journalList").innerHTML = items.slice(0, 80).map(it => renderItemRow(it, true)).join("") || `<div style="text-align:center;color:var(--muted);padding:20px;font-family:var(--mono);font-size:12px;">NO MATCHING TRADES</div>`;
   }
 
   function renderEnginesTab() {
@@ -1922,8 +2186,8 @@
       const lot = sc.lots[i], scd = btEv.stratScaled[i], sl = solo[i], net = stratView === "SCALED" ? scd.net : sl.net;
       return `<div class="strat-card ${lot === 0 && stratView === "SCALED" ? "paused" : ""}">
         <div class="strat-top">
-          <div><div style="font-size:13px;font-weight:700;">S${i+1}. ${st.name}</div>
-            <div style="margin-top:3px;"><span class="badge ${st.index==="SENSEX"?"b-sensex":"b-nifty"}">${st.index} ${st.dte}</span><span class="badge ${lot===0?"b-off":"b-ap"}">${lot===0?"PAUSED":lot+"L ON"}</span></div>
+          <div><div style="font-size:13px;font-weight:800;">S${i+1}. ${st.name}</div>
+            <div style="margin-top:4px;"><span class="badge ${st.index==="SENSEX"?"b-sensex":"b-nifty"}">${st.index} ${st.dte}</span><span class="badge ${lot===0?"b-off":"b-ap"}">${lot===0?"PAUSED":lot+"L ON"}</span></div>
           </div>
           <div class="num ${net>=0?"pos":"neg"}" style="font-weight:800;font-size:14px;">${fmtRs(net)}</div>
         </div>
@@ -1941,8 +2205,8 @@
     document.getElementById("matrixBody").innerHTML = BT.scenarios.map(s => {
       const ev = evalBT(s, state.slip, taxBT, state.brokBT, false), ag = aggregateDaily(ev.dailyRows, s.capVal, 0, ev.p95Mrg);
       return `<tr class="clickable ${s.key===activeKey?"active-row":""}" onclick="selCap='${s.capLabel}';selPosture='${s.posture}';buildPills();setMode('BT');switchTab('overview')">
-        <td style="font-weight:800;">${s.capLabel}</td><td>${s.posture}</td><td class="r num">${s.totalLots}</td>
-        <td class="r num ${ag.net>=0?"pos":"neg"}" style="font-weight:700;">${fmtCompact(ag.net)}</td>
+        <td style="font-weight:800;" class="num">${s.capLabel}</td><td>${s.posture}</td><td class="r num">${s.totalLots}</td>
+        <td class="r num ${ag.net>=0?"pos":"neg"}" style="font-weight:800;">${fmtCompact(ag.net)}</td>
         <td class="r num neg">-₹${inr.format(Math.round(ag.maxDD))}</td><td class="r num" style="font-weight:800;">${ag.annRMDD.toFixed(2)}</td>
         <td class="r num">${ag.greenMo}/${ag.totalMo}</td></tr>`;
     }).join("");
@@ -1950,22 +2214,23 @@
 
   function renderActiveCharts() {
     const a = state.agg, isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const tickCol = isDark ? "#94a3b8" : "#64748b", gridCol = isDark ? "rgba(36,48,74,0.55)" : "rgba(148,163,184,0.22)";
-    const greenHex = isDark ? "#10b981" : "#059669", redHex = isDark ? "#ef4444" : "#dc2626", accHex = isDark ? "#3b82f6" : "#2563eb";
+    const tickCol = isDark ? "#8f96a3" : "#666970", gridCol = isDark ? "rgba(255,255,255,0.06)" : "rgba(22,24,28,0.08)";
+    const greenHex = isDark ? "#10b981" : "#059669", redHex = isDark ? "#f87171" : "#dc2626", accHex = "#ea580c";
+    const monoFont = { size: 9.5, family: "ui-monospace, Menlo, monospace" };
     const yCb = v => "₹" + (Math.abs(v) >= 100000 ? (v / 100000).toFixed(1) + "L" : (Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + "k" : v));
 
     if (activeTab === "overview") {
       if (eqChart) eqChart.destroy();
       eqChart = new Chart(document.getElementById("eqChart").getContext("2d"), {
         type: "line",
-        data: { labels: a.eqLabels, datasets: [{ data: a.eqVals, borderColor: a.net >= 0 ? greenHex : redHex, backgroundColor: a.net >= 0 ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)", borderWidth: 2, fill: true, pointRadius: a.eqVals.length <= 20 ? 3 : 0, tension: 0.2 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+        data: { labels: a.eqLabels, datasets: [{ data: a.eqVals, borderColor: a.net >= 0 ? greenHex : redHex, backgroundColor: a.net >= 0 ? "rgba(5,150,105,0.12)" : "rgba(220,38,38,0.12)", borderWidth: 2, fill: true, pointRadius: a.eqVals.length <= 20 ? 3 : 0, tension: 0.18 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, maxTicksLimit: 6, font: monoFont }, grid: { display: false } }, y: { ticks: { color: tickCol, font: monoFont, callback: yCb }, grid: { color: gridCol } } } }
       });
       if (ddChart) ddChart.destroy();
       ddChart = new Chart(document.getElementById("ddChart").getContext("2d"), {
         type: "line",
-        data: { labels: a.eqLabels, datasets: [{ data: a.ddVals, borderColor: redHex, backgroundColor: "rgba(239,68,68,0.18)", borderWidth: 1.5, fill: true, pointRadius: 0, tension: 0.15 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+        data: { labels: a.eqLabels, datasets: [{ data: a.ddVals, borderColor: redHex, backgroundColor: "rgba(220,38,38,0.18)", borderWidth: 1.5, fill: true, pointRadius: 0, tension: 0.15 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, maxTicksLimit: 6, font: monoFont }, grid: { display: false } }, y: { ticks: { color: tickCol, font: monoFont, callback: yCb }, grid: { color: gridCol } } } }
       });
     }
     if (activeTab === "quant") {
@@ -1973,15 +2238,15 @@
       if (wdChart) wdChart.destroy();
       wdChart = new Chart(document.getElementById("wdChart").getContext("2d"), {
         type: "bar",
-        data: { labels: ["Mon","Tue","Wed","Thu","Fri"], datasets: [{ data: wdVals, backgroundColor: wdVals.map(v => v >= 0 ? greenHex : redHex), borderRadius: 5, maxBarThickness: 38 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, font: { size: 10.5 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+        data: { labels: ["MON","TUE","WED","THU","FRI"], datasets: [{ data: wdVals, backgroundColor: wdVals.map(v => v >= 0 ? greenHex : redHex), borderRadius: 4, maxBarThickness: 36 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, font: monoFont }, grid: { display: false } }, y: { ticks: { color: tickCol, font: monoFont, callback: yCb }, grid: { color: gridCol } } } }
       });
       if (BT && mode === "BT" && window._stressData) {
         if (slipChart) slipChart.destroy();
         slipChart = new Chart(document.getElementById("slipChart").getContext("2d"), {
           type: "bar",
           data: { labels: window._stressData.map(x => (x.sp*100).toFixed(2)+"%"), datasets: [{ data: window._stressData.map(x => Math.round(x.tot)), backgroundColor: window._stressData.map(x => x.tot >= 0 ? accHex : redHex), borderRadius: 4 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, font: { size: 9.5 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, font: monoFont }, grid: { display: false } }, y: { ticks: { color: tickCol, font: monoFont, callback: yCb }, grid: { color: gridCol } } } }
         });
       }
     }
@@ -1994,7 +2259,7 @@
     const t = (FT.trades || []).find(x => String(x.rowNum) === String(rowNum));
     if (!t) return;
     editingTrade = t; selectedTag = t.tag || "";
-    document.getElementById("nmMeta").textContent = `${t.date} · ${t.strategy} · ${t.instrument} ${t.strike} ${t.type} (Entry ₹${fmtPrice(t.entryPrice)} → Exit ₹${fmtPrice(t.exitPrice)})`;
+    document.getElementById("nmMeta").textContent = `${t.date} · ${t.strategy} · ${t.instrument} ${t.strike} ${t.type} (En ₹${fmtPrice(t.entryPrice)} → Ex ₹${fmtPrice(t.exitPrice)})`;
     document.getElementById("nmNote").value = t.note || "";
     renderTagChips();
     document.getElementById("noteModal").classList.add("open");
@@ -2007,16 +2272,16 @@
   async function saveTradeNote() {
     if (!editingTrade) return;
     const url = localStorage.getItem(K.FT_URL), pin = localStorage.getItem(K.FT_PIN), note = document.getElementById("nmNote").value.trim();
-    const btn = document.getElementById("nmSaveBtn"); btn.textContent = "Saving..."; btn.disabled = true;
+    const btn = document.getElementById("nmSaveBtn"); btn.textContent = "SAVING..."; btn.disabled = true;
     try {
       const res = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ pin, action: "updateNote", rowNum: editingTrade.rowNum, tag: selectedTag, note }) });
       const json = await res.json();
       if (json.status !== "ok") throw new Error(json.message || "Error");
       editingTrade.tag = selectedTag; editingTrade.note = note;
       try { localStorage.setItem(K.FT_CACHE, JSON.stringify(FT)); } catch (e) {}
-      closeModal("noteModal"); recomputeAndRender(); showToast("Saved to Google Sheet!");
-    } catch (e) { showToast("Save fail: " + e.message); }
-    finally { btn.textContent = "Save to Google Sheet"; btn.disabled = false; }
+      closeModal("noteModal"); recomputeAndRender(); showToast("SAVED TO GOOGLE SHEET");
+    } catch (e) { showToast("SAVE FAIL: " + e.message); }
+    finally { btn.textContent = "SAVE TO GOOGLE SHEET"; btn.disabled = false; }
   }
 
   function openAddTradeModal() {
@@ -2035,14 +2300,14 @@
       exitTrig: document.getElementById("atExTr").value, tag: document.getElementById("atTag").value, note: document.getElementById("atNote").value
     };
     if (!trade.date || !trade.qty || !trade.entryPrice || !trade.exitPrice) { showToast("Date, Qty, Entry & Exit Price zaroori hain"); return; }
-    const btn = document.getElementById("atSaveBtn"); btn.textContent = "Adding..."; btn.disabled = true;
+    const btn = document.getElementById("atSaveBtn"); btn.textContent = "ADDING..."; btn.disabled = true;
     try {
       const res = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ pin, action: "addTrade", trade }) });
       const json = await res.json();
       if (json.status !== "ok") throw new Error(json.message || "Error");
-      closeModal("addModal"); showToast("Trade added! Syncing..."); loadAllData(true);
-    } catch (e) { showToast("Error: " + e.message); }
-    finally { btn.textContent = "Add Trade to Google Sheet"; btn.disabled = false; }
+      closeModal("addModal"); showToast("TRADE ADDED · SYNCING"); loadAllData(true);
+    } catch (e) { showToast("ERROR: " + e.message); }
+    finally { btn.textContent = "ADD TRADE TO SHEET"; btn.disabled = false; }
   }
 
   function openShareModal(type) { document.getElementById("shareModal").classList.add("open"); renderShareCanvas(type || "summary"); }
@@ -2051,50 +2316,52 @@
     document.getElementById("shBtnCal").className = "seg-btn " + (type === "calendar" ? "act" : "");
     const c = document.getElementById("shareCanvas"), ctx = c.getContext("2d"), a = state.agg;
     c.width = 900; c.height = type === "calendar" ? 960 : 620;
-    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
-    const g = ctx.createLinearGradient(0, 0, 900, 120); g.addColorStop(0, "#0f172a"); g.addColorStop(1, "#1e3a8a");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 118);
-    ctx.fillStyle = "#ffffff"; ctx.font = "800 34px -apple-system, sans-serif";
-    ctx.fillText(mode === "BT" ? "ZENITH-8 PRO · QUANT BACKTEST" : "ZENITH-8 PRO · FORWARD TEST", 44, 62);
-    ctx.fillStyle = "#93c5fd"; ctx.font = "600 20px -apple-system, sans-serif";
+    ctx.fillStyle = "#f8f7f3"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#16181c"; ctx.fillRect(0, 0, 900, 118);
+    // Hardware orange LED accent on card
+    ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(845, 58, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f8f7f3"; ctx.font = "800 32px ui-monospace, Menlo, monospace";
+    ctx.fillText(mode === "BT" ? "ZENITH-8 PRO // QUANT BT" : "ZENITH-8 PRO // FORWARD TEST", 44, 62);
+    ctx.fillStyle = "#a1a8b8"; ctx.font = "600 18px ui-monospace, Menlo, monospace";
     const ymUse = selectedCalMonth || Array.from(a.monthMap.keys()).sort().slice(-1)[0] || "";
-    ctx.fillText(type === "calendar" && ymUse ? `Monthly P&L Calendar · ${fmtMonthLabel(ymUse)}` : `Performance Summary · ${a.activeDays} Active Days (Net of Costs)`, 44, 96);
+    ctx.fillText(type === "calendar" && ymUse ? `MONTHLY EXECUTION MATRIX · ${fmtMonthLabel(ymUse).toUpperCase()}` : `PERFORMANCE TELEMETRY · ${a.activeDays} ACTIVE DAYS (NET OF COSTS)`, 44, 96);
 
     if (type === "summary") {
-      ctx.fillStyle = "#64748b"; ctx.font = "700 20px -apple-system, sans-serif"; ctx.fillText("TOTAL NET P&L", 44, 178);
-      ctx.fillStyle = a.net >= 0 ? "#059669" : "#dc2626"; ctx.font = "800 68px -apple-system, sans-serif"; ctx.fillText(fmtRs(a.net), 44, 252);
+      ctx.fillStyle = "#666970"; ctx.font = "700 18px ui-monospace, Menlo, monospace"; ctx.fillText("TOTAL NET P&L", 44, 176);
+      ctx.fillStyle = a.net >= 0 ? "#059669" : "#dc2626"; ctx.font = "800 66px ui-monospace, Menlo, monospace"; ctx.fillText(fmtRs(a.net), 44, 248);
       const boxes = [
         ["DAY WIN RATE", `${a.winPct.toFixed(1)}% (${a.winDays}W / ${a.lossDays}L)`],
         ["PROFIT FACTOR", `${a.pf ? a.pf.toFixed(2) : "—"} · R:R ${a.rr.toFixed(2)}x`],
         ["MAX DRAWDOWN", `-₹${inr.format(Math.round(a.maxDD))}`],
-        ["GREEN MONTHS", `${a.greenMo} / ${a.totalMo} Months`]
+        ["GREEN MONTHS", `${a.greenMo} / ${a.totalMo} MONTHS`]
       ];
       boxes.forEach((b, idx) => {
-        const bx = 44 + (idx % 2) * 416, by = 296 + Math.floor(idx / 2) * 126;
-        ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(bx, by, 396, 106, 16); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#64748b"; ctx.font = "700 17px -apple-system, sans-serif"; ctx.fillText(b[0], bx + 22, by + 38);
-        ctx.fillStyle = idx === 2 ? "#dc2626" : "#0f172a"; ctx.font = "800 28px -apple-system, sans-serif"; ctx.fillText(b[1], bx + 22, by + 80);
+        const bx = 44 + (idx % 2) * 416, by = 294 + Math.floor(idx / 2) * 126;
+        ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#d7d6ce"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(bx, by, 396, 106, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#666970"; ctx.font = "700 16px ui-monospace, Menlo, monospace"; ctx.fillText(b[0], bx + 22, by + 38);
+        ctx.fillStyle = idx === 2 ? "#dc2626" : "#16181c"; ctx.font = "800 26px ui-monospace, Menlo, monospace"; ctx.fillText(b[1], bx + 22, by + 80);
       });
     } else {
       const [y, m] = ymUse.split("-").map(Number), dim = y ? new Date(y, m, 0).getDate() : 30, off = y ? (new Date(y, m - 1, 1).getDay() + 6) % 7 : 0;
       let moTot = 0, gD = 0, rD = 0;
       for (let d = 1; d <= dim; d++) { const ds = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`; if (a.dailyMap.has(ds)) { const v = a.dailyMap.get(ds); moTot += v; if (v > 0) gD++; else if (v < 0) rD++; } }
-      ctx.fillStyle = moTot >= 0 ? "#059669" : "#dc2626"; ctx.font = "800 46px -apple-system, sans-serif"; ctx.fillText(fmtRs(moTot), 44, 190);
-      ctx.fillStyle = "#64748b"; ctx.font = "700 22px -apple-system, sans-serif"; ctx.fillText(`${gD} Green · ${rD} Red Days`, 560, 185);
-      ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach((dw, i) => { ctx.fillStyle = "#64748b"; ctx.font = "700 18px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.fillText(dw, 94 + i * 118, 240); });
+      ctx.fillStyle = moTot >= 0 ? "#059669" : "#dc2626"; ctx.font = "800 44px ui-monospace, Menlo, monospace"; ctx.fillText(fmtRs(moTot), 44, 188);
+      ctx.fillStyle = "#666970"; ctx.font = "700 20px ui-monospace, Menlo, monospace"; ctx.fillText(`${gD} GREEN · ${rD} RED DAYS`, 540, 184);
+      ["MON","TUE","WED","THU","FRI","SAT","SUN"].forEach((dw, i) => { ctx.fillStyle = "#666970"; ctx.font = "700 17px ui-monospace, Menlo, monospace"; ctx.textAlign = "center"; ctx.fillText(dw, 94 + i * 118, 240); });
       for (let d = 1; d <= dim; d++) {
         const pos = off + d - 1, col = pos % 7, row = Math.floor(pos / 7), x = 44 + col * 118, yy = 260 + row * 106;
         const ds = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`, has = a.dailyMap.has(ds), val = has ? a.dailyMap.get(ds) : 0;
-        ctx.fillStyle = !has ? "#f8fafc" : (val >= 0 ? "#d1fae5" : "#fee2e2");
-        ctx.beginPath(); ctx.roundRect(x, yy, 104, 92, 12); ctx.fill();
-        ctx.textAlign = "center"; ctx.fillStyle = !has ? "#94a3b8" : (val >= 0 ? "#065f46" : "#991b1b");
-        ctx.font = "700 20px -apple-system, sans-serif"; ctx.fillText(String(d), x + 52, yy + 36);
-        if (has) { ctx.font = "800 20px -apple-system, sans-serif"; ctx.fillText(fmtCompact(val), x + 52, yy + 70); }
+        ctx.fillStyle = !has ? "#efeee9" : (val >= 0 ? "#dff7eb" : "#fde4e4");
+        ctx.strokeStyle = !has ? "#d7d6ce" : (val >= 0 ? "#5cc998" : "#e07a7a"); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x, yy, 104, 92, 10); ctx.fill(); ctx.stroke();
+        ctx.textAlign = "center"; ctx.fillStyle = !has ? "#8f96a3" : (val >= 0 ? "#065f46" : "#991b1b");
+        ctx.font = "700 18px ui-monospace, Menlo, monospace"; ctx.fillText(String(d), x + 52, yy + 35);
+        if (has) { ctx.font = "800 19px ui-monospace, Menlo, monospace"; ctx.fillText(fmtCompact(val), x + 52, yy + 70); }
       }
       ctx.textAlign = "left";
     }
-    ctx.fillStyle = "#94a3b8"; ctx.font = "600 16px -apple-system, sans-serif"; ctx.fillText("Generated by ZENITH-8 PRO Quant Terminal", 44, c.height - 24);
+    ctx.fillStyle = "#8f96a3"; ctx.font = "600 15px ui-monospace, Menlo, monospace"; ctx.fillText("ZENITH-8 PRO · HARDWARE QUANT INSTRUMENT", 44, c.height - 24);
     document.getElementById("shareImg").src = c.toDataURL("image/png");
   }
   async function nativeShareCard() {
@@ -2139,7 +2406,7 @@
     const ftU = cleanUrl(document.getElementById("ftUrlIn").value), ftP = document.getElementById("ftPinIn").value.trim();
     const err = document.getElementById("loginErr"), btn = document.getElementById("connectBtn");
     if (!btU && !ftU) { err.textContent = "Kam se kam ek Apps Script URL dalein."; return; }
-    err.textContent = ""; btn.textContent = "Connecting..."; btn.disabled = true;
+    err.textContent = ""; btn.textContent = "CONNECTING..."; btn.disabled = true;
     try {
       if (btU) {
         const j1 = await (await fetch(`${btU}?pin=${encodeURIComponent(btP)}`)).json();
@@ -2155,9 +2422,9 @@
       }
       mode = (BT && FT) ? "AUDIT" : (BT ? "BT" : "FT");
       const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-      showAppShell(`Synced ${t}`);
+      showAppShell(`SYNCED · ${t}`);
     } catch (e) { err.textContent = e.message || "Connect nahi ho paya."; }
-    finally { btn.textContent = "Connect Master App"; btn.disabled = false; }
+    finally { btn.textContent = "CONNECT INSTRUMENT"; btn.disabled = false; }
   }
 
   async function loadAllData(forceFresh = false) {
@@ -2168,13 +2435,13 @@
     if (!forceFresh) {
       try { const c1 = localStorage.getItem(K.BT_CACHE); if (c1) BT = JSON.parse(c1); } catch (e) {}
       try { const c2 = localStorage.getItem(K.FT_CACHE); if (c2) FT = JSON.parse(c2); } catch (e) {}
-      if (BT || FT) showAppShell("Cached · Syncing...");
+      if (BT || FT) showAppShell("CACHED · SYNCING...");
     }
     if (!BT && !FT) {
       document.getElementById("loginView").style.display = "none";
       document.getElementById("appView").style.display = "block";
       document.getElementById("loadingBox").style.display = "block";
-    } else document.getElementById("lastSync").textContent = "Syncing...";
+    } else document.getElementById("lastSync").textContent = "SYNCING...";
 
     try {
       const jobs = [];
@@ -2186,10 +2453,10 @@
       }));
       await Promise.all(jobs);
       const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-      showAppShell(`Synced ${t}`);
+      showAppShell(`SYNCED · ${t}`);
     } catch (e) {
-      if (BT || FT) document.getElementById("lastSync").textContent = "Offline · Cached Data";
-      else document.getElementById("loadingBox").textContent = "Load fail. ↻ Sync tap karein.";
+      if (BT || FT) document.getElementById("lastSync").textContent = "OFFLINE · CACHED";
+      else document.getElementById("loadingBox").textContent = "LOAD FAIL · TAP ↻ SYNC";
     }
   }
 
