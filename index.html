@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="V2 P&L" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>V2 Trading P&L Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #1a2338;
+      --border: #24304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --accent: #3b82f6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:active { opacity: 0.85; }
+    .err-msg { color: var(--red); font-size: 13px; margin-top: 10px; text-align: center; }
+
+    /* Main App */
+    .app { max-width: 760px; margin: 0 auto; padding: 12px 14px; display: none; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 2px 14px;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 20;
+    }
+    .topbar h2 { margin: 0; font-size: 18px; letter-spacing: -0.2px; }
+    .topbar small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .icon-btns { display: flex; gap: 8px; }
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(145deg, #152036 0%, #101726 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .hero-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .hero-val { font-size: 32px; font-weight: 700; margin: 6px 0 8px; letter-spacing: -0.5px; }
+    .hero-sub { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+
+    /* KPI Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .kpi-val { font-size: 18px; font-weight: 700; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Cards & Charts */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .chart-box { position: relative; height: 220px; width: 100%; }
+
+    /* Split Row */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .split-box {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+    .b-nifty { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .b-sensex { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .b-ce { background: var(--green-bg); color: var(--green); }
+    .b-pe { background: var(--red-bg); color: var(--red); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    td { padding: 9px 6px; border-bottom: 1px solid rgba(36, 48, 74, 0.5); }
+    th.r, td.r { text-align: right; }
+
+    /* Trade Rows */
+    .trade-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(36, 48, 74, 0.6);
+    }
+    .trade-item:last-child { border-bottom: none; }
+    .trade-left { display: flex; flex-direction: column; gap: 4px; }
+    .trade-top { font-size: 13px; font-weight: 600; }
+    .trade-meta { font-size: 11px; color: var(--muted); }
+    .trade-pnl { font-size: 15px; font-weight: 700; text-align: right; }
+
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login / Setup View -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h1>Trading P&L Journal</h1>
+      <p>Apna Apps Script Web App URL aur Secret PIN dalein. Ye sirf aapke device me save rahega.</p>
+      <label for="apiUrlInput">Apps Script Web App URL</label>
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+      <label for="pinInput">Secret PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Apna PIN dalein" />
+      <button class="btn" id="connectBtn" onclick="saveAndConnect()">Connect Dashboard</button>
+      <div id="loginErr" class="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="appView" class="app">
+    <div class="topbar">
+      <div>
+        <h2>V2 Portfolio P&L</h2>
+        <small id="lastSync">Loading...</small>
+      </div>
+      <div class="icon-btns">
+        <button class="icon-btn" onclick="loadData()">↻ Sync</button>
+        <button class="icon-btn" onclick="openSettings()">⚙️</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <select id="fInstrument" class="filter-select" onchange="renderAll()">
+        <option value="ALL">All Index</option>
+        <option value="NIFTY">NIFTY</option>
+        <option value="SENSEX">SENSEX</option>
+      </select>
+      <select id="fType" class="filter-select" onchange="renderAll()">
+        <option value="ALL">CE + PE</option>
+        <option value="CE">CE Only</option>
+        <option value="PE">PE Only</option>
+      </select>
+      <select id="fYear" class="filter-select" onchange="renderAll()">
+        <option value="ALL">All Years</option>
+      </select>
+    </div>
+
+    <div id="loadingBox" class="loading">Google Sheet se live data aa raha hai...</div>
+
+    <div id="dashContent" style="display:none;">
+      <!-- Hero P&L -->
+      <div class="hero">
+        <div class="hero-label">Total Net P&L</div>
+        <div id="kTotalPnl" class="hero-val num">₹0</div>
+        <div class="hero-sub">
+          <span id="kTradesCount">0 Trades</span>
+          <span id="kDaysCount">0 Trading Days</span>
+          <span id="kGreenDays">0% Green Days</span>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid">
+        <div class="kpi">
+          <div class="kpi-label">Win Rate</div>
+          <div id="kWinRate" class="kpi-val num">0%</div>
+          <div id="kWinLoss" class="kpi-sub">0W / 0L</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Max Drawdown</div>
+          <div id="kMdd" class="kpi-val num neg">₹0</div>
+          <div id="kReturnMdd" class="kpi-sub">Ret/MDD: 0x</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Profit Factor</div>
+          <div id="kPf" class="kpi-val num">0.00</div>
+          <div id="kAvgWL" class="kpi-sub">Avg W/L: ₹0 / ₹0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Best / Worst Day</div>
+          <div id="kBestDay" class="kpi-val num pos" style="font-size:15px;">₹0</div>
+          <div id="kWorstDay" class="kpi-sub neg num">Worst: ₹0</div>
+        </div>
+      </div>
+
+      <!-- NIFTY vs SENSEX Split -->
+      <div class="card">
+        <div class="card-title">Index Breakdown</div>
+        <div class="split">
+          <div class="split-box">
+            <span class="badge b-nifty">NIFTY</span>
+            <div id="sNiftyPnl" class="kpi-val num" style="margin-top:8px;font-size:17px;">₹0</div>
+            <div id="sNiftyMeta" class="kpi-sub">0 trades · 0% WR</div>
+          </div>
+          <div class="split-box">
+            <span class="badge b-sensex">SENSEX</span>
+            <div id="sSensexPnl" class="kpi-val num" style="margin-top:8px;font-size:17px;">₹0</div>
+            <div id="sSensexMeta" class="kpi-sub">0 trades · 0% WR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Equity Curve -->
+      <div class="card">
+        <div class="card-title">Equity Curve <span>Daily Cumulative</span></div>
+        <div class="chart-box"><canvas id="eqChart"></canvas></div>
+      </div>
+
+      <!-- Monthly Chart -->
+      <div class="card">
+        <div class="card-title">Monthly P&L <span>Bar Chart</span></div>
+        <div class="chart-box"><canvas id="moChart"></canvas></div>
+      </div>
+
+      <!-- Monthly Table -->
+      <div class="card">
+        <div class="card-title">Monthly Summary</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="r">Trades</th>
+                <th class="r">Win %</th>
+                <th class="r">P&L (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="moTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Trades -->
+      <div class="card">
+        <div class="card-title">Recent Trades <span id="recentLabel">Latest 50</span></div>
+        <div id="tradesList"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const LS_URL = "v2_pnl_api_url";
+  const LS_PIN = "v2_pnl_api_pin";
+  let allTrades = [];
+  let eqChartInst = null;
+  let moChartInst = null;
+
+  const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+  function fmtRs(val, showPlus = true) {
+    const num = Math.round(Number(val) || 0);
+    const abs = inr.format(Math.abs(num));
+    if (num < 0) return `-₹${abs}`;
+    if (num > 0 && showPlus) return `+₹${abs}`;
+    return `₹${abs}`;
+  }
+
+  function cleanUrl(raw) {
+    return String(raw || "").trim().split("?")[0];
+  }
+
+  function showLogin(prefill = false) {
+    document.getElementById("loginView").style.display = "flex";
+    document.getElementById("appView").style.display = "none";
+    document.getElementById("loginErr").textContent = "";
+    if (prefill) {
+      document.getElementById("apiUrlInput").value = localStorage.getItem(LS_URL) || "";
+      document.getElementById("pinInput").value = localStorage.getItem(LS_PIN) || "";
+    }
+  }
+
+  function openSettings() { showLogin(true); }
+
+  async function saveAndConnect() {
+    const url = cleanUrl(document.getElementById("apiUrlInput").value);
+    const pin = document.getElementById("pinInput").value.trim();
+    const err = document.getElementById("loginErr");
+    const btn = document.getElementById("connectBtn");
+
+    if (!url.startsWith("https://script.google.com/")) {
+      err.textContent = "Sahi Apps Script Web App URL dalein (https://script.google.com/.../exec)";
+      return;
+    }
+    if (!pin) {
+      err.textContent = "Secret PIN khali nahi ho sakta.";
+      return;
+    }
+
+    err.textContent = "";
+    btn.textContent = "Connecting...";
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
+      const json = await res.json();
+      if (json.status !== "ok") {
+        err.textContent = json.message || "Wrong PIN ya data error.";
+        return;
+      }
+      localStorage.setItem(LS_URL, url);
+      localStorage.setItem(LS_PIN, pin);
+      allTrades = normalizeTrades(json.trades || []);
+      populateYearFilter();
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appView").style.display = "block";
+      document.getElementById("loadingBox").style.display = "none";
+      document.getElementById("dashContent").style.display = "block";
+      updateSyncTime();
+      renderAll();
+    } catch (e) {
+      err.textContent = "Connect nahi ho paya. URL aur internet check karein.";
+    } finally {
+      btn.textContent = "Connect Dashboard";
+      btn.disabled = false;
+    }
+  }
+
+  function normalizeTrades(list) {
+    return list.map(t => ({
+      ...t,
+      pnl: Number(t.pnl) || 0,
+      strike: Number(t.strike) || 0,
+      qty: Number(t.qty) || 0,
+      entryPrice: Number(t.entryPrice) || 0,
+      exitPrice: Number(t.exitPrice) || 0,
+      vix: Number(t.vix) || 0,
+      date: String(t.date || "").trim()
+    }));
+  }
+
+  function updateSyncTime() {
+    const now = new Date();
+    const t = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("lastSync").textContent = `Synced ${t} · ${allTrades.length} trades`;
+  }
+
+  async function loadData() {
+    const url = localStorage.getItem(LS_URL);
+    const pin = localStorage.getItem(LS_PIN);
+    if (!url || !pin) { showLogin(); return; }
+
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("appView").style.display = "block";
+    document.getElementById("loadingBox").style.display = "block";
+    document.getElementById("dashContent").style.display = "none";
+
+    try {
+      const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
+      const json = await res.json();
+      if (json.status !== "ok") { showLogin(true); return; }
+      allTrades = normalizeTrades(json.trades || []);
+      populateYearFilter();
+      document.getElementById("loadingBox").style.display = "none";
+      document.getElementById("dashContent").style.display = "block";
+      updateSyncTime();
+      renderAll();
+    } catch (e) {
+      document.getElementById("loadingBox").textContent = "Data load nahi hua. Sync dabayein ya ⚙️ se URL check karein.";
+    }
+  }
+
+  function populateYearFilter() {
+    const sel = document.getElementById("fYear");
+    const prev = sel.value;
+    const years = Array.from(new Set(allTrades.map(t => t.date.slice(0, 4)).filter(y => /^\d{4}$/.test(y)))).sort().reverse();
+    sel.innerHTML = `<option value="ALL">All Years</option>` + years.map(y => `<option value="${y}">${y}</option>`).join("");
+    if (years.includes(prev)) sel.value = prev;
+  }
+
+  function renderAll() {
+    const fInst = document.getElementById("fInstrument").value;
+    const fType = document.getElementById("fType").value;
+    const fYear = document.getElementById("fYear").value;
+
+    const trades = allTrades.filter(t => {
+      if (fInst !== "ALL" && t.instrument !== fInst) return false;
+      if (fType !== "ALL" && t.type !== fType) return false;
+      if (fYear !== "ALL" && !t.date.startsWith(fYear)) return false;
+      return true;
+    });
+
+    let totalPnl = 0, wins = 0, losses = 0, grossWin = 0, grossLoss = 0;
+    const dailyMap = new Map();
+    const monthMap = new Map();
+    const instStats = { NIFTY: { pnl: 0, n: 0, w: 0 }, SENSEX: { pnl: 0, n: 0, w: 0 } };
+
+    trades.forEach(t => {
+      totalPnl += t.pnl;
+      if (t.pnl > 0) { wins++; grossWin += t.pnl; }
+      else if (t.pnl < 0) { losses++; grossLoss += Math.abs(t.pnl); }
+
+      const d = t.date || "Unknown";
+      dailyMap.set(d, (dailyMap.get(d) || 0) + t.pnl);
+
+      const ym = d.length >= 7 ? d.slice(0, 7) : "Unknown";
+      if (!monthMap.has(ym)) monthMap.set(ym, { pnl: 0, n: 0, w: 0 });
+      const mo = monthMap.get(ym);
+      mo.pnl += t.pnl; mo.n += 1; if (t.pnl > 0) mo.w += 1;
+
+      if (instStats[t.instrument]) {
+        instStats[t.instrument].pnl += t.pnl;
+        instStats[t.instrument].n += 1;
+        if (t.pnl > 0) instStats[t.instrument].w += 1;
+      }
+    });
+
+    const sortedDays = Array.from(dailyMap.keys()).sort();
+    let cum = 0, peak = 0, maxDD = 0, greenDays = 0;
+    let bestDay = -Infinity, worstDay = Infinity;
+    const eqLabels = [], eqData = [];
+
+    sortedDays.forEach(d => {
+      const dp = dailyMap.get(d);
+      cum += dp;
+      if (cum > peak) peak = cum;
+      const dd = peak - cum;
+      if (dd > maxDD) maxDD = dd;
+      if (dp > 0) greenDays++;
+      if (dp > bestDay) bestDay = dp;
+      if (dp < worstDay) worstDay = dp;
+      eqLabels.push(d.slice(2));
+      eqData.push(Math.round(cum));
+    });
+
+    const totalEl = document.getElementById("kTotalPnl");
+    totalEl.textContent = fmtRs(totalPnl);
+    totalEl.className = `hero-val num ${totalPnl >= 0 ? "pos" : "neg"}`;
+
+    const dayCount = sortedDays.length;
+    document.getElementById("kTradesCount").textContent = `${trades.length} Trades`;
+    document.getElementById("kDaysCount").textContent = `${dayCount} Days`;
+    document.getElementById("kGreenDays").textContent = `${dayCount ? Math.round((greenDays / dayCount) * 100) : 0}% Green Days`;
+
+    const wr = trades.length ? ((wins / trades.length) * 100).toFixed(1) : "0.0";
+    document.getElementById("kWinRate").textContent = `${wr}%`;
+    document.getElementById("kWinLoss").textContent = `${wins}W / ${losses}L`;
+
+    document.getElementById("kMdd").textContent = maxDD > 0 ? `-₹${inr.format(Math.round(maxDD))}` : "₹0";
+    const rmdd = maxDD > 0 ? (totalPnl / maxDD).toFixed(2) : "0.00";
+    document.getElementById("kReturnMdd").textContent = `Ret/MDD: ${rmdd}x`;
+
+    const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : (grossWin > 0 ? "∞" : "0.00");
+    const avgW = wins ? Math.round(grossWin / wins) : 0;
+    const avgL = losses ? Math.round(grossLoss / losses) : 0;
+    document.getElementById("kPf").textContent = pf;
+    document.getElementById("kAvgWL").textContent = `Avg: +₹${inr.format(avgW)} / -₹${inr.format(avgL)}`;
+
+    document.getElementById("kBestDay").textContent = dayCount ? fmtRs(bestDay) : "₹0";
+    document.getElementById("kWorstDay").textContent = `Worst: ${dayCount ? fmtRs(worstDay) : "₹0"}`;
+
+    // Index Split
+    ["NIFTY", "SENSEX"].forEach(idx => {
+      const s = instStats[idx];
+      const pEl = document.getElementById(idx === "NIFTY" ? "sNiftyPnl" : "sSensexPnl");
+      const mEl = document.getElementById(idx === "NIFTY" ? "sNiftyMeta" : "sSensexMeta");
+      pEl.textContent = fmtRs(s.pnl);
+      pEl.className = `kpi-val num ${s.pnl >= 0 ? "pos" : "neg"}`;
+      const swr = s.n ? ((s.w / s.n) * 100).toFixed(1) : "0.0";
+      mEl.textContent = `${s.n} trades · ${swr}% WR`;
+    });
+
+    // Equity Curve Chart
+    if (eqChartInst) eqChartInst.destroy();
+    const eqCtx = document.getElementById("eqChart").getContext("2d");
+    const eqColor = totalPnl >= 0 ? "#10b981" : "#ef4444";
+    eqChartInst = new Chart(eqCtx, {
+      type: "line",
+      data: {
+        labels: eqLabels,
+        datasets: [{
+          data: eqData,
+          borderColor: eqColor,
+          backgroundColor: totalPnl >= 0 ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)",
+          borderWidth: 2,
+          fill: true,
+          pointRadius: 0,
+          tension: 0.2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#94a3b8", maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
+          y: { ticks: { color: "#94a3b8", font: { size: 10 }, callback: v => "₹" + (v >= 100000 || v <= -100000 ? (v / 100000).toFixed(1) + "L" : (v / 1000).toFixed(0) + "k") }, grid: { color: "rgba(36,48,74,0.5)" } }
+        }
+      }
+    });
+
+    // Monthly Bar Chart & Table
+    const sortedMonths = Array.from(monthMap.keys()).sort();
+    const moData = sortedMonths.map(m => Math.round(monthMap.get(m).pnl));
+    if (moChartInst) moChartInst.destroy();
+    const moCtx = document.getElementById("moChart").getContext("2d");
+    moChartInst = new Chart(moCtx, {
+      type: "bar",
+      data: {
+        labels: sortedMonths.map(m => m.slice(2)),
+        datasets: [{
+          data: moData,
+          backgroundColor: moData.map(v => v >= 0 ? "#10b981" : "#ef4444"),
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#94a3b8", maxTicksLimit: 8, font: { size: 10 } }, grid: { display: false } },
+          y: { ticks: { color: "#94a3b8", font: { size: 10 }, callback: v => "₹" + (v / 1000).toFixed(0) + "k" }, grid: { color: "rgba(36,48,74,0.5)" } }
+        }
+      }
+    });
+
+    const moTbody = document.getElementById("moTableBody");
+    moTbody.innerHTML = sortedMonths.slice().reverse().map(m => {
+      const d = monthMap.get(m);
+      const mwr = d.n ? Math.round((d.w / d.n) * 100) : 0;
+      const cls = d.pnl >= 0 ? "pos" : "neg";
+      return `<tr>
+        <td class="num">${m}</td>
+        <td class="r num">${d.n}</td>
+        <td class="r num">${mwr}%</td>
+        <td class="r num ${cls}" style="font-weight:600;">${fmtRs(d.pnl)}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No data</td></tr>`;
+
+    // Recent Trades List (Latest 50)
+    const recent = trades.slice().reverse().slice(0, 50);
+    document.getElementById("recentLabel").textContent = `Latest ${recent.length} of ${trades.length}`;
+    document.getElementById("tradesList").innerHTML = recent.map(t => {
+      const iCls = t.instrument === "SENSEX" ? "b-sensex" : "b-nifty";
+      const tCls = t.type === "CE" ? "b-ce" : "b-pe";
+      const pCls = t.pnl >= 0 ? "pos" : "neg";
+      return `<div class="trade-item">
+        <div class="trade-left">
+          <div class="trade-top">
+            <span class="badge ${iCls}">${t.instrument}</span>
+            <span class="badge ${tCls}">${t.strike} ${t.type}</span>
+          </div>
+          <div class="trade-meta num">${t.date} · ${t.entryTime} → ${t.exitTime} · Qty ${t.qty} · ${t.entryPrice}→${t.exitPrice}</div>
+        </div>
+        <div class="trade-pnl num ${pCls}">${fmtRs(t.pnl)}</div>
+      </div>`;
+    }).join("") || `<div style="text-align:center;color:var(--muted);padding:16px;">No trades found</div>`;
+  }
+
+  // Auto-load on start
+  if (localStorage.getItem(LS_URL) && localStorage.getItem(LS_PIN)) {
+    loadData();
+  } else {
+    showLogin();
+  }
+</script>
+</body>
+</html>
