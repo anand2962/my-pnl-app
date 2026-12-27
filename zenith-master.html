@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Z8 Master" />
+  <meta id="themeColorMeta" name="theme-color" content="#f4f6f9" />
+  <link id="appleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="favIcon" rel="icon" type="image/png" href="" />
+  <title>ZENITH-8 PRO — Master Quant Terminal</title>
+  <script>
+    // Auto-generate crisp App Store style Z8 vector PNG icon for iPhone Home Screen
+    (function() {
+      try {
+        var c = document.createElement("canvas");
+        c.width = 512; c.height = 512;
+        var ctx = c.getContext("2d");
+        var g = ctx.createLinearGradient(0, 0, 512, 512);
+        g.addColorStop(0, "#0f172a");
+        g.addColorStop(0.55, "#1e3a8a");
+        g.addColorStop(1, "#2563eb");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 512, 512);
+        // Subtle grid arc
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(420, 90, 210, 0, Math.PI * 2); ctx.stroke();
+        // Green equity line
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 22;
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(64, 388); ctx.lineTo(170, 340); ctx.lineTo(255, 368);
+        ctx.lineTo(355, 278); ctx.lineTo(448, 224);
+        ctx.stroke();
+        // Glow dot
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath(); ctx.arc(448, 224, 22, 0, Math.PI * 2); ctx.fill();
+        // Bold Z8 Monogram
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 185px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Z8", 64, 232);
+        // Sub-badge
+        ctx.fillStyle = "rgba(16,185,129,0.22)";
+        ctx.fillRect(64, 418, 210, 44);
+        ctx.fillStyle = "#6ee7b7";
+        ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("QUANT PRO", 86, 450);
+        var url = c.toDataURL("image/png");
+        document.getElementById("appleIcon").href = url;
+        document.getElementById("favIcon").href = url;
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --topbar-bg: rgba(244, 246, 249, 0.94);
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --hero-bg: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+      --border: #e2e8f0;
+      --row-border: #eef2f6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.11);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.13);
+      --accent: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.11);
+      --purple: #7c3aed;
+      --purple-bg: rgba(124, 58, 237, 0.12);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --cal-empty: #f8fafc;
+      --cal-pos-1: #d1fae5; --cal-pos-1-txt: #065f46;
+      --cal-pos-2: #6ee7b7; --cal-pos-2-txt: #064e3b;
+      --cal-pos-3: #10b981; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: #fee2e2; --cal-neg-1-txt: #991b1b;
+      --cal-neg-2: #fca5a5; --cal-neg-2-txt: #7f1d1d;
+      --cal-neg-3: #ef4444; --cal-neg-3-txt: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --topbar-bg: rgba(11, 15, 25, 0.94);
+      --card: #131a2a;
+      --card-2: #1a2338;
+      --hero-bg: linear-gradient(145deg, #162238 0%, #101726 100%);
+      --border: #24304a;
+      --row-border: rgba(36, 48, 74, 0.55);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --accent: #3b82f6;
+      --accent-bg: rgba(59, 130, 246, 0.18);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.16);
+      --shadow: none;
+      --cal-empty: #161f32;
+      --cal-pos-1: rgba(16, 185, 129, 0.18); --cal-pos-1-txt: #6ee7b7;
+      --cal-pos-2: rgba(16, 185, 129, 0.42); --cal-pos-2-txt: #ecfdf5;
+      --cal-pos-3: #059669; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: rgba(239, 68, 68, 0.18); --cal-neg-1-txt: #fca5a5;
+      --cal-neg-2: rgba(239, 68, 68, 0.42); --cal-neg-2-txt: #fef2f2;
+      --cal-neg-3: #dc2626; --cal-neg-3-txt: #ffffff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .amber { color: var(--amber); }
+
+    /* Setup / Login */
+    .login-wrap { min-height: 92vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .login-card { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .login-card h1 { margin: 0 0 5px; font-size: 21px; }
+    .login-card p { margin: 0 0 16px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+    .sec-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-bottom: 12px; }
+    .sec-box h3 { margin: 0 0 8px; font-size: 12.5px; color: var(--accent); }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 14px; margin-bottom: 10px; outline: none; font-family: inherit;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 11px; background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+    .btn:active { opacity: 0.85; }
+    .btn-sec { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .err-msg { color: var(--red); font-size: 12.5px; margin-top: 8px; text-align: center; }
+
+    /* Shell */
+    .app { max-width: 840px; margin: 0 auto; padding: 8px 13px; display: none; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 2px 10px; position: sticky; top: 0;
+      background: var(--topbar-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 30;
+    }
+    .topbar h2 { margin: 0; font-size: 16.5px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 6px; }
+    .pro-pill { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--accent-bg); color: var(--accent); }
+    .topbar small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .icon-btns { display: flex; gap: 5px; }
+    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 6px 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+    .icon-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Portfolio Switcher */
+    .mode-switch {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 4px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .mode-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 700; padding: 8px 4px; border-radius: 9px; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--accent); color: #fff; }
+
+    /* Controls Card */
+    .ctrl-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 11px 12px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .ctrl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .ctrl-head-title { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .ctrl-toggle-btn { font-size: 11px; font-weight: 700; color: var(--accent); background: none; border: none; padding: 2px 4px; cursor: pointer; }
+    .cap-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 7px; }
+    .post-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
+    .pill-btn { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 7px 4px; border-radius: 9px; cursor: pointer; }
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cost-grid-3 { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 7px; padding-top: 7px; border-top: 1px solid var(--row-border); }
+    .cost-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+    .sel { width: 100%; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 7px 7px; font-size: 12px; font-weight: 600; outline: none; }
+    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 6px 2px; border-radius: 7px; cursor: pointer; }
+    .seg-btn.on { background: var(--green); color: #fff; }
+    .seg-btn.act { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
+    /* Date Range Bar */
+    .range-bar { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--row-border); scrollbar-width: none; }
+    .range-bar::-webkit-scrollbar { display: none; }
+    .rng-pill { flex-shrink: 0; border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+    .rng-pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .custom-dates { display: none; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+    .custom-dates input { margin-bottom: 0; padding: 6px 8px; font-size: 12px; }
+
+    /* Bottom Tab Bar */
+    .tabbar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--topbar-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 5px calc(6px + env(safe-area-inset-bottom)); z-index: 40;
+    }
+    .tab-btn { border: none; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; padding: 4px 2px; border-radius: 10px; cursor: pointer; }
+    .tab-btn .ti { font-size: 16px; line-height: 1.1; }
+    .tab-btn.active { color: var(--accent); background: var(--accent-bg); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Hero, KPIs & Kill-Switch */
+    .hero { background: var(--hero-bg); border: 1px solid var(--border); border-radius: 18px; padding: 15px 16px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .hero-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+    .hero-tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); color: var(--accent); white-space: nowrap; }
+    .hero-val { font-size: 31px; font-weight: 800; margin: 5px 0 7px; letter-spacing: -0.7px; }
+    .hero-strip { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--row-border); }
+    .hero-sub { display: flex; gap: 11px; flex-wrap: wrap; font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    /* Kill Switch Meter */
+    .ks-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .ks-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .ks-bar-bg { width: 100%; height: 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+    .ks-bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+    .ks-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 10.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .kpi-val { font-size: 17px; font-weight: 800; }
+    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .card-title { font-size: 13.5px; font-weight: 700; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .chart-box { position: relative; height: 205px; width: 100%; }
+    .chart-box-sm { position: relative; height: 140px; width: 100%; }
+
+    .audit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .audit-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; }
+    .audit-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .audit-val { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; font-size: 10px; color: var(--muted); padding: 7px 5px; border-bottom: 1px solid var(--border); font-weight: 700; white-space: nowrap; }
+    td { padding: 8px 5px; border-bottom: 1px solid var(--row-border); white-space: nowrap; }
+    th.r, td.r { text-align: right; }
+    tr.active-row { background: var(--accent-bg); }
+    tr.clickable { cursor: pointer; }
+    .ym-table th, .ym-table td { padding: 6px 5px; font-size: 11px; text-align: right; }
+    .ym-table th:first-child, .ym-table td:first-child { text-align: left; font-weight: 700; position: sticky; left: 0; background: var(--card); z-index: 2; }
+    .ym-pos { color: var(--green); font-weight: 600; }
+    .ym-neg { color: var(--red); font-weight: 700; background: var(--red-bg); border-radius: 4px; }
+
+    /* Calendar */
+    .cal-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
+    .cal-arrow { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .cal-arrow:disabled { opacity: 0.35; }
+    .cal-summary { display: flex; justify-content: space-between; align-items: center; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; margin-bottom: 9px; font-size: 12px; }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-weekdays div { text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); padding-bottom: 3px; }
+    .cal-cell { aspect-ratio: 1 / 1.08; border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--cal-empty); border: 1px solid transparent; user-select: none; }
+    .cal-cell.blank { background: transparent; }
+    .cal-cell.has-trade { cursor: pointer; }
+    .cal-cell.selected { border: 2px solid var(--accent); transform: scale(1.03); }
+    .cal-day { font-size: 10px; font-weight: 700; opacity: 0.85; }
+    .cal-pnl { font-size: 9.5px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; max-width: 100%; }
+    .cal-p1 { background: var(--cal-pos-1); color: var(--cal-pos-1-txt); }
+    .cal-p2 { background: var(--cal-pos-2); color: var(--cal-pos-2-txt); }
+    .cal-p3 { background: var(--cal-pos-3); color: var(--cal-pos-3-txt); }
+    .cal-n1 { background: var(--cal-neg-1); color: var(--cal-neg-1-txt); }
+    .cal-n2 { background: var(--cal-neg-2); color: var(--cal-neg-2-txt); }
+    .cal-n3 { background: var(--cal-neg-3); color: var(--cal-neg-3-txt); }
+    .day-detail { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border); display: none; }
+    .day-detail-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .day-margin-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .day-margin-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+
+    /* Badges & Trade Rows */
+    .badge { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-right: 3px; }
+    .b-nifty { background: var(--accent-bg); color: var(--accent); }
+    .b-sensex { background: var(--purple-bg); color: var(--purple); }
+    .b-ce, .b-ap { background: var(--green-bg); color: var(--green); }
+    .b-pe, .b-c { background: var(--red-bg); color: var(--red); }
+    .b-a { background: var(--accent-bg); color: var(--accent); }
+    .b-b, .b-tag { background: var(--amber-bg); color: var(--amber); }
+    .b-off { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
+
+    .trade-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--row-border); gap: 8px; }
+    .trade-item.tappable { cursor: pointer; }
+    .trade-item:last-child { border-bottom: none; }
+    .trade-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .trade-top { font-size: 12.5px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+    .trade-prices { font-size: 11.5px; font-weight: 600; color: var(--text); }
+    .trade-meta { font-size: 10.5px; color: var(--muted); }
+    .trade-note-preview { font-size: 10.5px; color: var(--accent); font-style: italic; margin-top: 1px; }
+    .trade-right { text-align: right; flex-shrink: 0; }
+    .trade-pnl { font-size: 14px; font-weight: 800; }
+
+    /* Search Bar */
+    .search-row { display: flex; gap: 7px; margin-bottom: 10px; }
+    .search-row input { margin-bottom: 0; padding: 9px 11px; font-size: 13px; background: var(--card-2); }
+
+    /* Correlation & Strategy Cards */
+    .corr-table th, .corr-table td { text-align: center; padding: 6px 4px; font-size: 10px; font-weight: 700; }
+    .corr-table th:first-child, .corr-table td:first-child { text-align: left; max-width: 82px; overflow: hidden; text-overflow: ellipsis; }
+    .strat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; margin-bottom: 9px; }
+    .strat-card.paused { opacity: 0.55; }
+    .strat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+    .strat-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--row-border); }
+    .sm-lbl { font-size: 9px; color: var(--muted); font-weight: 600; }
+    .sm-val { font-size: 11.5px; font-weight: 700; margin-top: 1px; }
+    .strat-params { font-size: 10.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+    /* Modals */
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; padding: 10px; }
+    .modal-bg.open { display: flex; }
+    .modal-sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: 0 12px 35px rgba(0,0,0,0.28); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .close-x { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 10px; font-weight: 700; cursor: pointer; }
+    .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 99px; cursor: pointer; }
+    .chip.active { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .share-preview { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; display: block; }
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 700; z-index: 90; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+    .loading { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Saved!</div>
+
+  <!-- Setup / Connect Screen -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h1>ZENITH-8 PRO Master</h1>
+      <p>Apne dono Google Sheets ke Apps Script URLs aur PIN connect karein. Data sirf aapke device me private save hoga.</p>
+
+      <div class="sec-box">
+        <h3>1. Z8 Quant (Backtest Master v3)</h3>
+        <label for="btUrlIn">Backtest Apps Script URL</label>
+        <input id="btUrlIn" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        <label for="btPinIn">Backtest PIN</label>
+        <input id="btPinIn" type="password" inputmode="numeric" placeholder="PIN" />
+      </div>
+
+      <div class="sec-box">
+        <h3>2. Zenith 8 Pro (Forward Test Sheet)</h3>
+        <label for="ftUrlIn">Forward Test Apps Script URL</label>
+        <input id="ftUrlIn" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        <label for="ftPinIn">Forward Test PIN</label>
+        <input id="ftPinIn" type="password" inputmode="numeric" placeholder="PIN" />
+      </div>
+
+      <button class="btn" id="connectBtn" onclick="saveAndConnect()">Connect Master App</button>
+      <div id="loginErr" class="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appView" class="app">
+    <div class="topbar">
+      <div>
+        <h2>ZENITH-8 PRO <span class="pro-pill">MASTER</span></h2>
+        <small id="lastSync">Loading...</small>
+      </div>
+      <div class="icon-btns">
+        <button class="icon-btn" onclick="openShareModal('summary')" title="Share P&L Card">📸</button>
+        <button id="addTradeTopBtn" class="icon-btn primary" onclick="openAddTradeModal()" style="display:none;">+ Trade</button>
+        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Theme">🌙</button>
+        <button class="icon-btn" onclick="loadAllData(true)" title="Sync">↻</button>
+        <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Single Master Portfolio Switcher -->
+    <div class="mode-switch">
+      <button id="mBtnBT" class="mode-btn active" onclick="setMode('BT')">Z8 Quant (BT)</button>
+      <button id="mBtnFT" class="mode-btn" onclick="setMode('FT')">Forward Test</button>
+      <button id="mBtnCOMB" class="mode-btn" onclick="setMode('COMB')">Combined</button>
+    </div>
+
+    <!-- Context Controls Card -->
+    <div class="ctrl-card">
+      <div class="ctrl-head">
+        <span id="ctrlSummary" class="ctrl-head-title">Controls</span>
+        <button id="ctrlToggleBtn" class="ctrl-toggle-btn" onclick="toggleControls()">Hide ▲</button>
+      </div>
+
+      <div id="ctrlBody">
+        <!-- Backtest Controls (Z8 Quant & Combined) -->
+        <div id="btCtrlWrap">
+          <div class="cap-pills" id="capPills"></div>
+          <div class="post-pills" id="postPills"></div>
+          <div class="cost-grid-3">
+            <div>
+              <label for="fSlip">BT Slip / Side</label>
+              <select id="fSlip" class="sel" onchange="recomputeAndRender()">
+                <option value="0">0.00%</option><option value="0.0025">0.25%</option><option value="0.005">0.50%</option>
+                <option value="0.0075">0.75%</option><option value="0.01" selected>1.00%</option><option value="0.0125">1.25%</option>
+                <option value="0.015">1.50%</option><option value="0.0175">1.75%</option><option value="0.02">2.00%</option>
+              </select>
+            </div>
+            <div>
+              <label for="fBrokBT">Brok / Ord</label>
+              <select id="fBrokBT" class="sel" onchange="recomputeAndRender()">
+                <option value="0">₹0</option><option value="5">₹5</option><option value="10" selected>₹10</option>
+                <option value="15">₹15</option><option value="20">₹20</option>
+              </select>
+            </div>
+            <div>
+              <label>2026 Taxes</label>
+              <div class="seg-2">
+                <button id="btnTaxOnBT" class="seg-btn on" onclick="setTaxBT(1)">ON</button>
+                <button id="btnTaxOffBT" class="seg-btn" onclick="setTaxBT(0)">OFF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forward Test Controls (Exact Sheet Qty, No Slippage) -->
+        <div id="ftCtrlWrap" style="display:none;">
+          <div class="cost-grid-2" style="margin-top:0;">
+            <div>
+              <label>Brokerage / Order</label>
+              <div class="seg-3">
+                <button id="btnBrokFT0" class="seg-btn" onclick="setBrokFT(0)">₹0</button>
+                <button id="btnBrokFT10" class="seg-btn act" onclick="setBrokFT(10)">₹10</button>
+                <button id="btnBrokFT20" class="seg-btn" onclick="setBrokFT(20)">₹20</button>
+              </div>
+            </div>
+            <div>
+              <label>2026 Taxes</label>
+              <div class="seg-2">
+                <button id="btnTaxOnFT" class="seg-btn on" onclick="setTaxFT(1)">ON</button>
+                <button id="btnTaxOffFT" class="seg-btn" onclick="setTaxFT(0)">OFF</button>
+              </div>
+            </div>
+          </div>
+          <div class="cost-grid-2">
+            <div>
+              <label for="ftCapIn">Deployed Capital (₹)</label>
+              <input id="ftCapIn" type="number" value="100000" step="10000" style="margin:0;padding:7px 9px;font-size:12.5px;" onchange="onCapInputChange()" />
+            </div>
+            <div>
+              <label for="ftKillIn">Kill-Switch DD Limit (₹)</label>
+              <input id="ftKillIn" type="number" value="45000" step="1000" style="margin:0;padding:7px 9px;font-size:12.5px;" onchange="onCapInputChange()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Date Range Pills (Works across all modes) -->
+        <div class="range-bar">
+          <button class="rng-pill active" data-rng="ALL" onclick="setRange('ALL')">ALL</button>
+          <button class="rng-pill" data-rng="7D" onclick="setRange('7D')">7D</button>
+          <button class="rng-pill" data-rng="30D" onclick="setRange('30D')">30D</button>
+          <button class="rng-pill" data-rng="90D" onclick="setRange('90D')">90D</button>
+          <button class="rng-pill" data-rng="YTD" onclick="setRange('YTD')">YTD</button>
+          <button class="rng-pill" data-rng="CUSTOM" onclick="setRange('CUSTOM')">Custom</button>
+        </div>
+        <div id="customDates" class="custom-dates">
+          <div><label>From</label><input id="dtFrom" type="date" onchange="recomputeAndRender()" /></div>
+          <div><label>To</label><input id="dtTo" type="date" onchange="recomputeAndRender()" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loadingBox" class="loading">Sheets se data load ho raha hai...</div>
+
+    <div id="mainContent" style="display:none;">
+      <!-- TAB 1: OVERVIEW -->
+      <div id="tab-overview" class="tab-pane active">
+        <div class="hero">
+          <div class="hero-top">
+            <div id="hLabel" class="hero-label">Total Net P&L</div>
+            <div id="hTag" class="hero-tag">Z8 Pro</div>
+          </div>
+          <div id="hNet" class="hero-val num">₹0</div>
+          <div class="hero-strip">
+            <span id="hGross" class="num">Gross: ₹0</span>
+            <span id="hBrok" class="num">Brok: -₹0</span>
+            <span id="hTax" class="num">Taxes: -₹0</span>
+          </div>
+          <div class="hero-sub">
+            <span id="hRoiMo">Mo ROI: 0%</span>
+            <span id="hRoiAnn">Ann ROI: 0%</span>
+            <span id="hGreenMo">0 Green Mo</span>
+            <span id="hDays">0 Days</span>
+          </div>
+        </div>
+
+        <!-- Capital ROI & Drawdown Kill-Switch Meter -->
+        <div class="ks-card">
+          <div class="ks-top">
+            <span>🛡️ Drawdown Kill-Switch Meter</span>
+            <span id="ksStatus" class="num pos">0% Used · SAFE</span>
+          </div>
+          <div class="ks-bar-bg"><div id="ksFill" class="ks-bar-fill" style="width:0%;background:var(--green);"></div></div>
+          <div class="ks-meta num">
+            <span id="ksCurDD">Current DD: ₹0</span>
+            <span id="ksMaxDD">Max DD: ₹0</span>
+            <span id="ksLimit">Limit: -₹45,000</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="kpi">
+            <div class="kpi-label">Win Rate & R:R</div>
+            <div id="kWinRR" class="kpi-val num">0%</div>
+            <div id="kWinSub" class="kpi-sub num">0W / 0L</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Max DD & Ann R/MDD</div>
+            <div id="kMdd" class="kpi-val num neg">₹0</div>
+            <div id="kRMDD" class="kpi-sub num">R/MDD: 0.00</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Peak Margin % Capital</div>
+            <div id="kCapUse" class="kpi-val num">0%</div>
+            <div id="kMrgVal" class="kpi-sub num">Peak: ₹0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Profit Factor / Best Day</div>
+            <div id="kPf" class="kpi-val num">0.00</div>
+            <div id="kBW" class="kpi-sub num">Best / Worst</div>
+          </div>
+        </div>
+
+        <!-- Equity Curve -->
+        <div class="card">
+          <div class="card-title">Cumulative Equity Curve <span id="eqSub">Daily Net P&L</span></div>
+          <div class="chart-box"><canvas id="eqChart"></canvas></div>
+        </div>
+
+        <!-- Underwater Drawdown Chart -->
+        <div class="card">
+          <div class="card-title">Underwater Drawdown <span id="ddMeta">Longest: 0d · Rec: 0d</span></div>
+          <div class="chart-box-sm"><canvas id="ddChart"></canvas></div>
+        </div>
+
+        <!-- Monthly Summary Matrix -->
+        <div class="card">
+          <div class="card-title">Year × Month P&L Matrix <span id="ymBadge">0G / 0R</span></div>
+          <div class="table-wrap"><table class="ym-table" id="ymTable"></table></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CALENDAR -->
+      <div id="tab-calendar" class="tab-pane">
+        <div class="card">
+          <div class="card-title">
+            Daily P&L Calendar
+            <button class="icon-btn" style="padding:4px 8px;font-size:11px;" onclick="openShareModal('calendar')">📸 Share Month</button>
+          </div>
+          <div class="cal-nav">
+            <button id="calPrevBtn" class="cal-arrow" onclick="stepCalMonth(-1)">◀</button>
+            <select id="calMonthSel" class="sel" style="flex:1;text-align:center;" onchange="onCalMonthChange()"></select>
+            <button id="calNextBtn" class="cal-arrow" onclick="stepCalMonth(1)">▶</button>
+          </div>
+          <div class="cal-summary">
+            <span id="calMoPnl" class="num" style="font-weight:800;">₹0</span>
+            <span id="calMoStats" style="color:var(--muted);">0G / 0R days</span>
+          </div>
+          <div class="cal-weekdays"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+          <div id="calGrid" class="cal-grid"></div>
+
+          <div id="dayDetailBox" class="day-detail">
+            <div class="day-detail-head">
+              <span id="dayDetailDate">Date</span>
+              <span id="dayDetailTotal" class="num">₹0</span>
+            </div>
+            <div class="day-margin-bar">
+              <div class="day-margin-pill">
+                <div class="audit-lbl" id="dayM1Lbl">Peak Req. Margin</div>
+                <div id="dayM1Val" class="audit-val num">₹0</div>
+                <div id="dayM1Sub" class="kpi-sub">Simultaneous</div>
+              </div>
+              <div class="day-margin-pill">
+                <div class="audit-lbl" id="dayM2Lbl">Day Cost / Total</div>
+                <div id="dayM2Val" class="audit-val num">₹0</div>
+                <div id="dayM2Sub" class="kpi-sub">Brok + Tax</div>
+              </div>
+            </div>
+            <div id="dayDetailTrades"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUANT DEEP -->
+      <div id="tab-quant" class="tab-pane">
+        <!-- Backtest vs Forward Test Scorecard -->
+        <div id="scorecardBox" class="card">
+          <div class="card-title">Backtest vs Forward Test Scorecard <span>1-Lot BT vs Live FT</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Strategy</th><th class="r">FT Trd</th><th class="r">BT→FT WR%</th><th class="r">BT→FT Exp</th><th class="r">FT Slip%</th><th class="r">Status</th>
+                </tr>
+              </thead>
+              <tbody id="scorecardBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Actual Realized Slippage Tracker (FT) -->
+        <div id="slipTrackerCard" class="card">
+          <div class="card-title">Actual Realized Slippage Tracker <span>Trigger vs Trade Price</span></div>
+          <div class="audit-grid" style="margin-bottom:10px;">
+            <div class="audit-item">
+              <div class="audit-lbl">Total Realized Slippage</div>
+              <div id="slTotRs" class="audit-val num neg">₹0</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Avg Slippage / Side</div>
+              <div id="slAvgPct" class="audit-val num">0.00%</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Entry vs Exit Slip</div>
+              <div id="slSplit" class="audit-val num" style="font-size:12px;">0% / 0%</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">vs 1.00% BT Assumption</div>
+              <div id="slVerdict" class="audit-val pos" style="font-size:12.5px;">Within Limit</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Strategy</th><th class="r">Trades</th><th class="r">Avg %/Side</th><th class="r">Total ₹</th></tr></thead>
+              <tbody id="slStratBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Holding Duration Analysis (FT) -->
+        <div id="holdCard" class="card">
+          <div class="card-title">Holding Duration Analysis <span>Entry → Exit Minutes</span></div>
+          <div class="audit-grid" style="margin-bottom:8px;">
+            <div class="audit-item"><div class="audit-lbl">Avg Winning Hold</div><div id="hdWin" class="audit-val num pos">0 min</div></div>
+            <div class="audit-item"><div class="audit-lbl">Avg Losing Hold</div><div id="hdLoss" class="audit-val num neg">0 min</div></div>
+            <div class="audit-item"><div class="audit-lbl">Overall Avg Hold</div><div id="hdAll" class="audit-val num">0 min</div></div>
+            <div class="audit-item"><div class="audit-lbl">Min / Max Hold</div><div id="hdMinMax" class="audit-val num" style="font-size:12.5px;">0 / 0m</div></div>
+          </div>
+        </div>
+
+        <!-- Weekday & Time-Slot Performance -->
+        <div class="card">
+          <div class="card-title">Weekday Performance (Mon–Fri)</div>
+          <div class="chart-box-sm"><canvas id="wdChart"></canvas></div>
+          <div class="table-wrap" style="margin-top:8px;">
+            <table>
+              <thead><tr><th>Day</th><th class="r">Active</th><th class="r">Win %</th><th class="r">Avg</th><th class="r">Net P&L</th></tr></thead>
+              <tbody id="wdTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Entry Time-Slot Breakdown (FT) -->
+        <div id="slotCard" class="card">
+          <div class="card-title">Entry Time-Slot Breakdown <span>Intraday Windows</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Window</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Slip %</th><th class="r">Net P&L</th></tr></thead>
+              <tbody id="slotTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Slippage Stress Curve & 8x8 Correlation (BT) -->
+        <div id="btQuantExtras">
+          <div class="card">
+            <div class="card-title">Slippage Stress Curve (0% → 2%) <span>BT Resilience</span></div>
+            <div class="chart-box-sm"><canvas id="slipChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">8×8 Daily Return Correlation <span>Lower = Smoother</span></div>
+            <div class="table-wrap"><table class="corr-table" id="corrTable"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: JOURNAL & TRADES -->
+      <div id="tab-journal" class="tab-pane">
+        <div class="card">
+          <div class="card-title">
+            <span id="jrTitle" style="color:var(--text);font-size:13.5px;font-weight:700;">Trade Journal</span>
+            <button id="jrAddBtn" class="icon-btn primary" style="padding:5px 9px;font-size:11.5px;" onclick="openAddTradeModal()">+ Add Trade</button>
+          </div>
+          <div class="search-row">
+            <input id="tradeSearch" type="search" placeholder="Search strike, symbol, strategy, tag or note..." oninput="renderJournalTab()" />
+          </div>
+          <div id="journalList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ENGINES & 15-SCENARIO MATRIX -->
+      <div id="tab-engines" class="tab-pane">
+        <div class="card">
+          <div class="card-title">
+            8 Strategy Engines
+            <div class="seg-2" style="width:160px;">
+              <button id="btnStSc" class="seg-btn on" onclick="setStratView('SCALED')">Active</button>
+              <button id="btnStSo" class="seg-btn" onclick="setStratView('SOLO')">1L Solo</button>
+            </div>
+          </div>
+          <div id="stratCardsList"></div>
+        </div>
+        <div id="matrixCard" class="card">
+          <div class="card-title">15-Scenario 3-Posture Matrix <span>Tap row to activate</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Cap</th><th>Posture</th><th class="r">Lots</th><th class="r">35M Net</th><th class="r">Max DD</th><th class="r">R/MDD</th><th class="r">Green</th></tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav id="tabBar" class="tabbar" style="display:none;">
+    <button class="tab-btn active" onclick="switchTab('overview', this)"><span class="ti">📊</span>Overview</button>
+    <button class="tab-btn" onclick="switchTab('calendar', this)"><span class="ti">📅</span>Calendar</button>
+    <button class="tab-btn" onclick="switchTab('quant', this)"><span class="ti">🔬</span>Quant</button>
+    <button class="tab-btn" onclick="switchTab('journal', this)"><span class="ti">📝</span>Journal</button>
+    <button class="tab-btn" onclick="switchTab('engines', this)"><span class="ti">⚙️</span>Engines</button>
+  </nav>
+
+  <!-- MODAL 1: Trade Notes & Mistake Tags -->
+  <div id="noteModal" class="modal-bg" onclick="if(event.target===this)closeModal('noteModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Trade Note & Mistake Tag</h3>
+        <button class="close-x" onclick="closeModal('noteModal')">✕</button>
+      </div>
+      <div id="nmMeta" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+      <label>Quick Tag (Tap to select)</label>
+      <div class="tag-chips" id="tagChips"></div>
+      <label for="nmNote">Trade Note / Observation</label>
+      <textarea id="nmNote" rows="3" placeholder="Execution, market regime ya mistake note likhein..."></textarea>
+      <button id="nmSaveBtn" class="btn" onclick="saveTradeNote()">Save to Google Sheet</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Quick Manual Trade Entry -->
+  <div id="addModal" class="modal-bg" onclick="if(event.target===this)closeModal('addModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>+ Quick Add Trade</h3>
+        <button class="close-x" onclick="closeModal('addModal')">✕</button>
+      </div>
+      <label>Strategy</label>
+      <select id="atStrat" class="sel" style="margin-bottom:10px;"></select>
+      <div class="form-2">
+        <div><label>Date</label><input id="atDate" type="date" /></div>
+        <div><label>Index</label><select id="atInst" class="sel" style="margin-bottom:10px;"><option value="NIFTY">NIFTY</option><option value="SENSEX">SENSEX</option></select></div>
+      </div>
+      <div class="form-2">
+        <div><label>Entry Time</label><input id="atEnT" type="time" value="10:30" /></div>
+        <div><label>Exit Time</label><input id="atExT" type="time" value="14:45" /></div>
+      </div>
+      <div class="form-2">
+        <div><label>Strike</label><input id="atStrike" type="number" placeholder="25500" /></div>
+        <div><label>Type & Side</label>
+          <div class="form-2" style="gap:4px;">
+            <select id="atType" class="sel" style="margin-bottom:10px;"><option value="CE">CE</option><option value="PE">PE</option></select>
+            <select id="atSide" class="sel" style="margin-bottom:10px;"><option value="Buy">Buy</option><option value="Sell">Sell</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="form-2">
+        <div><label>Qty</label><input id="atQty" type="number" value="65" /></div>
+        <div><label>Tag (Optional)</label><input id="atTag" type="text" placeholder="Rule Followed" /></div>
+      </div>
+      <div class="form-2">
+        <div><label>Entry Price (₹)</label><input id="atEnP" type="number" step="0.05" placeholder="150.00" /></div>
+        <div><label>Exit Price (₹)</label><input id="atExP" type="number" step="0.05" placeholder="185.00" /></div>
+      </div>
+      <div class="form-2">
+        <div><label>Entry Trigger (Opt)</label><input id="atEnTr" type="number" step="0.05" placeholder="Same as entry" /></div>
+        <div><label>Exit Trigger (Opt)</label><input id="atExTr" type="number" step="0.05" placeholder="Same as exit" /></div>
+      </div>
+      <label>Note (Optional)</label>
+      <input id="atNote" type="text" placeholder="Manual entry ya adjustment note" />
+      <button id="atSaveBtn" class="btn" onclick="submitManualTrade()">Add Trade to Google Sheet</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Clean Shareable P&L Card -->
+  <div id="shareModal" class="modal-bg" onclick="if(event.target===this)closeModal('shareModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Shareable P&L Card</h3>
+        <button class="close-x" onclick="closeModal('shareModal')">✕</button>
+      </div>
+      <div class="seg-2" style="margin-bottom:10px;">
+        <button id="shBtnSum" class="seg-btn act" onclick="renderShareCanvas('summary')">Summary Card</button>
+        <button id="shBtnCal" class="seg-btn" onclick="renderShareCanvas('calendar')">Monthly Calendar</button>
+      </div>
+      <canvas id="shareCanvas" style="display:none;"></canvas>
+      <img id="shareImg" class="share-preview" alt="P&L Card Preview" />
+      <p style="font-size:11px;color:var(--muted);margin:0 0 10px;text-align:center;">Capital & account details hidden. Tap Share ya image long-press karke Save to Photos karein.</p>
+      <button class="btn" onclick="nativeShareCard()">Share / Save Image</button>
+    </div>
+  </div>
+
+<script>
+  const K = {
+    BT_URL: "z8m_bt_url", BT_PIN: "z8m_bt_pin", BT_CACHE: "z8m_bt_cache",
+    FT_URL: "z8m_ft_url", FT_PIN: "z8m_ft_pin", FT_CACHE: "z8m_ft_cache",
+    THEME: "z8m_theme", FT_CAP: "z8m_ft_cap", FT_KILL: "z8m_ft_kill"
+  };
+
+  const CAPS = ["₹50K", "₹1L", "₹2L", "₹3L", "₹5L"];
+  const POSTURES = ["Defensive", "Conservative", "Balanced"];
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const WEEKDAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const TAG_OPTIONS = ["Rule Followed", "Slippage Spike", "Event Day", "Manual Exit", "Early Exit", "Tech Issue"];
+
+  let BT = null; // Backtest payload
+  let FT = null; // Forward test payload
+  let mode = "BT"; // BT | FT | COMB
+  let activeTab = "overview";
+  let selCap = "₹1L", selPosture = "Balanced", taxBT = 1;
+  let brokFT = 10, taxFT = 1;
+  let dateRange = "ALL";
+  let ctrlOpen = true, stratView = "SCALED";
+  let calMonthsList = [], selectedCalMonth = "", selectedCalDate = "";
+  let editingTrade = null, selectedTag = "";
+
+  let state = null; // Computed metrics for active mode
+  let eqChart = null, ddChart = null, wdChart = null, slipChart = null;
+  const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+
+  function fmtRs(v, plus = true) {
+    const n = Math.round(Number(v) || 0);
+    const a = inr.format(Math.abs(n));
+    if (n < 0) return `-₹${a}`;
+    if (n > 0 && plus) return `+₹${a}`;
+    return `₹${a}`;
+  }
+  function fmtCompact(v) {
+    const n = Math.round(Number(v) || 0);
+    const s = n > 0 ? "+" : (n < 0 ? "-" : "");
+    const a = Math.abs(n);
+    if (a >= 100000) return `${s}${(a / 100000).toFixed(1)}L`;
+    if (a >= 10000) return `${s}${(a / 1000).toFixed(0)}k`;
+    if (a >= 1000) return `${s}${(a / 1000).toFixed(1)}k`;
+    return `${s}${a}`;
+  }
+  function fmtMonthLabel(ym) {
+    const p = ym.split("-");
+    return p.length === 2 ? `${MONTHS[parseInt(p[1], 10) - 1] || p[1]} ${p[0]}` : ym;
+  }
+  function fmtPrice(v) { return (Number(v) || 0).toFixed(2); }
+  function shortTime(s) { return String(s || "").trim().replace(/:00(\s*(?:AM|PM))$/i, "$1"); }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => { t.style.display = "none"; }, 2400);
+  }
+
+  /* Theme */
+  function applyTheme(t) {
+    const th = t === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", th);
+    localStorage.setItem(K.THEME, th);
+    const b = document.getElementById("themeBtn"); if (b) b.textContent = th === "dark" ? "☀️" : "🌙";
+    const m = document.getElementById("themeColorMeta"); if (m) m.content = th === "dark" ? "#0b0f19" : "#f4f6f9";
+  }
+  function toggleTheme() {
+    applyTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
+    if (state) renderActiveCharts();
+  }
+
+  /* Controls */
+  function toggleControls() {
+    ctrlOpen = !ctrlOpen;
+    document.getElementById("ctrlBody").style.display = ctrlOpen ? "block" : "none";
+    document.getElementById("ctrlToggleBtn").textContent = ctrlOpen ? "Hide ▲" : "Edit ▼";
+  }
+  function buildPills() {
+    document.getElementById("capPills").innerHTML = CAPS.map(c => `<button class="pill-btn ${c === selCap ? "active" : ""}" onclick="selCap='${c}';buildPills();recomputeAndRender()">${c}</button>`).join("");
+    document.getElementById("postPills").innerHTML = POSTURES.map(p => `<button class="pill-btn ${p === selPosture ? "active" : ""}" onclick="selPosture='${p}';buildPills();recomputeAndRender()">${p}</button>`).join("");
+  }
+  function setTaxBT(v) {
+    taxBT = v;
+    document.getElementById("btnTaxOnBT").className = "seg-btn " + (v ? "on" : "");
+    document.getElementById("btnTaxOffBT").className = "seg-btn " + (!v ? "act" : "");
+    recomputeAndRender();
+  }
+  function setBrokFT(v) {
+    brokFT = v;
+    [0, 10, 20].forEach(x => document.getElementById("btnBrokFT" + x).className = "seg-btn " + (x === v ? "act" : ""));
+    recomputeAndRender();
+  }
+  function setTaxFT(v) {
+    taxFT = v;
+    document.getElementById("btnTaxOnFT").className = "seg-btn " + (v ? "on" : "");
+    document.getElementById("btnTaxOffFT").className = "seg-btn " + (!v ? "act" : "");
+    recomputeAndRender();
+  }
+  function onCapInputChange() {
+    localStorage.setItem(K.FT_CAP, document.getElementById("ftCapIn").value || "100000");
+    localStorage.setItem(K.FT_KILL, document.getElementById("ftKillIn").value || "45000");
+    recomputeAndRender();
+  }
+  function setRange(r) {
+    dateRange = r;
+    document.querySelectorAll(".rng-pill").forEach(b => b.classList.toggle("active", b.dataset.rng === r));
+    document.getElementById("customDates").style.display = r === "CUSTOM" ? "grid" : "none";
+    recomputeAndRender();
+  }
+  function setStratView(v) {
+    stratView = v;
+    document.getElementById("btnStSc").className = "seg-btn " + (v === "SCALED" ? "on" : "");
+    document.getElementById("btnStSo").className = "seg-btn " + (v === "SOLO" ? "on" : "");
+    renderEnginesTab();
+  }
+  function setMode(m) {
+    if (m === "BT" && !BT) { showToast("Backtest URL connected nahi hai (⚙️)"); return; }
+    if (m === "FT" && !FT) { showToast("Forward Test URL connected nahi hai (⚙️)"); return; }
+    if (m === "COMB" && (!BT && !FT)) return;
+    mode = m;
+    document.getElementById("mBtnBT").classList.toggle("active", m === "BT");
+    document.getElementById("mBtnFT").classList.toggle("active", m === "FT");
+    document.getElementById("mBtnCOMB").classList.toggle("active", m === "COMB");
+    document.getElementById("btCtrlWrap").style.display = (m === "BT" || m === "COMB") && BT ? "block" : "none";
+    document.getElementById("ftCtrlWrap").style.display = (m === "FT" || m === "COMB") && FT ? "block" : "none";
+    document.getElementById("addTradeTopBtn").style.display = (FT && (m === "FT" || m === "COMB")) ? "inline-block" : "none";
+    selectedCalDate = ""; selectedCalMonth = "";
+    recomputeAndRender();
+  }
+  function switchTab(name, btn) {
+    activeTab = name;
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + name).classList.add("active");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    else {
+      const idx = ["overview","calendar","quant","journal","engines"].indexOf(name);
+      document.querySelectorAll(".tab-btn")[idx]?.classList.add("active");
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (state) renderActiveCharts();
+  }
+
+  /* Date Filter Helper */
+  function filterDateRange(datesList, getDateFn) {
+    if (!datesList.length || dateRange === "ALL") return datesList;
+    if (dateRange === "CUSTOM") {
+      const f = document.getElementById("dtFrom").value;
+      const t = document.getElementById("dtTo").value;
+      return datesList.filter(x => {
+        const d = getDateFn(x);
+        if (f && d < f) return false;
+        if (t && d > t) return false;
+        return true;
+      });
+    }
+    // Anchor on latest available date in dataset
+    const maxD = datesList.reduce((m, x) => getDateFn(x) > m ? getDateFn(x) : m, "");
+    if (!maxD) return datesList;
+    const ref = new Date(maxD + "T00:00:00");
+    let cutoff = "";
+    if (dateRange === "YTD") cutoff = maxD.slice(0, 4) + "-01-01";
+    else {
+      const daysBack = dateRange === "7D" ? 7 : (dateRange === "30D" ? 30 : 90);
+      ref.setDate(ref.getDate() - daysBack + 1);
+      cutoff = ref.toISOString().slice(0, 10);
+    }
+    return datesList.filter(x => getDateFn(x) >= cutoff);
+  }
+
+  /* ================= BACKTEST ENGINE ================= */
+  function getActiveScenario() {
+    if (!BT) return null;
+    return BT.scenarios.find(s => s.key === `${selCap}|${selPosture}`) || BT.scenarios[0];
+  }
+
+  function evalBT(sc, slip, taxFlag, brokPerOrder, applyDateFilter = true) {
+    const brokRT = brokPerOrder * 2 * (taxFlag ? 1.18 : 1);
+    const rawDays = applyDateFilter ? filterDateRange(BT.days, r => r[0]) : BT.days;
+    const lots = sc.lots, acts = sc.acts;
+
+    const dailyRows = [];
+    const stratScaled = [0,1,2,3,4,5,6,7].map(() => ({ net: 0, gross: 0, tax: 0, brok: 0, fills: 0, days: 0, wins: 0 }));
+
+    for (let d = 0; d < rawDays.length; d++) {
+      const rec = rawDays[d], date = rec[0];
+      let net = 0, gross = 0, tax = 0, brok = 0, fills = 0, margin = 0;
+      const items = [];
+      for (let i = 0; i < 8; i++) {
+        const lot = lots[i], act = acts[i];
+        if (!lot && !act) continue;
+        const rb = rec[1 + i], rs = rec[9 + i], f = rec[17 + i];
+        if (rb === 0 && rs === 0 && f === 0) continue;
+        const buyA = rb * (1 + slip), sellA = rs * (1 - slip);
+        const tx1 = taxFlag ? (0.001920434 * sellA + 0.000450434 * buyA) : 0;
+        const sGross = (sellA - buyA) * lot, sTax = tx1 * lot, sBrok = f * act * brokRT;
+        const sNet = sGross - sTax - sBrok, sMrg = buyA * lot;
+        gross += sGross; tax += sTax; brok += sBrok; net += sNet; fills += f * act; margin += sMrg;
+        stratScaled[i].net += sNet; stratScaled[i].gross += sGross; stratScaled[i].tax += sTax;
+        stratScaled[i].brok += sBrok; stratScaled[i].fills += f * act;
+        if (f > 0) {
+          stratScaled[i].days++; if (sNet > 0) stratScaled[i].wins++;
+          items.push({
+            source: "BT", date, strategy: BT.strategies[i].name, instrument: BT.strategies[i].index,
+            lot, fills: f, buyVal: sMrg, sellVal: sellA * lot, gross: sGross, tax: sTax, brok: sBrok, net: sNet
+          });
+        }
+      }
+      dailyRows.push({ date, net, gross, tax, brok, fills, peakMargin: margin, totalMargin: margin, maxConc: items.length, items, source: "BT" });
+    }
+    return { dailyRows, stratScaled, sc, p95Mrg: sc.rawP95 * (1 + slip) };
+  }
+
+  function evalBTSolo(slip, taxFlag, brokPerOrder) {
+    const brokRT = brokPerOrder * 2 * (taxFlag ? 1.18 : 1);
+    const res = [0,1,2,3,4,5,6,7].map(() => ({ net: 0, cum: 0, pk: 0, mdd: 0, trades: 0, fills: 0, wins: 0, sumW: 0, sumL: 0, series: [] }));
+    for (let d = 0; d < BT.days.length; d++) {
+      const rec = BT.days[d];
+      for (let i = 0; i < 8; i++) {
+        const rb = rec[1 + i], rs = rec[9 + i], f = rec[17 + i];
+        let sNet = 0;
+        if (rb !== 0 || rs !== 0 || f !== 0) {
+          const buyA = rb * (1 + slip), sellA = rs * (1 - slip);
+          const tx = taxFlag ? (0.001920434 * sellA + 0.000450434 * buyA) : 0;
+          sNet = (sellA - buyA) - tx - (f * brokRT);
+          const r = res[i];
+          r.net += sNet; r.cum += sNet; if (r.cum > r.pk) r.pk = r.cum;
+          if (r.pk - r.cum > r.mdd) r.mdd = r.pk - r.cum;
+          if (f > 0) { r.trades++; r.fills += f; if (sNet > 0) { r.wins++; r.sumW += sNet; } else if (sNet < 0) r.sumL += Math.abs(sNet); }
+        }
+        res[i].series.push(sNet);
+      }
+    }
+    return res.map((r, i) => ({
+      ...r, name: BT.strategies[i].name,
+      winPct: r.trades ? (r.wins / r.trades) * 100 : 0,
+      exp: r.trades ? r.net / r.trades : 0,
+      pf: r.sumL > 0 ? r.sumW / r.sumL : 0,
+      annRMDD: r.mdd > 0 ? (r.net * 12 / 35) / r.mdd : 0
+    }));
+  }
+
+  /* ================= FORWARD TEST ENGINE ================= */
+  function parseTimeMin(str, fallback) {
+    if (typeof fallback === "number" && !isNaN(fallback)) return fallback;
+    const m = String(str || "").trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/);
+    if (!m) return null;
+    let h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+    if (m[3] === "PM" && h < 12) h += 12;
+    if (m[3] === "AM" && h === 12) h = 0;
+    return h * 60 + min;
+  }
+
+  function calcSimultaneousMargin(list) {
+    let total = 0; const evs = [];
+    list.forEach(t => {
+      total += t.margin;
+      const s = t.entryMin, e = t.exitMin;
+      if (s !== null && e !== null) {
+        evs.push({ t: s, d: t.margin, c: 1 }, { t: Math.max(s, e), d: -t.margin, c: -1 });
+      }
+    });
+    if (!evs.length) return { peak: total, total, maxC: list.length };
+    evs.sort((a, b) => a.t - b.t || b.c - a.c);
+    let cm = 0, pm = 0, cc = 0, mc = 0;
+    evs.forEach(ev => { cm += ev.d; cc += ev.c; if (cm > pm) pm = cm; if (cc > mc) mc = cc; });
+    return { peak: pm, total, maxC: mc };
+  }
+
+  function evalFT(applyDateFilter = true) {
+    const raw = FT ? (FT.trades || []) : [];
+    const filtered = applyDateFilter ? filterDateRange(raw, t => t.date) : raw;
+    const trades = filtered.map(t => {
+      const qty = Number(t.qty) || 0;
+      const enP = Number(t.entryPrice) || 0, exP = Number(t.exitPrice) || 0;
+      const enTr = (Number(t.entryTrig) > 0) ? Number(t.entryTrig) : enP;
+      const exTr = (Number(t.exitTrig) > 0) ? Number(t.exitTrig) : exP;
+      const isSell = String(t.side || "").toLowerCase().startsWith("s");
+
+      const gross = Number(t.pnl) || 0;
+      const buyVal = (isSell ? exP : enP) * qty;
+      const sellVal = (isSell ? enP : exP) * qty;
+      const turn = buyVal + sellVal;
+      const margin = enP * qty;
+      const brok = brokFT * 2;
+      let tax = 0;
+      if (taxFT) {
+        const stt = sellVal * 0.0015;
+        const exch = turn * (t.instrument === "SENSEX" ? 0.000325 : 0.0003553);
+        const sebi = turn * 0.000001;
+        const stamp = buyVal * 0.00003;
+        const gst = (brok + exch + sebi) * 0.18;
+        tax = stt + exch + sebi + stamp + gst;
+      }
+      const net = gross - brok - tax;
+
+      // Actual Realized Slippage (positive = adverse slippage cost)
+      const enSlipPts = isSell ? (enTr - enP) : (enP - enTr);
+      const exSlipPts = isSell ? (exP - exTr) : (exTr - exP);
+      const enSlipPct = enTr > 0 ? (enSlipPts / enTr) * 100 : 0;
+      const exSlipPct = exTr > 0 ? (exSlipPts / exTr) * 100 : 0;
+      const avgSlipPct = (enSlipPct + exSlipPct) / 2;
+      const slipRs = (enSlipPts + exSlipPts) * qty;
+
+      const enMin = parseTimeMin(t.entryTime, t.entryMin);
+      const exMin = parseTimeMin(t.exitTime, t.exitMin);
+      const holdMins = (t.holdMins > 0) ? Number(t.holdMins) : (enMin !== null && exMin !== null && exMin >= enMin ? exMin - enMin : 0);
+
+      return {
+        ...t, source: "FT", qty, entryPrice: enP, exitPrice: exP, entryTrig: enTr, exitTrig: exTr,
+        margin, gross, brok, tax, net, enSlipPct, exSlipPct, avgSlipPct, slipRs,
+        entryMin: enMin, exitMin: exMin, holdMins
+      };
+    });
+
+    const byDate = new Map();
+    trades.forEach(t => {
+      if (!byDate.has(t.date)) byDate.set(t.date, []);
+      byDate.get(t.date).push(t);
+    });
+    const dailyRows = Array.from(byDate.keys()).sort().map(date => {
+      const list = byDate.get(date);
+      const m = calcSimultaneousMargin(list);
+      return {
+        date, source: "FT",
+        net: list.reduce((a, x) => a + x.net, 0),
+        gross: list.reduce((a, x) => a + x.gross, 0),
+        tax: list.reduce((a, x) => a + x.tax, 0),
+        brok: list.reduce((a, x) => a + x.brok, 0),
+        fills: list.length, peakMargin: m.peak, totalMargin: m.total, maxConc: m.maxC, items: list
+      };
+    });
+    return { trades, dailyRows };
+  }
+
+  /* ================= UNIFIED SUMMARY AGGREGATOR ================= */
+  function aggregateDaily(dailyRows, capital, killLimit, p95Override = null) {
+    let net = 0, gross = 0, tax = 0, brok = 0, activeDays = 0, winDays = 0, lossDays = 0;
+    let sumW = 0, sumL = 0, bestDay = -Infinity, worstDay = Infinity;
+    let cum = 0, peak = 0, maxDD = 0, maxPeakMrg = 0;
+    let curDDStart = null, maxDDDur = 0, maxRecDur = 0;
+
+    const eqLabels = [], eqVals = [], ddVals = [];
+    const dailyMap = new Map(), dailyDetail = new Map(), monthMap = new Map();
+    const yr = {};
+    const wd = [0,1,2,3,4,5,6].map(() => ({ pnl: 0, active: 0, wins: 0 }));
+
+    dailyRows.forEach(r => {
+      net += r.net; gross += r.gross; tax += r.tax; brok += r.brok;
+      const y = r.date.slice(0, 4), ym = r.date.slice(0, 7);
+      if (!yr[y]) yr[y] = { tot: 0, cum: 0, pk: 0, mdd: 0 };
+      yr[y].tot += r.net; yr[y].cum += r.net;
+      if (yr[y].cum > yr[y].pk) yr[y].pk = yr[y].cum;
+      if (yr[y].pk - yr[y].cum > yr[y].mdd) yr[y].mdd = yr[y].pk - yr[y].cum;
+
+      monthMap.set(ym, (monthMap.get(ym) || 0) + r.net);
+
+      cum += r.net;
+      const dtObj = new Date(r.date + "T00:00:00");
+      if (cum >= peak) {
+        if (curDDStart) {
+          const rec = Math.round((dtObj - curDDStart) / 86400000);
+          if (rec > maxRecDur) maxRecDur = rec;
+          curDDStart = null;
+        }
+        peak = cum;
+      } else {
+        const dd = peak - cum;
+        if (dd > maxDD) maxDD = dd;
+        if (!curDDStart) curDDStart = dtObj;
+        const dur = Math.round((dtObj - curDDStart) / 86400000) + 1;
+        if (dur > maxDDDur) maxDDDur = dur;
+      }
+
+      if (r.fills > 0) {
+        activeDays++;
+        if (r.net > 0) { winDays++; sumW += r.net; }
+        else if (r.net < 0) { lossDays++; sumL += Math.abs(r.net); }
+        if (r.net > bestDay) bestDay = r.net;
+        if (r.net < worstDay) worstDay = r.net;
+        if (r.peakMargin > maxPeakMrg) maxPeakMrg = r.peakMargin;
+        dailyMap.set(r.date, r.net);
+        dailyDetail.set(r.date, r);
+        const dow = dtObj.getDay();
+        wd[dow].pnl += r.net; wd[dow].active++; if (r.net > 0) wd[dow].wins++;
+      }
+
+      eqLabels.push(r.date.slice(2));
+      eqVals.push(Math.round(cum));
+      ddVals.push(-Math.round(peak - cum));
+    });
+
+    const curDD = Math.max(0, peak - cum);
+    let greenMo = 0, redMo = 0;
+    monthMap.forEach(v => { if (v > 0) greenMo++; else if (v < 0) redMo++; });
+
+    const monthsCount = Math.max(1, monthMap.size);
+    const spanDays = dailyRows.length >= 2
+      ? Math.max(1, (new Date(dailyRows[dailyRows.length - 1].date) - new Date(dailyRows[0].date)) / 86400000 + 1)
+      : 30;
+    const effMonths = Math.max(1, spanDays / 30.4375);
+
+    const moRoi = capital ? ((net / effMonths) / capital) * 100 : 0;
+    const annNet = net * (12 / effMonths);
+    const annRoi = capital ? (annNet / capital) * 100 : 0;
+    const annRMDD = maxDD > 0 ? annNet / maxDD : 0;
+    const avgW = winDays ? sumW / winDays : 0, avgL = lossDays ? sumL / lossDays : 0;
+    const peakMrgUsed = p95Override !== null ? p95Override : maxPeakMrg;
+
+    return {
+      net, gross, tax, brok, activeDays, winDays, lossDays,
+      winPct: activeDays ? (winDays / activeDays) * 100 : 0,
+      avgW, avgL, rr: avgL > 0 ? avgW / avgL : 0, pf: sumL > 0 ? sumW / sumL : 0,
+      bestDay: activeDays ? bestDay : 0, worstDay: activeDays ? worstDay : 0,
+      maxDD, curDD, maxDDDur, maxRecDur, greenMo, redMo, totalMo: monthMap.size,
+      capital, killLimit, moRoi, annRoi, annRMDD, peakMrgUsed,
+      capUsePct: capital ? (peakMrgUsed / capital) * 100 : 0,
+      eqLabels, eqVals, ddVals, dailyMap, dailyDetail, monthMap, yr, wd
+    };
+  }
+
+  /* ================= MASTER RECOMPUTE & RENDER ================= */
+  function recomputeAndRender() {
+    const slip = parseFloat(document.getElementById("fSlip").value) || 0;
+    const brokBT = parseFloat(document.getElementById("fBrokBT").value) || 0;
+    const ftCap = Math.max(1000, parseFloat(document.getElementById("ftCapIn").value) || 100000);
+    const ftKill = Math.max(1000, parseFloat(document.getElementById("ftKillIn").value) || 45000);
+
+    const sc = BT ? getActiveScenario() : null;
+    const btEval = (BT && (mode === "BT" || mode === "COMB")) ? evalBT(sc, slip, taxBT, brokBT, true) : null;
+    const ftEval = (FT && (mode === "FT" || mode === "COMB")) ? evalFT(true) : null;
+    const ftAll = FT ? evalFT(false) : null; // Full FT for Scorecard
+    const btSolo = BT ? evalBTSolo(slip, taxBT, brokBT) : null;
+
+    let dailyRows = [], capital = ftCap, killLimit = ftKill, p95Override = null;
+    if (mode === "BT" && btEval) {
+      dailyRows = btEval.dailyRows;
+      capital = sc.capVal;
+      p95Override = btEval.p95Mrg;
+      document.getElementById("ctrlSummary").textContent = `${selCap} · ${selPosture} · ${(slip*100).toFixed(2)}% Slip · ₹${brokBT} · Tax ${taxBT?"ON":"OFF"}`;
+    } else if (mode === "FT" && ftEval) {
+      dailyRows = ftEval.dailyRows;
+      capital = ftCap;
+      killLimit = ftKill;
+      document.getElementById("ctrlSummary").textContent = `FT Live · ₹${brokFT}/ord · Tax ${taxFT?"ON":"OFF"} · Cap ₹${inr.format(ftCap)}`;
+    } else if (mode === "COMB") {
+      const merged = new Map();
+      (btEval ? btEval.dailyRows : []).forEach(r => merged.set(r.date, r));
+      (ftEval ? ftEval.dailyRows : []).forEach(r => {
+        if (merged.has(r.date)) {
+          const b = merged.get(r.date);
+          merged.set(r.date, {
+            ...b, net: b.net + r.net, gross: b.gross + r.gross, tax: b.tax + r.tax, brok: b.brok + r.brok,
+            fills: b.fills + r.fills, peakMargin: b.peakMargin + r.peakMargin, totalMargin: b.totalMargin + r.totalMargin,
+            items: b.items.concat(r.items), source: "COMB"
+          });
+        } else merged.set(r.date, r);
+      });
+      dailyRows = Array.from(merged.keys()).sort().map(k => merged.get(k));
+      capital = sc ? sc.capVal : ftCap;
+      document.getElementById("ctrlSummary").textContent = `Combined (BT ${selCap} ${selPosture} + Live FT)`;
+    }
+
+    const agg = aggregateDaily(dailyRows, capital, killLimit, p95Override);
+    if (mode === "BT" || mode === "COMB") {
+      agg.killLimit = Math.max(1000, Math.round(agg.maxDD * 1.6));
+    }
+
+    state = { agg, btEval, ftEval, ftAll, btSolo, sc, slip, brokBT };
+
+    renderOverview();
+    renderCalendar();
+    renderQuantTab();
+    renderJournalTab();
+    renderEnginesTab();
+    renderActiveCharts();
+  }
+
+  function renderOverview() {
+    const a = state.agg;
+    const modeTitle = mode === "BT" ? `Z8 Quant Backtest (${selCap} ${selPosture})` : (mode === "FT" ? "Zenith 8 Pro Forward Test" : "Combined (Backtest + Forward Test)");
+    document.getElementById("hLabel").textContent = modeTitle;
+    document.getElementById("hTag").textContent = dateRange === "ALL" ? `Cap ₹${inr.format(a.capital)}` : `${dateRange} · Cap ₹${inr.format(a.capital)}`;
+
+    const hNet = document.getElementById("hNet");
+    hNet.textContent = fmtRs(a.net);
+    hNet.className = `hero-val num ${a.net >= 0 ? "pos" : "neg"}`;
+    document.getElementById("hGross").textContent = `Gross: ${fmtRs(a.gross)}`;
+    document.getElementById("hBrok").textContent = `Brok: -₹${inr.format(Math.round(a.brok))}`;
+    document.getElementById("hTax").textContent = `Taxes: -₹${inr.format(Math.round(a.tax))}`;
+    document.getElementById("hRoiMo").textContent = `Mo ROI: ${a.moRoi.toFixed(1)}%`;
+    document.getElementById("hRoiAnn").textContent = `Ann ROI: ${a.annRoi.toFixed(0)}%`;
+    document.getElementById("hGreenMo").textContent = `${a.greenMo}/${a.totalMo} Green Mo`;
+    document.getElementById("hDays").textContent = `${a.activeDays} Active Days`;
+
+    // Kill-Switch Meter
+    const ddRef = mode === "FT" ? a.curDD : a.curDD;
+    const usedPct = Math.min(100, (ddRef / (a.killLimit || 1)) * 100);
+    const maxPct = Math.min(100, (a.maxDD / (a.killLimit || 1)) * 100);
+    const displayPct = Math.max(usedPct, mode === "BT" ? maxPct : usedPct);
+    const ksBar = document.getElementById("ksFill");
+    ksBar.style.width = `${displayPct.toFixed(1)}%`;
+    let ksCol = "var(--green)", ksTxt = "SAFE";
+    if (displayPct >= 90) { ksCol = "var(--red)"; ksTxt = "KILL-SWITCH BREACH"; }
+    else if (displayPct >= 60) { ksCol = "var(--amber)"; ksTxt = "CAUTION"; }
+    ksBar.style.background = ksCol;
+    const stEl = document.getElementById("ksStatus");
+    stEl.textContent = `${displayPct.toFixed(1)}% · ${ksTxt}`;
+    stEl.style.color = ksCol;
+    document.getElementById("ksCurDD").textContent = `Current DD: -₹${inr.format(Math.round(a.curDD))}`;
+    document.getElementById("ksMaxDD").textContent = `Hist Max DD: -₹${inr.format(Math.round(a.maxDD))}`;
+    document.getElementById("ksLimit").textContent = `Limit: -₹${inr.format(Math.round(a.killLimit))}`;
+
+    // KPI Cards
+    document.getElementById("kWinRR").textContent = `${a.winPct.toFixed(1)}% · ${a.rr.toFixed(2)}x`;
+    document.getElementById("kWinSub").textContent = `${a.winDays}W / ${a.lossDays}L days`;
+    document.getElementById("kMdd").textContent = `-₹${inr.format(Math.round(a.maxDD))}`;
+    document.getElementById("kRMDD").textContent = `Ann R/MDD: ${a.annRMDD.toFixed(2)}`;
+    document.getElementById("kCapUse").textContent = `${a.capUsePct.toFixed(1)}%`;
+    document.getElementById("kMrgVal").textContent = `Margin: ₹${inr.format(Math.round(a.peakMrgUsed))}`;
+    document.getElementById("kPf").textContent = a.pf ? a.pf.toFixed(2) : "—";
+    document.getElementById("kBW").innerHTML = `<span class="pos">${fmtCompact(a.bestDay)}</span> / <span class="neg">${fmtCompact(a.worstDay)}</span>`;
+
+    document.getElementById("ddMeta").textContent = `Longest DD: ${a.maxDDDur}d · Max Rec: ${a.maxRecDur}d`;
+
+    // Year x Month Table
+    document.getElementById("ymBadge").textContent = `${a.greenMo} Green · ${a.redMo} Red`;
+    const years = Object.keys(a.yr).sort();
+    let html = `<thead><tr><th>Year</th>` + MONTHS.map(m => `<th>${m}</th>`).join("") + `<th>Total</th><th>Max DD</th></tr></thead><tbody>`;
+    years.forEach(y => {
+      html += `<tr><td>${y}</td>`;
+      for (let m = 1; m <= 12; m++) {
+        const ym = `${y}-${String(m).padStart(2, "0")}`;
+        if (a.monthMap.has(ym)) {
+          const v = a.monthMap.get(ym);
+          html += `<td class="num ${v >= 0 ? "ym-pos" : "ym-neg"}">${fmtCompact(v)}</td>`;
+        } else html += `<td style="color:var(--muted);">—</td>`;
+      }
+      const ys = a.yr[y];
+      html += `<td class="num ${ys.tot >= 0 ? "pos" : "neg"}" style="font-weight:800;">${fmtRs(ys.tot, false)}</td>`;
+      html += `<td class="num neg">-₹${inr.format(Math.round(ys.mdd))}</td></tr>`;
+    });
+    document.getElementById("ymTable").innerHTML = html + `</tbody>`;
+  }
+
+  function renderCalendar() {
+    const a = state.agg;
+    const months = Array.from(a.monthMap.keys()).sort();
+    calMonthsList = months;
+    const sel = document.getElementById("calMonthSel");
+    sel.innerHTML = months.slice().reverse().map(m => `<option value="${m}">${fmtMonthLabel(m)}</option>`).join("") || `<option value="">No Data</option>`;
+    if (!months.includes(selectedCalMonth)) { selectedCalMonth = months[months.length - 1] || ""; selectedCalDate = ""; }
+    if (selectedCalMonth) sel.value = selectedCalMonth;
+
+    const grid = document.getElementById("calGrid"), dBox = document.getElementById("dayDetailBox");
+    if (!selectedCalMonth) { grid.innerHTML = ""; dBox.style.display = "none"; return; }
+
+    const idx = months.indexOf(selectedCalMonth);
+    document.getElementById("calPrevBtn").disabled = idx <= 0;
+    document.getElementById("calNextBtn").disabled = idx >= months.length - 1;
+
+    const [y, m] = selectedCalMonth.split("-").map(Number);
+    const dim = new Date(y, m, 0).getDate();
+    const startOff = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+
+    let moPnl = 0, gD = 0, rD = 0, maxAbs = 2000;
+    for (let d = 1; d <= dim; d++) {
+      const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      if (a.dailyMap.has(ds)) {
+        const v = a.dailyMap.get(ds); moPnl += v;
+        if (v > 0) gD++; else if (v < 0) rD++;
+        if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v);
+      }
+    }
+    const moEl = document.getElementById("calMoPnl");
+    moEl.textContent = fmtRs(moPnl); moEl.className = `num ${moPnl >= 0 ? "pos" : "neg"}`;
+    document.getElementById("calMoStats").textContent = `${gD} Green · ${rD} Red days`;
+
+    let html = "";
+    for (let i = 0; i < startOff; i++) html += `<div class="cal-cell blank"></div>`;
+    for (let d = 1; d <= dim; d++) {
+      const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      if (a.dailyMap.has(ds)) {
+        const v = a.dailyMap.get(ds), r = Math.min(1, Math.abs(v) / maxAbs);
+        const sh = v >= 0 ? (r > 0.62 ? "cal-p3" : r > 0.25 ? "cal-p2" : "cal-p1") : (r > 0.62 ? "cal-n3" : r > 0.25 ? "cal-n2" : "cal-n1");
+        html += `<div class="cal-cell has-trade ${sh} ${selectedCalDate === ds ? "selected" : ""}" onclick="selectedCalDate=(selectedCalDate==='${ds}'?'':'${ds}');renderCalendar()">
+          <div class="cal-day num">${d}</div><div class="cal-pnl num">${fmtCompact(v)}</div>
+        </div>`;
+      } else html += `<div class="cal-cell"><div class="cal-day num" style="color:var(--muted);opacity:0.4;">${d}</div></div>`;
+    }
+    grid.innerHTML = html;
+
+    if (selectedCalDate && a.dailyDetail.has(selectedCalDate)) {
+      const dd = a.dailyDetail.get(selectedCalDate);
+      document.getElementById("dayDetailDate").textContent = `${selectedCalDate} (${dd.items.length} ${dd.items.length===1?"trade":"trades"})`;
+      const totEl = document.getElementById("dayDetailTotal");
+      totEl.textContent = fmtRs(dd.net); totEl.className = `num ${dd.net >= 0 ? "pos" : "neg"}`;
+      document.getElementById("dayM1Val").textContent = `₹${inr.format(Math.round(dd.peakMargin))}`;
+      document.getElementById("dayM1Sub").textContent = `Max ${dd.maxConc} open · Tot ₹${inr.format(Math.round(dd.totalMargin))}`;
+      document.getElementById("dayM2Val").textContent = `-₹${inr.format(Math.round(dd.brok + dd.tax))}`;
+      document.getElementById("dayM2Sub").textContent = `Brok ₹${Math.round(dd.brok)} · Tax ₹${Math.round(dd.tax)}`;
+      document.getElementById("dayDetailTrades").innerHTML = dd.items.map(it => renderItemRow(it, false)).join("");
+      dBox.style.display = "block";
+    } else dBox.style.display = "none";
+  }
+
+  function stepCalMonth(dir) {
+    const i = calMonthsList.indexOf(selectedCalMonth) + dir;
+    if (i >= 0 && i < calMonthsList.length) { selectedCalMonth = calMonthsList[i]; selectedCalDate = ""; renderCalendar(); }
+  }
+  function onCalMonthChange() { selectedCalMonth = document.getElementById("calMonthSel").value; selectedCalDate = ""; renderCalendar(); }
+
+  function renderItemRow(it, showDate = true) {
+    const iCls = it.instrument === "SENSEX" ? "b-sensex" : "b-nifty";
+    const pCls = it.net >= 0 ? "pos" : "neg";
+    if (it.source === "FT") {
+      const tCls = it.type === "CE" ? "b-ce" : "b-pe";
+      const slipBadge = Math.abs(it.avgSlipPct) > 0.01 ? ` · Slip ${it.avgSlipPct >= 0 ? "+" : ""}${it.avgSlipPct.toFixed(2)}%` : "";
+      const tagHtml = it.tag ? `<span class="badge b-tag">${it.tag}</span>` : "";
+      const noteHtml = it.note ? `<div class="trade-note-preview">📝 ${it.note}</div>` : "";
+      return `<div class="trade-item tappable" onclick="openNoteModal('${it.rowNum}')">
+        <div class="trade-left">
+          <div class="trade-top">
+            <span class="badge ${iCls}">${it.instrument}</span>
+            <span class="badge ${tCls}">${it.strike} ${it.type}</span>
+            <span>${it.strategy}</span> ${tagHtml}
+          </div>
+          <div class="trade-prices num">Entry ₹${fmtPrice(it.entryPrice)} → Exit ₹${fmtPrice(it.exitPrice)} · Qty ${it.qty}</div>
+          <div class="trade-meta num">${showDate ? it.date + " · " : ""}${shortTime(it.entryTime)}→${shortTime(it.exitTime)} (${it.holdMins}m) · Mrg ₹${inr.format(Math.round(it.margin))}${slipBadge}</div>
+          ${noteHtml}
+        </div>
+        <div class="trade-right">
+          <div class="trade-pnl num ${pCls}">${fmtRs(it.net)}</div>
+          <div class="trade-meta num">Cost -₹${Math.round(it.brok + it.tax)}</div>
+        </div>
+      </div>`;
+    }
+    return `<div class="trade-item">
+      <div class="trade-left">
+        <div class="trade-top"><span class="badge ${iCls}">${it.instrument}</span> ${it.strategy}</div>
+        <div class="trade-meta num">${showDate ? it.date + " · " : ""}${it.lot} Lots · ${it.fills} Fills · Buy ₹${inr.format(Math.round(it.buyVal))} → Sell ₹${inr.format(Math.round(it.sellVal))}</div>
+      </div>
+      <div class="trade-right">
+        <div class="trade-pnl num ${pCls}">${fmtRs(it.net)}</div>
+        <div class="trade-meta num">Cost -₹${Math.round(it.brok + it.tax)}</div>
+      </div>
+    </div>`;
+  }
+
+  /* ================= QUANT DEEP TAB ================= */
+  function renderQuantTab() {
+    const a = state.agg;
+    const ftTrades = (state.ftEval && state.ftEval.trades) || (state.ftAll && state.ftAll.trades) || [];
+
+    // 1. Backtest vs Forward Test Scorecard (shown whenever both BT & FT exist)
+    const scBox = document.getElementById("scorecardBox");
+    if (BT && state.ftAll) {
+      scBox.style.display = "block";
+      const ftByStrat = {};
+      state.ftAll.trades.forEach(t => {
+        const k = t.strategy.toLowerCase();
+        if (!ftByStrat[k]) ftByStrat[k] = { n: 0, w: 0, net: 0, slipSum: 0 };
+        ftByStrat[k].n++; if (t.net > 0) ftByStrat[k].w++; ftByStrat[k].net += t.net; ftByStrat[k].slipSum += t.avgSlipPct;
+      });
+      document.getElementById("scorecardBody").innerHTML = state.btSolo.map(b => {
+        const f = ftByStrat[b.name.toLowerCase()] || { n: 0, w: 0, net: 0, slipSum: 0 };
+        const ftWr = f.n ? (f.w / f.n) * 100 : null;
+        const ftExp = f.n ? f.net / f.n : null;
+        const ftSlip = f.n ? f.slipSum / f.n : null;
+        let badge = `<span class="badge b-off">NO FT</span>`;
+        if (f.n > 0) {
+          const good = ftExp >= b.exp * 0.5 && ftSlip <= 1.25;
+          badge = good ? `<span class="badge b-ap">ON TRACK</span>` : `<span class="badge b-c">WATCH</span>`;
+        }
+        return `<tr>
+          <td style="font-weight:700;">${b.name.replace(/^(Nifty|Sensex)\s+/i, "")}</td>
+          <td class="r num">${f.n}</td>
+          <td class="r num">${b.winPct.toFixed(0)}%→<b>${ftWr !== null ? ftWr.toFixed(0) + "%" : "—"}</b></td>
+          <td class="r num">${fmtCompact(b.exp)}→<b class="${ftExp >= 0 ? "pos" : "neg"}">${ftExp !== null ? fmtCompact(ftExp) : "—"}</b></td>
+          <td class="r num ${ftSlip > 1 ? "neg" : "pos"}">${ftSlip !== null ? ftSlip.toFixed(2) + "%" : "—"}</td>
+          <td class="r">${badge}</td>
+        </tr>`;
+      }).join("");
+    } else scBox.style.display = "none";
+
+    // 2. Actual Realized Slippage Tracker & Holding Duration & Time Slots (when FT trades exist)
+    const showFTAnalytics = ftTrades.length > 0 && (mode === "FT" || mode === "COMB");
+    document.getElementById("slipTrackerCard").style.display = showFTAnalytics ? "block" : "none";
+    document.getElementById("holdCard").style.display = showFTAnalytics ? "block" : "none";
+    document.getElementById("slotCard").style.display = showFTAnalytics ? "block" : "none";
+
+    if (showFTAnalytics) {
+      let totSlipRs = 0, sumAvgPct = 0, sumEnPct = 0, sumExPct = 0;
+      const byS = new Map();
+      let wHold = 0, wCnt = 0, lHold = 0, lCnt = 0, allHold = 0, minH = Infinity, maxH = 0;
+      const slots = [
+        { lbl: "09:15 – 11:00", min: 555, max: 660, n: 0, w: 0, pnl: 0, slip: 0 },
+        { lbl: "11:00 – 13:30", min: 660, max: 810, n: 0, w: 0, pnl: 0, slip: 0 },
+        { lbl: "13:30 – 15:30", min: 810, max: 960, n: 0, w: 0, pnl: 0, slip: 0 }
+      ];
+
+      ftTrades.forEach(t => {
+        totSlipRs += t.slipRs; sumAvgPct += t.avgSlipPct; sumEnPct += t.enSlipPct; sumExPct += t.exSlipPct;
+        if (!byS.has(t.strategy)) byS.set(t.strategy, { n: 0, slipRs: 0, pctSum: 0 });
+        const st = byS.get(t.strategy); st.n++; st.slipRs += t.slipRs; st.pctSum += t.avgSlipPct;
+
+        allHold += t.holdMins;
+        if (t.holdMins < minH) minH = t.holdMins;
+        if (t.holdMins > maxH) maxH = t.holdMins;
+        if (t.net > 0) { wHold += t.holdMins; wCnt++; } else { lHold += t.holdMins; lCnt++; }
+
+        if (t.entryMin !== null) {
+          const sl = slots.find(s => t.entryMin >= s.min && t.entryMin < s.max) || slots[2];
+          sl.n++; if (t.net > 0) sl.w++; sl.pnl += t.net; sl.slip += t.avgSlipPct;
+        }
+      });
+
+      const n = ftTrades.length;
+      const avgPct = sumAvgPct / n;
+      document.getElementById("slTotRs").textContent = (totSlipRs >= 0 ? "-" : "+") + `₹${inr.format(Math.abs(Math.round(totSlipRs)))}`;
+      document.getElementById("slTotRs").className = `audit-val num ${totSlipRs > 0 ? "neg" : "pos"}`;
+      document.getElementById("slAvgPct").textContent = `${avgPct.toFixed(2)}% / side`;
+      document.getElementById("slSplit").textContent = `En ${(sumEnPct/n).toFixed(2)}% · Ex ${(sumExPct/n).toFixed(2)}%`;
+      const verd = document.getElementById("slVerdict");
+      verd.textContent = avgPct <= 1.0 ? `Better by ${(1 - avgPct).toFixed(2)}%` : `Higher by +${(avgPct - 1).toFixed(2)}%`;
+      verd.className = `audit-val ${avgPct <= 1.0 ? "pos" : "neg"}`;
+
+      document.getElementById("slStratBody").innerHTML = Array.from(byS.entries()).map(([k, v]) => `
+        <tr>
+          <td style="font-weight:600;">${k}</td>
+          <td class="r num">${v.n}</td>
+          <td class="r num ${(v.pctSum/v.n)>1?"neg":"pos"}">${(v.pctSum/v.n).toFixed(2)}%</td>
+          <td class="r num ${v.slipRs>0?"neg":"pos"}">${v.slipRs>0?"-":"+"}₹${inr.format(Math.abs(Math.round(v.slipRs)))}</td>
+        </tr>`).join("");
+
+      document.getElementById("hdWin").textContent = `${wCnt ? Math.round(wHold / wCnt) : 0} min`;
+      document.getElementById("hdLoss").textContent = `${lCnt ? Math.round(lHold / lCnt) : 0} min`;
+      document.getElementById("hdAll").textContent = `${Math.round(allHold / n)} min`;
+      document.getElementById("hdMinMax").textContent = `${minH === Infinity ? 0 : minH}m / ${maxH}m`;
+
+      document.getElementById("slotTableBody").innerHTML = slots.map(s => `
+        <tr>
+          <td style="font-weight:700;">${s.lbl}</td>
+          <td class="r num">${s.n}</td>
+          <td class="r num">${s.n ? Math.round(s.w / s.n * 100) : 0}%</td>
+          <td class="r num">${s.n ? (s.slip / s.n).toFixed(2) + "%" : "—"}</td>
+          <td class="r num ${s.pnl >= 0 ? "pos" : "neg"}" style="font-weight:700;">${fmtRs(s.pnl)}</td>
+        </tr>`).join("");
+    }
+
+    // 3. Weekday Performance (All Modes)
+    document.getElementById("wdTableBody").innerHTML = [1,2,3,4,5].map(i => {
+      const d = a.wd[i], wr = d.active ? Math.round(d.wins / d.active * 100) : 0, avg = d.active ? d.pnl / d.active : 0;
+      return `<tr>
+        <td style="font-weight:700;">${WEEKDAYS[i]}</td>
+        <td class="r num">${d.active}</td>
+        <td class="r num">${wr}%</td>
+        <td class="r num ${avg >= 0 ? "pos" : "neg"}">${fmtRs(avg)}</td>
+        <td class="r num ${d.pnl >= 0 ? "pos" : "neg"}" style="font-weight:700;">${fmtRs(d.pnl)}</td>
+      </tr>`;
+    }).join("");
+
+    // 4. BT Extras (Slippage Stress + 8x8 Correlation)
+    const showBTEx = BT && (mode === "BT" || mode === "COMB");
+    document.getElementById("btQuantExtras").style.display = showBTEx ? "block" : "none";
+    if (showBTEx) {
+      const slipPts = [0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.02];
+      window._stressData = slipPts.map(sp => {
+        const ev = evalBT(state.sc, sp, taxBT, state.brokBT, false);
+        const tot = ev.dailyRows.reduce((acc, r) => acc + r.net, 0);
+        return { sp, tot };
+      });
+      const solo = state.btSolo;
+      let cHtml = `<thead><tr><th>Engine</th>` + [1,2,3,4,5,6,7,8].map(n => `<th>S${n}</th>`).join("") + `</tr></thead><tbody>`;
+      for (let i = 0; i < 8; i++) {
+        cHtml += `<tr><td>S${i+1} ${BT.strategies[i].name.split(" ")[1]||""}</td>`;
+        for (let j = 0; j < 8; j++) {
+          const val = i === j ? 1 : pearson(solo[i].series, solo[j].series);
+          let bg = "var(--accent-bg)", col = "var(--text)";
+          if (i === j) { bg = "var(--card-2)"; col = "var(--muted)"; }
+          else if (val >= 0.25) { bg = "var(--red-bg)"; col = "var(--red)"; }
+          else if (val >= 0.10) { bg = "var(--amber-bg)"; col = "var(--amber)"; }
+          else if (val <= -0.05) { bg = "var(--green-bg)"; col = "var(--green)"; }
+          cHtml += `<td class="num" style="background:${bg};color:${col};border-radius:4px;">${i===j?"—":val.toFixed(2)}</td>`;
+        }
+        cHtml += `</tr>`;
+      }
+      document.getElementById("corrTable").innerHTML = cHtml + `</tbody>`;
+    }
+  }
+
+  function pearson(x, y) {
+    const n = x.length; let sx=0, sy=0, sxx=0, syy=0, sxy=0;
+    for (let i=0; i<n; i++) { sx+=x[i]; sy+=y[i]; sxx+=x[i]*x[i]; syy+=y[i]*y[i]; sxy+=x[i]*y[i]; }
+    const den = Math.sqrt((n*sxx - sx*sx) * (n*syy - sy*sy));
+    return den > 0 ? (n*sxy - sx*sy) / den : 0;
+  }
+
+  /* ================= JOURNAL TAB (SEARCH + WRITE-BACK) ================= */
+  function renderJournalTab() {
+    const q = (document.getElementById("tradeSearch").value || "").trim().toLowerCase();
+    document.getElementById("jrAddBtn").style.display = FT ? "inline-block" : "none";
+
+    let items = [];
+    if (mode === "FT" && state.ftEval) {
+      items = state.ftEval.trades.slice().reverse();
+      document.getElementById("jrTitle").textContent = "Forward Test Journal (Tap trade to add Note/Tag)";
+    } else if (mode === "COMB") {
+      const ft = state.ftEval ? state.ftEval.trades.slice().reverse() : [];
+      items = ft;
+      document.getElementById("jrTitle").textContent = "Live Forward Test Trades (Tap to tag/note)";
+    } else if (state.btEval) {
+      state.btEval.dailyRows.slice().reverse().forEach(r => r.items.forEach(it => items.push(it)));
+      document.getElementById("jrTitle").textContent = "Backtest Strategy Fills (Latest 80)";
+    }
+
+    if (q) {
+      items = items.filter(it => {
+        const hay = `${it.date} ${it.strategy} ${it.instrument} ${it.symbol||""} ${it.strike||""} ${it.type||""} ${it.tag||""} ${it.note||""}`.toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+    const shown = items.slice(0, 80);
+    document.getElementById("journalList").innerHTML = shown.map(it => renderItemRow(it, true)).join("") ||
+      `<div style="text-align:center;color:var(--muted);padding:20px;">No matching trades found</div>`;
+  }
+
+  /* ================= ENGINES & 15 MATRIX TAB ================= */
+  function renderEnginesTab() {
+    if (!BT) {
+      document.getElementById("stratCardsList").innerHTML = `<div style="color:var(--muted);font-size:12.5px;">Connect Z8 Quant Backtest URL in ⚙️ to view 8-Engine Blueprint & 15-Scenario Matrix.</div>`;
+      document.getElementById("matrixCard").style.display = "none";
+      return;
+    }
+    document.getElementById("matrixCard").style.display = "block";
+    const sc = getActiveScenario();
+    const btEv = state.btEval || evalBT(sc, state.slip, taxBT, state.brokBT, false);
+    const solo = state.btSolo;
+
+    document.getElementById("stratCardsList").innerHTML = BT.strategies.map((st, i) => {
+      const lot = sc.lots[i], scd = btEv.stratScaled[i], sl = solo[i];
+      const net = stratView === "SCALED" ? scd.net : sl.net;
+      return `<div class="strat-card ${lot === 0 && stratView === "SCALED" ? "paused" : ""}">
+        <div class="strat-top">
+          <div>
+            <div style="font-size:13px;font-weight:700;">S${i+1}. ${st.name}</div>
+            <div style="margin-top:3px;">
+              <span class="badge ${st.index==="SENSEX"?"b-sensex":"b-nifty"}">${st.index} ${st.dte}</span>
+              <span class="badge ${lot===0?"b-off":"b-ap"}">${lot===0?"PAUSED":lot+"L ON"}</span>
+            </div>
+          </div>
+          <div class="num ${net>=0?"pos":"neg"}" style="font-weight:800;font-size:14px;">${fmtRs(net)}</div>
+        </div>
+        <div class="strat-metrics">
+          <div><div class="sm-lbl">${stratView==="SCALED"?"Qty":"Solo MDD"}</div><div class="sm-val num">${stratView==="SCALED"?lot*st.lotQty:"-₹"+inr.format(Math.round(sl.mdd))}</div></div>
+          <div><div class="sm-lbl">Win %</div><div class="sm-val num">${stratView==="SCALED"?(scd.days?Math.round(scd.wins/scd.days*100):0):sl.winPct.toFixed(0)}%</div></div>
+          <div><div class="sm-lbl">${stratView==="SCALED"?"Fills":"R/MDD"}</div><div class="sm-val num">${stratView==="SCALED"?scd.fills:sl.annRMDD.toFixed(2)}</div></div>
+          <div><div class="sm-lbl">Quality</div><div class="sm-val num">${st.qualityScore.toFixed(1)}</div></div>
+        </div>
+        <div class="strat-params"><b>${st.activeDay}</b> (${st.window}) · <b>${st.strike}</b> · ${st.momType} ${st.momVal} · SL: ${st.sl} · Tgt: ${st.targetTrail}</div>
+      </div>`;
+    }).join("");
+
+    const activeKey = `${selCap}|${selPosture}`;
+    document.getElementById("matrixBody").innerHTML = BT.scenarios.map(s => {
+      const ev = evalBT(s, state.slip, taxBT, state.brokBT, false);
+      const ag = aggregateDaily(ev.dailyRows, s.capVal, 0, ev.p95Mrg);
+      return `<tr class="clickable ${s.key===activeKey?"active-row":""}" onclick="selCap='${s.capLabel}';selPosture='${s.posture}';buildPills();setMode('BT');switchTab('overview')">
+        <td style="font-weight:800;">${s.capLabel}</td><td>${s.posture}</td>
+        <td class="r num">${s.totalLots}</td>
+        <td class="r num ${ag.net>=0?"pos":"neg"}" style="font-weight:700;">${fmtCompact(ag.net)}</td>
+        <td class="r num neg">-₹${inr.format(Math.round(ag.maxDD))}</td>
+        <td class="r num" style="font-weight:800;">${ag.annRMDD.toFixed(2)}</td>
+        <td class="r num">${ag.greenMo}/${ag.totalMo}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  /* ================= CHARTS ================= */
+  function renderActiveCharts() {
+    const a = state.agg;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const tickCol = isDark ? "#94a3b8" : "#64748b";
+    const gridCol = isDark ? "rgba(36,48,74,0.55)" : "rgba(148,163,184,0.22)";
+    const greenHex = isDark ? "#10b981" : "#059669", redHex = isDark ? "#ef4444" : "#dc2626", accHex = isDark ? "#3b82f6" : "#2563eb";
+    const yCb = v => "₹" + (Math.abs(v) >= 100000 ? (v / 100000).toFixed(1) + "L" : (Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + "k" : v));
+
+    if (activeTab === "overview") {
+      if (eqChart) eqChart.destroy();
+      eqChart = new Chart(document.getElementById("eqChart").getContext("2d"), {
+        type: "line",
+        data: { labels: a.eqLabels, datasets: [{ data: a.eqVals, borderColor: a.net >= 0 ? greenHex : redHex, backgroundColor: a.net >= 0 ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)", borderWidth: 2, fill: true, pointRadius: a.eqVals.length <= 20 ? 3 : 0, tension: 0.2 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+      });
+
+      if (ddChart) ddChart.destroy();
+      ddChart = new Chart(document.getElementById("ddChart").getContext("2d"), {
+        type: "line",
+        data: { labels: a.eqLabels, datasets: [{ data: a.ddVals, borderColor: redHex, backgroundColor: "rgba(239,68,68,0.18)", borderWidth: 1.5, fill: true, pointRadius: 0, tension: 0.15 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+      });
+    }
+
+    if (activeTab === "quant") {
+      const wdVals = [1,2,3,4,5].map(i => Math.round(a.wd[i].pnl));
+      if (wdChart) wdChart.destroy();
+      wdChart = new Chart(document.getElementById("wdChart").getContext("2d"), {
+        type: "bar",
+        data: { labels: ["Mon","Tue","Wed","Thu","Fri"], datasets: [{ data: wdVals, backgroundColor: wdVals.map(v => v >= 0 ? greenHex : redHex), borderRadius: 5, maxBarThickness: 38 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, font: { size: 10.5 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+      });
+
+      if (BT && (mode === "BT" || mode === "COMB") && window._stressData) {
+        if (slipChart) slipChart.destroy();
+        slipChart = new Chart(document.getElementById("slipChart").getContext("2d"), {
+          type: "bar",
+          data: { labels: window._stressData.map(x => (x.sp*100).toFixed(2)+"%"), datasets: [{ data: window._stressData.map(x => Math.round(x.tot)), backgroundColor: window._stressData.map(x => x.tot >= 0 ? accHex : redHex), borderRadius: 4 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, font: { size: 9.5 } }, grid: { display: false } }, y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } } } }
+        });
+      }
+    }
+  }
+
+  /* ================= WRITE-BACK: NOTES/TAGS & ADD TRADE ================= */
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function openNoteModal(rowNum) {
+    if (!FT) return;
+    const t = (FT.trades || []).find(x => String(x.rowNum) === String(rowNum));
+    if (!t) return;
+    editingTrade = t;
+    selectedTag = t.tag || "";
+    document.getElementById("nmMeta").textContent = `${t.date} · ${t.strategy} · ${t.instrument} ${t.strike} ${t.type} (Entry ₹${fmtPrice(t.entryPrice)} → Exit ₹${fmtPrice(t.exitPrice)})`;
+    document.getElementById("nmNote").value = t.note || "";
+    renderTagChips();
+    document.getElementById("noteModal").classList.add("open");
+  }
+
+  function renderTagChips() {
+    document.getElementById("tagChips").innerHTML = TAG_OPTIONS.map(tg =>
+      `<button class="chip ${selectedTag === tg ? "active" : ""}" onclick="selectedTag=(selectedTag==='${tg}'?'':'${tg}');renderTagChips()">${tg}</button>`
+    ).join("");
+  }
+
+  async function saveTradeNote() {
+    if (!editingTrade) return;
+    const url = localStorage.getItem(K.FT_URL), pin = localStorage.getItem(K.FT_PIN);
+    const note = document.getElementById("nmNote").value.trim();
+    const btn = document.getElementById("nmSaveBtn");
+    btn.textContent = "Saving to Sheet..."; btn.disabled = true;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ pin, action: "updateNote", rowNum: editingTrade.rowNum, tag: selectedTag, note })
+      });
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "Error");
+      editingTrade.tag = selectedTag;
+      editingTrade.note = note;
+      try { localStorage.setItem(K.FT_CACHE, JSON.stringify(FT)); } catch (e) {}
+      closeModal("noteModal");
+      recomputeAndRender();
+      showToast("Note & Tag Sheet me save ho gaya!");
+    } catch (e) {
+      showToast("Save fail: " + e.message);
+    } finally {
+      btn.textContent = "Save to Google Sheet"; btn.disabled = false;
+    }
+  }
+
+  function openAddTradeModal() {
+    const strats = (BT ? BT.strategies.map(s => s.name) : ["Sensex Morning Nova","Nifty Solar Flare","Sensex Dual Eclipse-CC","Nifty Skyward Pulse","Sensex Iron Crest","Nifty Abyss Fang-CC","Nifty Zenith Sprint","Nifty Dawn Viper"]).concat(["Manual Trade"]);
+    document.getElementById("atStrat").innerHTML = strats.map(s => `<option value="${s}">${s}</option>`).join("");
+    document.getElementById("atDate").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("addModal").classList.add("open");
+  }
+
+  async function submitManualTrade() {
+    const url = localStorage.getItem(K.FT_URL), pin = localStorage.getItem(K.FT_PIN);
+    const trade = {
+      strategy: document.getElementById("atStrat").value,
+      date: document.getElementById("atDate").value,
+      instrument: document.getElementById("atInst").value,
+      entryTime: document.getElementById("atEnT").value,
+      exitTime: document.getElementById("atExT").value,
+      strike: document.getElementById("atStrike").value,
+      type: document.getElementById("atType").value,
+      side: document.getElementById("atSide").value,
+      qty: document.getElementById("atQty").value,
+      entryPrice: document.getElementById("atEnP").value,
+      exitPrice: document.getElementById("atExP").value,
+      entryTrig: document.getElementById("atEnTr").value,
+      exitTrig: document.getElementById("atExTr").value,
+      tag: document.getElementById("atTag").value,
+      note: document.getElementById("atNote").value
+    };
+    if (!trade.date || !trade.qty || !trade.entryPrice || !trade.exitPrice) {
+      showToast("Date, Qty, Entry & Exit Price bharna zaroori hai"); return;
+    }
+    const btn = document.getElementById("atSaveBtn");
+    btn.textContent = "Adding to Sheet..."; btn.disabled = true;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ pin, action: "addTrade", trade })
+      });
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "Error");
+      closeModal("addModal");
+      showToast("Trade add ho gaya! Syncing...");
+      loadAllData(true);
+    } catch (e) {
+      showToast("Error: " + e.message);
+    } finally {
+      btn.textContent = "Add Trade to Google Sheet"; btn.disabled = false;
+    }
+  }
+
+  /* ================= CLEAN SHAREABLE P&L CARD (NO CAPITAL SHOWN) ================= */
+  function openShareModal(type) {
+    document.getElementById("shareModal").classList.add("open");
+    renderShareCanvas(type || "summary");
+  }
+
+  function renderShareCanvas(type) {
+    document.getElementById("shBtnSum").className = "seg-btn " + (type === "summary" ? "act" : "");
+    document.getElementById("shBtnCal").className = "seg-btn " + (type === "calendar" ? "act" : "");
+    const c = document.getElementById("shareCanvas");
+    const ctx = c.getContext("2d");
+    const a = state.agg;
+    c.width = 900; c.height = type === "calendar" ? 960 : 620;
+
+    // Clean White Pro Card Background
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, c.width, c.height);
+    // Top Accent Header Bar
+    const g = ctx.createLinearGradient(0, 0, 900, 120);
+    g.addColorStop(0, "#0f172a"); g.addColorStop(1, "#1e3a8a");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 900, 118);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 34px -apple-system, BlinkMacSystemFont, sans-serif";
+    const title = mode === "FT" ? "ZENITH-8 PRO · FORWARD TEST" : (mode === "BT" ? "ZENITH-8 PRO · QUANT BACKTEST" : "ZENITH-8 PRO · COMBINED");
+    ctx.fillText(title, 44, 62);
+    ctx.fillStyle = "#93c5fd";
+    ctx.font = "600 20px -apple-system, BlinkMacSystemFont, sans-serif";
+    const sub = type === "calendar" && selectedCalMonth ? `Monthly P&L Calendar · ${fmtMonthLabel(selectedCalMonth)}` : `Performance Summary · ${a.activeDays} Active Days (Net of Costs)`;
+    ctx.fillText(sub, 44, 96);
+
+    if (type === "summary") {
+      // Big Net P&L
+      ctx.fillStyle = "#64748b";
+      ctx.font = "700 20px -apple-system, sans-serif";
+      ctx.fillText("TOTAL NET P&L", 44, 178);
+      ctx.fillStyle = a.net >= 0 ? "#059669" : "#dc2626";
+      ctx.font = "800 68px -apple-system, sans-serif";
+      ctx.fillText(fmtRs(a.net), 44, 252);
+
+      // 4 Clean Metric Boxes (NO Capital / Account info)
+      const boxes = [
+        ["DAY WIN RATE", `${a.winPct.toFixed(1)}% (${a.winDays}W / ${a.lossDays}L)`],
+        ["PROFIT FACTOR", `${a.pf ? a.pf.toFixed(2) : "—"} · R:R ${a.rr.toFixed(2)}x`],
+        ["MAX DRAWDOWN", `-₹${inr.format(Math.round(a.maxDD))}`],
+        ["GREEN MONTHS", `${a.greenMo} / ${a.totalMo} Months`]
+      ];
+      boxes.forEach((b, idx) => {
+        const bx = 44 + (idx % 2) * 416, by = 296 + Math.floor(idx / 2) * 126;
+        ctx.fillStyle = "#f8fafc";
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(bx, by, 396, 106, 16); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#64748b"; ctx.font = "700 17px -apple-system, sans-serif";
+        ctx.fillText(b[0], bx + 22, by + 38);
+        ctx.fillStyle = idx === 2 ? "#dc2626" : "#0f172a"; ctx.font = "800 28px -apple-system, sans-serif";
+        ctx.fillText(b[1], bx + 22, by + 80);
+      });
+    } else {
+      // Monthly Calendar Render
+      const ym = selectedCalMonth || calMonthsList[calMonthsList.length - 1] || "";
+      const [y, m] = ym.split("-").map(Number);
+      const dim = y ? new Date(y, m, 0).getDate() : 30;
+      const off = y ? (new Date(y, m - 1, 1).getDay() + 6) % 7 : 0;
+      let moTot = 0, gD = 0, rD = 0;
+      for (let d = 1; d <= dim; d++) {
+        const ds = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+        if (a.dailyMap.has(ds)) { const v = a.dailyMap.get(ds); moTot += v; if (v > 0) gD++; else if (v < 0) rD++; }
+      }
+      ctx.fillStyle = moTot >= 0 ? "#059669" : "#dc2626";
+      ctx.font = "800 46px -apple-system, sans-serif";
+      ctx.fillText(fmtRs(moTot), 44, 190);
+      ctx.fillStyle = "#64748b"; ctx.font = "700 22px -apple-system, sans-serif";
+      ctx.fillText(`${gD} Green · ${rD} Red Days`, 560, 185);
+
+      const dows = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+      dows.forEach((dw, i) => {
+        ctx.fillStyle = "#64748b"; ctx.font = "700 18px -apple-system, sans-serif";
+        ctx.textAlign = "center"; ctx.fillText(dw, 94 + i * 118, 240);
+      });
+      for (let d = 1; d <= dim; d++) {
+        const pos = off + d - 1, col = pos % 7, row = Math.floor(pos / 7);
+        const x = 44 + col * 118, yy = 260 + row * 106;
+        const ds = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+        const has = a.dailyMap.has(ds), val = has ? a.dailyMap.get(ds) : 0;
+        ctx.fillStyle = !has ? "#f8fafc" : (val >= 0 ? "#d1fae5" : "#fee2e2");
+        ctx.beginPath(); ctx.roundRect(x, yy, 104, 92, 12); ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = !has ? "#94a3b8" : (val >= 0 ? "#065f46" : "#991b1b");
+        ctx.font = "700 20px -apple-system, sans-serif"; ctx.fillText(String(d), x + 52, yy + 36);
+        if (has) {
+          ctx.font = "800 20px -apple-system, sans-serif"; ctx.fillText(fmtCompact(val), x + 52, yy + 70);
+        }
+      }
+      ctx.textAlign = "left";
+    }
+
+    // Footer
+    ctx.fillStyle = "#94a3b8"; ctx.font = "600 16px -apple-system, sans-serif";
+    ctx.fillText("Generated by ZENITH-8 PRO Quant Terminal", 44, c.height - 24);
+    document.getElementById("shareImg").src = c.toDataURL("image/png");
+  }
+
+  async function nativeShareCard() {
+    const c = document.getElementById("shareCanvas");
+    c.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], "zenith8-pnl-card.png", { type: "image/png" });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "ZENITH-8 PRO P&L" }); return; } catch (e) {}
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "zenith8-pnl-card.png"; a.click();
+      showToast("Image downloaded!");
+    }, "image/png");
+  }
+
+  /* ================= AUTH, OFFLINE-FIRST CACHE & BACKGROUND SYNC ================= */
+  function cleanUrl(r) { return String(r || "").trim().split("?")[0]; }
+  function showLogin(prefill = false) {
+    document.getElementById("loginView").style.display = "flex";
+    document.getElementById("appView").style.display = "none";
+    document.getElementById("tabBar").style.display = "none";
+    document.getElementById("loginErr").textContent = "";
+    if (prefill) {
+      document.getElementById("btUrlIn").value = localStorage.getItem(K.BT_URL) || "";
+      document.getElementById("btPinIn").value = localStorage.getItem(K.BT_PIN) || "";
+      document.getElementById("ftUrlIn").value = localStorage.getItem(K.FT_URL) || "";
+      document.getElementById("ftPinIn").value = localStorage.getItem(K.FT_PIN) || "";
+    }
+  }
+  function openSettings() { showLogin(true); }
+
+  function showAppShell(statusText) {
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("appView").style.display = "block";
+    document.getElementById("tabBar").style.display = "grid";
+    document.getElementById("loadingBox").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("lastSync").textContent = statusText;
+    buildPills();
+    // Pick best default mode if current mode has no data
+    if (mode === "BT" && !BT && FT) mode = "FT";
+    if (mode === "FT" && !FT && BT) mode = "BT";
+    setMode(mode);
+  }
+
+  async function saveAndConnect() {
+    const btU = cleanUrl(document.getElementById("btUrlIn").value), btP = document.getElementById("btPinIn").value.trim();
+    const ftU = cleanUrl(document.getElementById("ftUrlIn").value), ftP = document.getElementById("ftPinIn").value.trim();
+    const err = document.getElementById("loginErr"), btn = document.getElementById("connectBtn");
+
+    if (!btU && !ftU) { err.textContent = "Kam se kam ek Apps Script URL dalein."; return; }
+    err.textContent = ""; btn.textContent = "Connecting..."; btn.disabled = true;
+
+    try {
+      if (btU) {
+        const r1 = await fetch(`${btU}?pin=${encodeURIComponent(btP)}`);
+        const j1 = await r1.json();
+        if (j1.status !== "ok" || !j1.days) throw new Error("Backtest URL/PIN error");
+        BT = j1;
+        localStorage.setItem(K.BT_URL, btU); localStorage.setItem(K.BT_PIN, btP);
+        try { localStorage.setItem(K.BT_CACHE, JSON.stringify(j1)); } catch (e) {}
+      }
+      if (ftU) {
+        const r2 = await fetch(`${ftU}?pin=${encodeURIComponent(ftP)}`);
+        const j2 = await r2.json();
+        if (j2.status !== "ok" || !j2.trades) throw new Error("Forward Test URL/PIN error");
+        FT = j2;
+        localStorage.setItem(K.FT_URL, ftU); localStorage.setItem(K.FT_PIN, ftP);
+        try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j2)); } catch (e) {}
+      }
+      const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      showAppShell(`Synced ${t}`);
+    } catch (e) {
+      err.textContent = e.message || "Connect nahi ho paya. URL aur PIN check karein.";
+    } finally {
+      btn.textContent = "Connect Master App"; btn.disabled = false;
+    }
+  }
+
+  async function loadAllData(forceFresh = false) {
+    const btU = localStorage.getItem(K.BT_URL), btP = localStorage.getItem(K.BT_PIN);
+    const ftU = localStorage.getItem(K.FT_URL), ftP = localStorage.getItem(K.FT_PIN);
+    if (!btU && !ftU) { showLogin(); return; }
+
+    // 0-second Offline-First Instant Load from Cache
+    if (!forceFresh) {
+      try { const c1 = localStorage.getItem(K.BT_CACHE); if (c1) BT = JSON.parse(c1); } catch (e) {}
+      try { const c2 = localStorage.getItem(K.FT_CACHE); if (c2) FT = JSON.parse(c2); } catch (e) {}
+      if (BT || FT) showAppShell("Cached · Syncing in background...");
+    }
+
+    if (!BT && !FT) {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appView").style.display = "block";
+      document.getElementById("loadingBox").style.display = "block";
+      document.getElementById("mainContent").style.display = "none";
+    } else {
+      document.getElementById("lastSync").textContent = "Syncing...";
+    }
+
+    // Silent Background Sync of both APIs in parallel
+    try {
+      const jobs = [];
+      if (btU) jobs.push(fetch(`${btU}?pin=${encodeURIComponent(btP)}`).then(r => r.json()).then(j => {
+        if (j.status === "ok" && j.days) { BT = j; try { localStorage.setItem(K.BT_CACHE, JSON.stringify(j)); } catch (e) {} }
+      }));
+      if (ftU) jobs.push(fetch(`${ftU}?pin=${encodeURIComponent(ftP)}`).then(r => r.json()).then(j => {
+        if (j.status === "ok" && j.trades) { FT = j; try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j)); } catch (e) {} }
+      }));
+      await Promise.all(jobs);
+      const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      showAppShell(`Synced ${t}`);
+    } catch (e) {
+      if (BT || FT) document.getElementById("lastSync").textContent = "Offline · Using Cached Data";
+      else document.getElementById("loadingBox").textContent = "Data load nahi hua. ↻ tap karein ya ⚙️ check karein.";
+    }
+  }
+
+  // Init
+  applyTheme(localStorage.getItem(K.THEME) || "light");
+  if (localStorage.getItem(K.FT_CAP)) document.getElementById("ftCapIn").value = localStorage.getItem(K.FT_CAP);
+  if (localStorage.getItem(K.FT_KILL)) document.getElementById("ftKillIn").value = localStorage.getItem(K.FT_KILL);
+  loadAllData(false);
+</script>
+</body>
+</html>
