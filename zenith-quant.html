@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Z8 Quant" />
+  <meta id="themeColorMeta" name="theme-color" content="#f4f6f9" />
+  <title>ZENITH-8 PRO — Quant Terminal</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --topbar-bg: rgba(244, 246, 249, 0.94);
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --hero-bg: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+      --border: #e2e8f0;
+      --row-border: #eef2f6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.11);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --accent: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.11);
+      --purple: #7c3aed;
+      --purple-bg: rgba(124, 58, 237, 0.12);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --cal-empty: #f8fafc;
+      --cal-pos-1: #d1fae5; --cal-pos-1-txt: #065f46;
+      --cal-pos-2: #6ee7b7; --cal-pos-2-txt: #064e3b;
+      --cal-pos-3: #10b981; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: #fee2e2; --cal-neg-1-txt: #991b1b;
+      --cal-neg-2: #fca5a5; --cal-neg-2-txt: #7f1d1d;
+      --cal-neg-3: #ef4444; --cal-neg-3-txt: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --topbar-bg: rgba(11, 15, 25, 0.94);
+      --card: #131a2a;
+      --card-2: #1a2338;
+      --hero-bg: linear-gradient(145deg, #162238 0%, #101726 100%);
+      --border: #24304a;
+      --row-border: rgba(36, 48, 74, 0.55);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --accent: #3b82f6;
+      --accent-bg: rgba(59, 130, 246, 0.18);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.16);
+      --shadow: none;
+      --cal-empty: #161f32;
+      --cal-pos-1: rgba(16, 185, 129, 0.18); --cal-pos-1-txt: #6ee7b7;
+      --cal-pos-2: rgba(16, 185, 129, 0.42); --cal-pos-2-txt: #ecfdf5;
+      --cal-pos-3: #059669; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: rgba(239, 68, 68, 0.18); --cal-neg-1-txt: #fca5a5;
+      --cal-neg-2: rgba(239, 68, 68, 0.42); --cal-neg-2-txt: #fef2f2;
+      --cal-neg-3: #dc2626; --cal-neg-3-txt: #ffffff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .amber { color: var(--amber); }
+
+    /* Login */
+    .login-wrap { min-height: 92vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 15px; margin-bottom: 14px; outline: none; }
+    input:focus { border-color: var(--accent); }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn:active { opacity: 0.85; }
+    .err-msg { color: var(--red); font-size: 13px; margin-top: 10px; text-align: center; }
+
+    /* App Shell */
+    .app { max-width: 820px; margin: 0 auto; padding: 8px 13px; display: none; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 2px 10px; position: sticky; top: 0;
+      background: var(--topbar-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 30;
+    }
+    .topbar h2 { margin: 0; font-size: 17px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 6px; }
+    .pro-pill { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--accent-bg); color: var(--accent); letter-spacing: 0.5px; }
+    .topbar small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .icon-btns { display: flex; gap: 6px; }
+    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 7px 9px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+
+    /* 5-Control Quant Bar */
+    .ctrl-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 11px 12px; margin-bottom: 11px; box-shadow: var(--shadow); }
+    .ctrl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .ctrl-head-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .ctrl-toggle-btn { font-size: 11px; font-weight: 700; color: var(--accent); background: none; border: none; padding: 2px 4px; cursor: pointer; }
+    .cap-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
+    .post-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--muted);
+      font-size: 11.5px; font-weight: 700; padding: 7px 4px; border-radius: 9px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cost-grid { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 7px; padding-top: 8px; border-top: 1px solid var(--row-border); }
+    .cost-grid label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+    .sel { width: 100%; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 7px 7px; font-size: 12px; font-weight: 600; outline: none; }
+    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 5px 2px; border-radius: 7px; cursor: pointer; }
+    .seg-btn.on { background: var(--green); color: #fff; }
+    .seg-btn.off { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+    /* Bottom iOS Tab Bar */
+    .tabbar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--topbar-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10px; font-weight: 700; padding: 4px 2px; border-radius: 10px; cursor: pointer;
+    }
+    .tab-btn .ti { font-size: 16px; line-height: 1.1; }
+    .tab-btn.active { color: var(--accent); background: var(--accent-bg); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Hero & Cards */
+    .hero { background: var(--hero-bg); border: 1px solid var(--border); border-radius: 18px; padding: 15px 16px; margin-bottom: 11px; box-shadow: var(--shadow); }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .hero-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+    .hero-tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); color: var(--accent); white-space: nowrap; }
+    .hero-val { font-size: 31px; font-weight: 800; margin: 5px 0 7px; letter-spacing: -0.7px; }
+    .hero-strip { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--row-border); }
+    .hero-sub { display: flex; gap: 11px; flex-wrap: wrap; font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 11px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 10.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .kpi-val { font-size: 17px; font-weight: 800; }
+    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 11px; box-shadow: var(--shadow); }
+    .card-title { font-size: 13.5px; font-weight: 700; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .chart-box { position: relative; height: 205px; width: 100%; }
+    .chart-box-sm { position: relative; height: 140px; width: 100%; }
+
+    /* Reality Audit Grid */
+    .audit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .audit-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; }
+    .audit-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .audit-val { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; font-size: 10px; color: var(--muted); padding: 7px 6px; border-bottom: 1px solid var(--border); font-weight: 700; white-space: nowrap; }
+    td { padding: 8px 6px; border-bottom: 1px solid var(--row-border); white-space: nowrap; }
+    th.r, td.r { text-align: right; }
+    tr.active-row { background: var(--accent-bg); }
+    tr.clickable { cursor: pointer; }
+
+    /* Monthly Year Matrix */
+    .ym-table th, .ym-table td { padding: 6px 5px; font-size: 11px; text-align: right; }
+    .ym-table th:first-child, .ym-table td:first-child { text-align: left; font-weight: 700; position: sticky; left: 0; background: var(--card); z-index: 2; }
+    .ym-pos { color: var(--green); font-weight: 600; }
+    .ym-neg { color: var(--red); font-weight: 700; background: var(--red-bg); border-radius: 4px; }
+
+    /* Calendar */
+    .cal-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
+    .cal-arrow { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .cal-arrow:disabled { opacity: 0.35; }
+    .cal-summary { display: flex; justify-content: space-between; align-items: center; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; margin-bottom: 9px; font-size: 12px; }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-weekdays div { text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); padding-bottom: 3px; }
+    .cal-cell { aspect-ratio: 1 / 1.08; border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--cal-empty); border: 1px solid transparent; user-select: none; }
+    .cal-cell.blank { background: transparent; }
+    .cal-cell.has-trade { cursor: pointer; }
+    .cal-cell.selected { border: 2px solid var(--accent); transform: scale(1.03); }
+    .cal-day { font-size: 10px; font-weight: 700; opacity: 0.85; }
+    .cal-pnl { font-size: 9.5px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; max-width: 100%; }
+    .cal-p1 { background: var(--cal-pos-1); color: var(--cal-pos-1-txt); }
+    .cal-p2 { background: var(--cal-pos-2); color: var(--cal-pos-2-txt); }
+    .cal-p3 { background: var(--cal-pos-3); color: var(--cal-pos-3-txt); }
+    .cal-n1 { background: var(--cal-neg-1); color: var(--cal-neg-1-txt); }
+    .cal-n2 { background: var(--cal-neg-2); color: var(--cal-neg-2-txt); }
+    .cal-n3 { background: var(--cal-neg-3); color: var(--cal-neg-3-txt); }
+
+    .day-detail { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border); display: none; }
+    .day-detail-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .day-margin-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .day-margin-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+
+    /* Badges & Rows */
+    .badge { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-right: 4px; }
+    .b-nifty { background: var(--accent-bg); color: var(--accent); }
+    .b-sensex { background: var(--purple-bg); color: var(--purple); }
+    .b-ap { background: var(--green-bg); color: var(--green); }
+    .b-a { background: var(--accent-bg); color: var(--accent); }
+    .b-b { background: var(--amber-bg); color: var(--amber); }
+    .b-c { background: var(--red-bg); color: var(--red); }
+    .b-off { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
+
+    .trade-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--row-border); gap: 8px; }
+    .trade-item:last-child { border-bottom: none; }
+    .trade-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .trade-top { font-size: 12.5px; font-weight: 700; }
+    .trade-meta { font-size: 10.5px; color: var(--muted); }
+    .trade-right { text-align: right; flex-shrink: 0; }
+    .trade-pnl { font-size: 14px; font-weight: 800; }
+
+    /* Correlation Heatmap */
+    .corr-table th, .corr-table td { text-align: center; padding: 6px 4px; font-size: 10px; font-weight: 700; }
+    .corr-table th:first-child, .corr-table td:first-child { text-align: left; font-size: 10px; max-width: 82px; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Strategy Cards */
+    .strat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; margin-bottom: 9px; }
+    .strat-card.paused { opacity: 0.55; }
+    .strat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .strat-name { font-size: 13px; font-weight: 700; }
+    .strat-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--row-border); }
+    .sm-lbl { font-size: 9px; color: var(--muted); font-weight: 600; }
+    .sm-val { font-size: 11.5px; font-weight: 700; margin-top: 1px; }
+    .strat-params { font-size: 10.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+    .chk-item { padding: 9px 0; border-bottom: 1px solid var(--row-border); }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-t { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+    .chk-d { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    .loading { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h1>ZENITH-8 PRO Quant</h1>
+      <p>Apna ZENITH-8 PRO Master v3 Apps Script Web App URL aur Secret PIN dalein. Ye sirf aapke device me save rahega.</p>
+      <label for="apiUrlInput">Apps Script Web App URL</label>
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+      <label for="pinInput">Secret PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Apna PIN dalein" />
+      <button class="btn" id="connectBtn" onclick="saveAndConnect()">Connect Quant Terminal</button>
+      <div id="loginErr" class="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appView" class="app">
+    <div class="topbar">
+      <div>
+        <h2>ZENITH-8 PRO <span class="pro-pill">QUANT</span></h2>
+        <small id="lastSync">Loading...</small>
+      </div>
+      <div class="icon-btns">
+        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Light/Dark">🌙</button>
+        <button class="icon-btn" onclick="loadData(true)">↻ Sync</button>
+        <button class="icon-btn" onclick="openSettings()">⚙️</button>
+      </div>
+    </div>
+
+    <!-- 5 Live Controls -->
+    <div class="ctrl-card">
+      <div class="ctrl-head">
+        <span id="ctrlSummary" class="ctrl-head-title">₹1L · Balanced · 1.00% Slip · ₹10 · Tax ON</span>
+        <button id="ctrlToggleBtn" class="ctrl-toggle-btn" onclick="toggleControls()">Hide ▲</button>
+      </div>
+      <div id="ctrlBody">
+        <div class="cap-pills" id="capPills"></div>
+        <div class="post-pills" id="postPills"></div>
+        <div class="cost-grid">
+          <div>
+            <label for="fSlip">Slippage / Side</label>
+            <select id="fSlip" class="sel" onchange="onControlChange()">
+              <option value="0">0.00%</option>
+              <option value="0.0025">0.25%</option>
+              <option value="0.005">0.50%</option>
+              <option value="0.0075">0.75%</option>
+              <option value="0.01" selected>1.00%</option>
+              <option value="0.0125">1.25%</option>
+              <option value="0.015">1.50%</option>
+              <option value="0.0175">1.75%</option>
+              <option value="0.02">2.00%</option>
+            </select>
+          </div>
+          <div>
+            <label for="fBrok">Brokerage / Ord</label>
+            <select id="fBrok" class="sel" onchange="onControlChange()">
+              <option value="0">₹0 / ord</option>
+              <option value="5">₹5 / ord</option>
+              <option value="10" selected>₹10 / ord</option>
+              <option value="15">₹15 / ord</option>
+              <option value="20">₹20 / ord</option>
+            </select>
+          </div>
+          <div>
+            <label>2026 Taxes</label>
+            <div class="seg-2">
+              <button id="btnTaxOn" class="seg-btn on" onclick="setTax(1)">ON</button>
+              <button id="btnTaxOff" class="seg-btn" onclick="setTax(0)">OFF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loadingBox" class="loading">Quant engine data load ho raha hai...</div>
+
+    <div id="mainContent" style="display:none;">
+      <!-- TAB 1: OVERVIEW -->
+      <div id="tab-overview" class="tab-pane active">
+        <div class="hero">
+          <div class="hero-top">
+            <div class="hero-label">35-Month Net Profit (Jan '24 – Nov '26)</div>
+            <div id="hTag" class="hero-tag">8/8 Strats · 17 Lots</div>
+          </div>
+          <div id="hNet" class="hero-val num">₹0</div>
+          <div class="hero-strip">
+            <span id="hGross" class="num">Gross: ₹0</span>
+            <span id="hBrok" class="num">Brok+GST: -₹0</span>
+            <span id="hTax" class="num">Taxes: -₹0</span>
+          </div>
+          <div class="hero-sub">
+            <span id="hAnnRoi">Ann ROI: 0%</span>
+            <span id="hGreenMo">0/35 Green Mo</span>
+            <span id="hDays">0 Active Days</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="kpi">
+            <div class="kpi-label">Annualized Net R/MDD</div>
+            <div id="kAnnRMDD" class="kpi-val num pos">0.00</div>
+            <div id="kCumRMDD" class="kpi-sub num">35M R/MDD: 0.0x</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Historical Max DD</div>
+            <div id="kMdd" class="kpi-val num neg">₹0</div>
+            <div id="kMddPct" class="kpi-sub num">0% of Capital</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Day Win % & R:R</div>
+            <div id="kWinRR" class="kpi-val num">0% · 0x</div>
+            <div id="kAvgDayWL" class="kpi-sub num">Avg W/L: ₹0 / ₹0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Peak Cap Usage (95th)</div>
+            <div id="kCapUse" class="kpi-val num">0%</div>
+            <div id="kP95Mrg" class="kpi-sub num">Margin: ₹0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Hard Kill-Switch (-1.6×)</div>
+            <div id="kKill" class="kpi-val num neg">₹0</div>
+            <div id="kKillPct" class="kpi-sub num">0% of Capital</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Est. MC 95th Stress DD</div>
+            <div id="kMc95" class="kpi-val num amber">₹0</div>
+            <div id="kMcRatio" class="kpi-sub num">Ratio: 0.00× MDD</div>
+          </div>
+        </div>
+
+        <!-- Live Reality Haircut Audit -->
+        <div class="card">
+          <div class="card-title">Live Reality Audit <span>-35% Backtest Haircut</span></div>
+          <div class="audit-grid">
+            <div class="audit-item">
+              <div class="audit-lbl">Live Est. Annual Net</div>
+              <div id="aLiveAnn" class="audit-val num pos">₹0</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Live Est. Monthly Avg</div>
+              <div id="aLiveMo" class="audit-val num pos">₹0</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Live Est. Annual ROI</div>
+              <div id="aLiveRoi" class="audit-val num">0%</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Live Est. Net R/MDD</div>
+              <div id="aLiveRMDD" class="audit-val num">0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equity Curve -->
+        <div class="card">
+          <div class="card-title">Cumulative Equity Curve <span>Net Daily P&L</span></div>
+          <div class="chart-box"><canvas id="eqChart"></canvas></div>
+        </div>
+
+        <!-- Underwater Drawdown -->
+        <div class="card">
+          <div class="card-title">Underwater Drawdown <span>Peak-to-Valley ₹</span></div>
+          <div class="chart-box-sm"><canvas id="ddChart"></canvas></div>
+        </div>
+
+        <!-- Year × Month Matrix -->
+        <div class="card">
+          <div class="card-title">Year × Month P&L Matrix <span id="ymBadge">0G / 0R</span></div>
+          <div class="table-wrap">
+            <table class="ym-table" id="ymTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CALENDAR -->
+      <div id="tab-calendar" class="tab-pane">
+        <div class="card">
+          <div class="card-title">Daily P&L Calendar <span>Tap any date for strategy fills</span></div>
+          <div class="cal-nav">
+            <button id="calPrevBtn" class="cal-arrow" onclick="stepCalMonth(-1)">◀</button>
+            <select id="calMonthSel" class="sel" style="flex:1;text-align:center;" onchange="onCalMonthChange()"></select>
+            <button id="calNextBtn" class="cal-arrow" onclick="stepCalMonth(1)">▶</button>
+          </div>
+          <div class="cal-summary">
+            <span id="calMoPnl" class="num" style="font-weight:800;">₹0</span>
+            <span id="calMoStats" style="color:var(--muted);">0G / 0R days</span>
+          </div>
+          <div class="cal-weekdays">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+
+          <div id="dayDetailBox" class="day-detail">
+            <div class="day-detail-head">
+              <span id="dayDetailDate">Date</span>
+              <span id="dayDetailTotal" class="num">₹0</span>
+            </div>
+            <div class="day-margin-bar">
+              <div class="day-margin-pill">
+                <div class="audit-lbl">Deployed Margin (Day)</div>
+                <div id="dayMarginVal" class="audit-val num">₹0</div>
+                <div id="dayMarginSub" class="kpi-sub">Total buy value w/ slip</div>
+              </div>
+              <div class="day-margin-pill">
+                <div class="audit-lbl">Day Cost (Brok + Tax)</div>
+                <div id="dayCostVal" class="audit-val num neg">₹0</div>
+                <div id="dayCostSub" class="kpi-sub">Fills & statutory charges</div>
+              </div>
+            </div>
+            <div id="dayDetailTrades"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUANT DEEP -->
+      <div id="tab-quant" class="tab-pane">
+        <!-- Drawdown & Outlier Stress -->
+        <div class="card">
+          <div class="card-title">Drawdown & Outlier Resilience <span>Tail Dependency Audit</span></div>
+          <div class="audit-grid">
+            <div class="audit-item">
+              <div class="audit-lbl">Longest DD Stretch</div>
+              <div id="qLongDD" class="audit-val num">0 days</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Max Win / Loss Streak</div>
+              <div id="qStreaks" class="audit-val num">0W / 0L</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Best / Worst Day</div>
+              <div id="qBestWorst" class="audit-val num" style="font-size:12.5px;">₹0 / ₹0</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Day Profit Factor</div>
+              <div id="qDayPf" class="audit-val num">0.00</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Profit Ex-Top 5 Days</div>
+              <div id="qEx5" class="audit-val num pos">₹0</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Profit Ex-Top 10 Days</div>
+              <div id="qEx10" class="audit-val num pos">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slippage Stress Curve -->
+        <div class="card">
+          <div class="card-title">Slippage Stress Curve (0% → 2%) <span>Active Scenario Break-Even Test</span></div>
+          <div class="chart-box-sm"><canvas id="slipChart"></canvas></div>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr><th>Slip %</th><th class="r">35M Net</th><th class="r">Max DD</th><th class="r">Ann R/MDD</th><th class="r">Green Mo</th></tr>
+              </thead>
+              <tbody id="slipTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Index Split -->
+        <div class="card">
+          <div class="card-title">Index Contribution Split</div>
+          <div class="audit-grid">
+            <div class="audit-item">
+              <span class="badge b-nifty">NIFTY (5 Engines)</span>
+              <div id="qNiftyPnl" class="audit-val num" style="margin-top:6px;">₹0</div>
+              <div id="qNiftyMeta" class="kpi-sub">0% share · 0 fills</div>
+            </div>
+            <div class="audit-item">
+              <span class="badge b-sensex">SENSEX (3 Engines)</span>
+              <div id="qSensexPnl" class="audit-val num" style="margin-top:6px;">₹0</div>
+              <div id="qSensexMeta" class="kpi-sub">0% share · 0 fills</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekday Breakdown -->
+        <div class="card">
+          <div class="card-title">Weekday Performance (Mon–Fri)</div>
+          <div class="chart-box-sm"><canvas id="wdChart"></canvas></div>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr><th>Day</th><th class="r">Active</th><th class="r">Win %</th><th class="r">Avg Day</th><th class="r">Net P&L</th></tr>
+              </thead>
+              <tbody id="wdTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8x8 Strategy Correlation Matrix -->
+        <div class="card">
+          <div class="card-title">8×8 Daily Return Correlation <span>Lower = Smoother Portfolio</span></div>
+          <div class="table-wrap">
+            <table class="corr-table" id="corrTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: STRATEGIES & PLAYBOOK -->
+      <div id="tab-strategies" class="tab-pane">
+        <div class="card">
+          <div class="card-title">
+            8 Strategy Engines
+            <div class="seg-2" style="width:165px;">
+              <button id="btnStratScaled" class="seg-btn on" onclick="setStratView('SCALED')">Active Lots</button>
+              <button id="btnStratSolo" class="seg-btn" onclick="setStratView('SOLO')">1-Lot Solo</button>
+            </div>
+          </div>
+          <div id="stratCardsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">AlgoTest 4-Slot Deployment Checklist</div>
+          <div id="checklistBox"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: 15-SCENARIO MATRIX -->
+      <div id="tab-matrix" class="tab-pane">
+        <div class="card">
+          <div class="card-title">15-Scenario 3-Posture Matrix <span>Tap any row to load</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Capital</th>
+                  <th>Posture</th>
+                  <th class="r">Lots</th>
+                  <th class="r">35M Net</th>
+                  <th class="r">Ann ROI</th>
+                  <th class="r">Max DD</th>
+                  <th class="r">Ann R/MDD</th>
+                  <th class="r">Green Mo</th>
+                  <th class="r">P95 Cap%</th>
+                  <th class="r">Live -35%</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav id="tabBar" class="tabbar" style="display:none;">
+    <button class="tab-btn active" onclick="switchTab('overview', this)"><span class="ti">📊</span>Overview</button>
+    <button class="tab-btn" onclick="switchTab('calendar', this)"><span class="ti">📅</span>Calendar</button>
+    <button class="tab-btn" onclick="switchTab('quant', this)"><span class="ti">🔬</span>Quant</button>
+    <button class="tab-btn" onclick="switchTab('strategies', this)"><span class="ti">⚙️</span>Engines</button>
+    <button class="tab-btn" onclick="switchTab('matrix', this)"><span class="ti">🧮</span>15 Matrix</button>
+  </nav>
+
+<script>
+  const LS_URL = "z8q_api_url";
+  const LS_PIN = "z8q_api_pin";
+  const LS_THEME = "z8q_theme";
+  const LS_CACHE = "z8q_data_cache_v1";
+
+  const CAPS = ["₹50K", "₹1L", "₹2L", "₹3L", "₹5L"];
+  const POSTURES = ["Defensive", "Conservative", "Balanced"];
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const WEEKDAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  let DB = null;
+  let selCap = "₹1L";
+  let selPosture = "Balanced";
+  let selTax = 1;
+  let activeTab = "overview";
+  let stratView = "SCALED";
+  let ctrlOpen = true;
+
+  let calMonthsList = [];
+  let selectedCalMonth = "";
+  let selectedCalDate = "";
+  let lastComputed = null;
+
+  let eqChart = null, ddChart = null, slipChart = null, wdChart = null;
+  const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+
+  function fmtRs(v, plus = true) {
+    const n = Math.round(Number(v) || 0);
+    const a = inr.format(Math.abs(n));
+    if (n < 0) return `-₹${a}`;
+    if (n > 0 && plus) return `+₹${a}`;
+    return `₹${a}`;
+  }
+  function fmtCompact(v) {
+    const n = Math.round(Number(v) || 0);
+    const s = n > 0 ? "+" : (n < 0 ? "-" : "");
+    const a = Math.abs(n);
+    if (a >= 100000) return `${s}${(a / 100000).toFixed(1)}L`;
+    if (a >= 10000) return `${s}${(a / 1000).toFixed(0)}k`;
+    if (a >= 1000) return `${s}${(a / 1000).toFixed(1)}k`;
+    return `${s}${a}`;
+  }
+  function fmtMonthLabel(ym) {
+    const p = ym.split("-");
+    return p.length === 2 ? `${MONTHS[parseInt(p[1], 10) - 1] || p[1]} ${p[0]}` : ym;
+  }
+  function gradeBadge(g) {
+    const u = String(g || "").toUpperCase();
+    if (u.startsWith("A+")) return `<span class="badge b-ap">${g}</span>`;
+    if (u.startsWith("A")) return `<span class="badge b-a">${g}</span>`;
+    if (u.startsWith("B")) return `<span class="badge b-b">${g}</span>`;
+    return `<span class="badge b-c">${g || "C"}</span>`;
+  }
+
+  /* Theme */
+  function applyTheme(t) {
+    const theme = t === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(LS_THEME, theme);
+    const btn = document.getElementById("themeBtn");
+    if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    const meta = document.getElementById("themeColorMeta");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0f19" : "#f4f6f9");
+  }
+  function toggleTheme() {
+    applyTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
+    if (DB) renderActiveTabCharts();
+  }
+
+  function toggleControls() {
+    ctrlOpen = !ctrlOpen;
+    document.getElementById("ctrlBody").style.display = ctrlOpen ? "block" : "none";
+    document.getElementById("ctrlToggleBtn").textContent = ctrlOpen ? "Hide ▲" : "Edit ▼";
+  }
+
+  function buildControlPills() {
+    document.getElementById("capPills").innerHTML = CAPS.map(c =>
+      `<button class="pill-btn ${c === selCap ? "active" : ""}" onclick="setCap('${c}')">${c}</button>`
+    ).join("");
+    document.getElementById("postPills").innerHTML = POSTURES.map(p =>
+      `<button class="pill-btn ${p === selPosture ? "active" : ""}" onclick="setPosture('${p}')">${p}</button>`
+    ).join("");
+  }
+
+  function setCap(c) { selCap = c; buildControlPills(); onControlChange(); }
+  function setPosture(p) { selPosture = p; buildControlPills(); onControlChange(); }
+  function setTax(v) {
+    selTax = v;
+    document.getElementById("btnTaxOn").className = "seg-btn " + (v ? "on" : "");
+    document.getElementById("btnTaxOff").className = "seg-btn " + (!v ? "off" : "");
+    onControlChange();
+  }
+  function setStratView(v) {
+    stratView = v;
+    document.getElementById("btnStratScaled").className = "seg-btn " + (v === "SCALED" ? "on" : "");
+    document.getElementById("btnStratSolo").className = "seg-btn " + (v === "SOLO" ? "on" : "");
+    if (DB) renderStrategiesTab();
+  }
+
+  function switchTab(name, btnEl) {
+    activeTab = name;
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + name).classList.add("active");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    else {
+      const idx = ["overview","calendar","quant","strategies","matrix"].indexOf(name);
+      const btns = document.querySelectorAll(".tab-btn");
+      if (btns[idx]) btns[idx].classList.add("active");
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (DB) renderActiveTabCharts();
+  }
+
+  function getParams() {
+    const slip = parseFloat(document.getElementById("fSlip").value) || 0;
+    const brok = parseFloat(document.getElementById("fBrok").value) || 0;
+    return { slip, brok, taxFlag: selTax };
+  }
+
+  function getActiveScenario() {
+    const key = `${selCap}|${selPosture}`;
+    return DB.scenarios.find(s => s.key === key) || DB.scenarios[0];
+  }
+
+  /* Core Exact Calc_Engine Parity Evaluator */
+  function evaluateScenario(sc, slip, taxFlag, brokPerOrder, fullDetail = false) {
+    const brokRT = brokPerOrder * 2 * (taxFlag ? 1.18 : 1);
+    const days = DB.days;
+    const lots = sc.lots;
+    const acts = sc.acts;
+
+    let net35 = 0, gross35 = 0, tax35 = 0, brok35 = 0, totalFills = 0;
+    let cum = 0, peak = 0, maxDD = 0;
+    let activeDays = 0, winDays = 0, lossDays = 0, sumWin = 0, sumLoss = 0;
+    let bestDay = -Infinity, worstDay = Infinity;
+    let curW = 0, curL = 0, maxW = 0, maxL = 0;
+    let curDDStart = null, maxDDDur = 0;
+
+    const eqLabels = [], eqVals = [], ddVals = [];
+    const yr = {
+      2024: { tot: 0, cum: 0, pk: 0, mdd: 0 },
+      2025: { tot: 0, cum: 0, pk: 0, mdd: 0 },
+      2026: { tot: 0, cum: 0, pk: 0, mdd: 0 }
+    };
+    const monthMap = new Map();
+    const dailyMap = new Map();
+    const dailyBreakdowns = fullDetail ? new Map() : null;
+    const wd = [0,1,2,3,4,5,6].map(() => ({ pnl: 0, active: 0, wins: 0 }));
+    const idxStats = { NIFTY: { pnl: 0, fills: 0 }, SENSEX: { pnl: 0, fills: 0 } };
+    const stratScaled = [0,1,2,3,4,5,6,7].map(() => ({ net: 0, gross: 0, tax: 0, brok: 0, fills: 0, days: 0, wins: 0 }));
+    const dayNetArr = [];
+
+    for (let d = 0; d < days.length; d++) {
+      const rec = days[d];
+      const dateStr = rec[0];
+      const yNum = parseInt(dateStr.slice(0, 4), 10);
+      const ym = dateStr.slice(0, 7);
+
+      let dNet = 0, dGross = 0, dTax = 0, dBrok = 0, dFills = 0, dMargin = 0;
+      const dStrats = fullDetail ? [] : null;
+
+      for (let i = 0; i < 8; i++) {
+        const lot = lots[i];
+        const act = acts[i];
+        if (!lot && !act) continue;
+
+        const rb = rec[1 + i];
+        const rs = rec[9 + i];
+        const f = rec[17 + i];
+        if (rb === 0 && rs === 0 && f === 0) continue;
+
+        const buyAdj = rb * (1 + slip);
+        const sellAdj = rs * (1 - slip);
+        const tx1 = taxFlag ? (0.001920434 * sellAdj + 0.000450434 * buyAdj) : 0;
+        const gross1 = sellAdj - buyAdj;
+        const sGross = gross1 * lot;
+        const sTax = tx1 * lot;
+        const sBrok = f * act * brokRT;
+        const sNet = sGross - sTax - sBrok;
+        const sMrg = buyAdj * lot;
+
+        dGross += sGross;
+        dTax += sTax;
+        dBrok += sBrok;
+        dNet += sNet;
+        dFills += f * act;
+        dMargin += sMrg;
+
+        if (fullDetail) {
+          stratScaled[i].net += sNet;
+          stratScaled[i].gross += sGross;
+          stratScaled[i].tax += sTax;
+          stratScaled[i].brok += sBrok;
+          stratScaled[i].fills += f * act;
+          if (f > 0) {
+            stratScaled[i].days++;
+            if (sNet > 0) stratScaled[i].wins++;
+          }
+          const sIdx = DB.strategies[i].index;
+          if (idxStats[sIdx]) { idxStats[sIdx].pnl += sNet; idxStats[sIdx].fills += f * act; }
+          if (f > 0) {
+            dStrats.push({
+              idx: i, name: DB.strategies[i].name, grade: DB.strategies[i].grade,
+              index: sIdx, lot, fills: f, buyVal: sMrg, sellVal: sellAdj * lot,
+              gross: sGross, tax: sTax, brok: sBrok, net: sNet
+            });
+          }
+        }
+      }
+
+      if (!monthMap.has(ym)) monthMap.set(ym, 0);
+      monthMap.set(ym, monthMap.get(ym) + dNet);
+
+      net35 += dNet;
+      gross35 += dGross;
+      tax35 += dTax;
+      brok35 += dBrok;
+      totalFills += dFills;
+
+      cum += dNet;
+      if (cum > peak) {
+        peak = cum;
+        curDDStart = null;
+      } else {
+        const dd = peak - cum;
+        if (dd > maxDD) maxDD = dd;
+        if (dd > 0) {
+          if (!curDDStart) curDDStart = new Date(dateStr + "T00:00:00");
+          const dur = Math.round((new Date(dateStr + "T00:00:00") - curDDStart) / 86400000) + 1;
+          if (dur > maxDDDur) maxDDDur = dur;
+        }
+      }
+
+      if (yr[yNum]) {
+        yr[yNum].tot += dNet;
+        yr[yNum].cum += dNet;
+        if (yr[yNum].cum > yr[yNum].pk) yr[yNum].pk = yr[yNum].cum;
+        const ydd = yr[yNum].pk - yr[yNum].cum;
+        if (ydd > yr[yNum].mdd) yr[yNum].mdd = ydd;
+      }
+
+      if (dFills > 0) {
+        activeDays++;
+        dayNetArr.push(dNet);
+        if (dNet > 0) {
+          winDays++; sumWin += dNet; curW++; curL = 0; if (curW > maxW) maxW = curW;
+        } else if (dNet < 0) {
+          lossDays++; sumLoss += Math.abs(dNet); curL++; curW = 0; if (curL > maxL) maxL = curL;
+        }
+        if (dNet > bestDay) bestDay = dNet;
+        if (dNet < worstDay) worstDay = dNet;
+
+        if (fullDetail) {
+          dailyMap.set(dateStr, dNet);
+          dailyBreakdowns.set(dateStr, { net: dNet, gross: dGross, tax: dTax, brok: dBrok, fills: dFills, margin: dMargin, strats: dStrats });
+          const dow = new Date(dateStr + "T00:00:00").getDay();
+          wd[dow].pnl += dNet;
+          wd[dow].active++;
+          if (dNet > 0) wd[dow].wins++;
+        }
+      }
+
+      if (fullDetail) {
+        eqLabels.push(dateStr.slice(2));
+        eqVals.push(Math.round(cum));
+        ddVals.push(-Math.round(peak - cum));
+      }
+    }
+
+    let greenMo = 0, redMo = 0;
+    monthMap.forEach(v => { if (v > 0) greenMo++; else if (v < 0) redMo++; });
+
+    const annNet = net35 * (12 / 35);
+    const annRoi = sc.capVal ? (annNet / sc.capVal) * 100 : 0;
+    const annRMDD = maxDD > 0 ? annNet / maxDD : 0;
+    const cumRMDD = maxDD > 0 ? net35 / maxDD : 0;
+    const mddPctCap = sc.capVal ? (maxDD / sc.capVal) * 100 : 0;
+    const dayWinPct = activeDays ? (winDays / activeDays) * 100 : 0;
+    const avgWin = winDays ? sumWin / winDays : 0;
+    const avgLoss = lossDays ? sumLoss / lossDays : 0;
+    const rr = avgLoss > 0 ? avgWin / avgLoss : 0;
+    const pf = sumLoss > 0 ? sumWin / sumLoss : 0;
+    const p95Mrg = sc.rawP95 * (1 + slip);
+    const p95CapPct = sc.capVal ? (p95Mrg / sc.capVal) * 100 : 0;
+    const killSwitch = maxDD * 1.6;
+    const mc95 = maxDD * sc.mcRatio;
+    const liveAnn = annNet * 0.65;
+    const liveMo = liveAnn / 12;
+    const liveRoi = annRoi * 0.65;
+    const liveRMDD = annRMDD * 0.65;
+
+    let ex5 = net35, ex10 = net35;
+    if (fullDetail && dayNetArr.length) {
+      const desc = dayNetArr.slice().sort((a, b) => b - a);
+      const top5 = desc.slice(0, 5).reduce((a, b) => a + b, 0);
+      const top10 = desc.slice(0, 10).reduce((a, b) => a + b, 0);
+      ex5 = net35 - top5;
+      ex10 = net35 - top10;
+    }
+
+    return {
+      sc, net35, gross35, tax35, brok35, totalFills, maxDD, mddPctCap,
+      annNet, annRoi, annRMDD, cumRMDD, activeDays, winDays, lossDays,
+      dayWinPct, avgWin, avgLoss, rr, pf, greenMo, redMo, totalMo: monthMap.size,
+      p95Mrg, p95CapPct, killSwitch, mc95, liveAnn, liveMo, liveRoi, liveRMDD,
+      bestDay: activeDays ? bestDay : 0, worstDay: activeDays ? worstDay : 0,
+      maxW, maxL, maxDDDur, ex5, ex10,
+      yr, monthMap, dailyMap, dailyBreakdowns, wd, idxStats, stratScaled,
+      eqLabels, eqVals, ddVals
+    };
+  }
+
+  /* Solo 1-Lot Stats & Daily Return Matrix for Correlation */
+  function evaluateSolo(slip, taxFlag, brokPerOrder) {
+    const brokRT = brokPerOrder * 2 * (taxFlag ? 1.18 : 1);
+    const days = DB.days;
+    const res = [0,1,2,3,4,5,6,7].map(() => ({
+      net: 0, cum: 0, pk: 0, mdd: 0, trades: 0, fills: 0, wins: 0,
+      sumW: 0, sumL: 0, sumMrg: 0, y24: 0, y25: 0, y26: 0, series: []
+    }));
+
+    for (let d = 0; d < days.length; d++) {
+      const rec = days[d];
+      const yNum = parseInt(rec[0].slice(0, 4), 10);
+      for (let i = 0; i < 8; i++) {
+        const rb = rec[1 + i], rs = rec[9 + i], f = rec[17 + i];
+        let sNet = 0;
+        if (rb !== 0 || rs !== 0 || f !== 0) {
+          const buyAdj = rb * (1 + slip);
+          const sellAdj = rs * (1 - slip);
+          const tx = taxFlag ? (0.001920434 * sellAdj + 0.000450434 * buyAdj) : 0;
+          sNet = (sellAdj - buyAdj) - tx - (f * brokRT);
+          const r = res[i];
+          r.net += sNet;
+          r.cum += sNet;
+          if (r.cum > r.pk) r.pk = r.cum;
+          const dd = r.pk - r.cum;
+          if (dd > r.mdd) r.mdd = dd;
+          if (f > 0) {
+            r.trades++; r.fills += f; r.sumMrg += buyAdj;
+            if (sNet > 0) { r.wins++; r.sumW += sNet; }
+            else if (sNet < 0) { r.sumL += Math.abs(sNet); }
+          }
+          if (yNum === 2024) r.y24 += sNet;
+          else if (yNum === 2025) r.y25 += sNet;
+          else if (yNum === 2026) r.y26 += sNet;
+        }
+        res[i].series.push(sNet);
+      }
+    }
+
+    return res.map(r => {
+      const losses = r.trades - r.wins;
+      const avgW = r.wins ? r.sumW / r.wins : 0;
+      const avgL = losses ? r.sumL / losses : 0;
+      return {
+        ...r,
+        winPct: r.trades ? (r.wins / r.trades) * 100 : 0,
+        pf: r.sumL > 0 ? r.sumW / r.sumL : 0,
+        rr: avgL > 0 ? avgW / avgL : 0,
+        exp: r.trades ? r.net / r.trades : 0,
+        annRMDD: r.mdd > 0 ? (r.net * 12 / 35) / r.mdd : 0,
+        avgMargin: r.trades ? r.sumMrg / r.trades : 0
+      };
+    });
+  }
+
+  function pearson(x, y) {
+    const n = x.length;
+    let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+    for (let i = 0; i < n; i++) {
+      sx += x[i]; sy += y[i]; sxx += x[i]*x[i]; syy += y[i]*y[i]; sxy += x[i]*y[i];
+    }
+    const num = n * sxy - sx * sy;
+    const den = Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy));
+    return den > 0 ? num / den : 0;
+  }
+
+  /* Master Render */
+  function onControlChange() {
+    if (!DB) return;
+    const { slip, brok, taxFlag } = getParams();
+    const sc = getActiveScenario();
+    document.getElementById("ctrlSummary").textContent =
+      `${selCap} · ${selPosture} · ${(slip * 100).toFixed(2)}% Slip · ₹${brok} · Tax ${taxFlag ? "ON" : "OFF"}`;
+
+    lastComputed = evaluateScenario(sc, slip, taxFlag, brok, true);
+    renderOverviewTab();
+    renderCalendarTab();
+    renderQuantTab();
+    renderStrategiesTab();
+    renderMatrixTab();
+    renderActiveTabCharts();
+  }
+
+  function renderOverviewTab() {
+    const c = lastComputed;
+    const sc = c.sc;
+    document.getElementById("hTag").textContent = `${sc.activeStrats}/8 Strats · ${sc.totalLots} Lots`;
+    const hNet = document.getElementById("hNet");
+    hNet.textContent = fmtRs(c.net35);
+    hNet.className = `hero-val num ${c.net35 >= 0 ? "pos" : "neg"}`;
+
+    document.getElementById("hGross").textContent = `Gross: ${fmtRs(c.gross35)}`;
+    document.getElementById("hBrok").textContent = `Brok+GST: -₹${inr.format(Math.round(c.brok35))}`;
+    document.getElementById("hTax").textContent = `Taxes: -₹${inr.format(Math.round(c.tax35))}`;
+    document.getElementById("hAnnRoi").textContent = `Ann ROI: ${c.annRoi.toFixed(1)}%`;
+    document.getElementById("hGreenMo").textContent = `${c.greenMo}/${c.totalMo} Green Mo`;
+    document.getElementById("hDays").textContent = `${c.activeDays} Active Days`;
+
+    document.getElementById("kAnnRMDD").textContent = c.annRMDD.toFixed(2);
+    document.getElementById("kCumRMDD").textContent = `35M R/MDD: ${c.cumRMDD.toFixed(1)}x`;
+    document.getElementById("kMdd").textContent = `-₹${inr.format(Math.round(c.maxDD))}`;
+    document.getElementById("kMddPct").textContent = `${c.mddPctCap.toFixed(1)}% of ${sc.capLabel}`;
+    document.getElementById("kWinRR").textContent = `${c.dayWinPct.toFixed(1)}% · ${c.rr.toFixed(2)}x`;
+    document.getElementById("kAvgDayWL").textContent = `+₹${inr.format(Math.round(c.avgWin))} / -₹${inr.format(Math.round(c.avgLoss))}`;
+    document.getElementById("kCapUse").textContent = `${c.p95CapPct.toFixed(1)}%`;
+    document.getElementById("kP95Mrg").textContent = `95th Mrg: ₹${inr.format(Math.round(c.p95Mrg))}`;
+    document.getElementById("kKill").textContent = `-₹${inr.format(Math.round(c.killSwitch))}`;
+    document.getElementById("kKillPct").textContent = `${(c.mddPctCap * 1.6).toFixed(1)}% of ${sc.capLabel}`;
+    document.getElementById("kMc95").textContent = `-₹${inr.format(Math.round(c.mc95))}`;
+    document.getElementById("kMcRatio").textContent = `Ratio: ${sc.mcRatio.toFixed(2)}× Hist DD`;
+
+    document.getElementById("aLiveAnn").textContent = fmtRs(c.liveAnn);
+    document.getElementById("aLiveMo").textContent = `${fmtRs(c.liveMo)} / mo`;
+    document.getElementById("aLiveRoi").textContent = `${c.liveRoi.toFixed(1)}% p.a.`;
+    document.getElementById("aLiveRMDD").textContent = c.liveRMDD.toFixed(2);
+
+    // Year x Month Table
+    document.getElementById("ymBadge").textContent = `${c.greenMo} Green · ${c.redMo} Red`;
+    let head = `<thead><tr><th>Year</th>` + MONTHS.map(m => `<th>${m}</th>`).join("") + `<th>Total</th><th>Max DD</th><th>R/MDD</th></tr></thead>`;
+    let body = `<tbody>`;
+    [2024, 2025, 2026].forEach(y => {
+      body += `<tr><td>${y}</td>`;
+      for (let m = 1; m <= 12; m++) {
+        const ym = `${y}-${String(m).padStart(2, "0")}`;
+        if (c.monthMap.has(ym)) {
+          const val = c.monthMap.get(ym);
+          body += `<td class="num ${val >= 0 ? "ym-pos" : "ym-neg"}">${fmtCompact(val)}</td>`;
+        } else {
+          body += `<td style="color:var(--muted);">—</td>`;
+        }
+      }
+      const ys = c.yr[y];
+      const yrm = ys.mdd > 0 ? (ys.tot / ys.mdd).toFixed(2) : "—";
+      body += `<td class="num ${ys.tot >= 0 ? "pos" : "neg"}" style="font-weight:800;">${fmtRs(ys.tot, false)}</td>`;
+      body += `<td class="num neg">-₹${inr.format(Math.round(ys.mdd))}</td>`;
+      body += `<td class="num" style="font-weight:700;">${yrm}</td></tr>`;
+    });
+    body += `</tbody>`;
+    document.getElementById("ymTable").innerHTML = head + body;
+  }
+
+  function renderCalendarTab() {
+    const c = lastComputed;
+    const months = Array.from(c.monthMap.keys()).sort();
+    calMonthsList = months;
+    const sel = document.getElementById("calMonthSel");
+    sel.innerHTML = months.slice().reverse().map(m => `<option value="${m}">${fmtMonthLabel(m)}</option>`).join("");
+    if (!months.includes(selectedCalMonth)) {
+      selectedCalMonth = months[months.length - 1] || "";
+      selectedCalDate = "";
+    }
+    if (selectedCalMonth) sel.value = selectedCalMonth;
+
+    const grid = document.getElementById("calGrid");
+    const detailBox = document.getElementById("dayDetailBox");
+    if (!selectedCalMonth) { grid.innerHTML = ""; detailBox.style.display = "none"; return; }
+
+    const idx = months.indexOf(selectedCalMonth);
+    document.getElementById("calPrevBtn").disabled = idx <= 0;
+    document.getElementById("calNextBtn").disabled = idx >= months.length - 1;
+
+    const [y, m] = selectedCalMonth.split("-").map(Number);
+    const dim = new Date(y, m, 0).getDate();
+    const startOff = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+
+    let moPnl = 0, gD = 0, rD = 0, maxAbs = 3000;
+    for (let d = 1; d <= dim; d++) {
+      const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      if (c.dailyMap.has(ds)) {
+        const v = c.dailyMap.get(ds);
+        moPnl += v;
+        if (v > 0) gD++; else if (v < 0) rD++;
+        if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v);
+      }
+    }
+
+    const moEl = document.getElementById("calMoPnl");
+    moEl.textContent = fmtRs(moPnl);
+    moEl.className = `num ${moPnl >= 0 ? "pos" : "neg"}`;
+    document.getElementById("calMoStats").textContent = `${gD} Green · ${rD} Red days`;
+
+    let html = "";
+    for (let i = 0; i < startOff; i++) html += `<div class="cal-cell blank"></div>`;
+    for (let d = 1; d <= dim; d++) {
+      const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      if (c.dailyMap.has(ds)) {
+        const v = c.dailyMap.get(ds);
+        const r = Math.min(1, Math.abs(v) / maxAbs);
+        const sh = v >= 0
+          ? (r > 0.62 ? "cal-p3" : r > 0.25 ? "cal-p2" : "cal-p1")
+          : (r > 0.62 ? "cal-n3" : r > 0.25 ? "cal-n2" : "cal-n1");
+        html += `<div class="cal-cell has-trade ${sh} ${selectedCalDate === ds ? "selected" : ""}" onclick="selectCalDay('${ds}')">
+          <div class="cal-day num">${d}</div><div class="cal-pnl num">${fmtCompact(v)}</div>
+        </div>`;
+      } else {
+        html += `<div class="cal-cell"><div class="cal-day num" style="color:var(--muted);opacity:0.4;">${d}</div></div>`;
+      }
+    }
+    grid.innerHTML = html;
+
+    if (selectedCalDate && c.dailyBreakdowns.has(selectedCalDate)) {
+      const bd = c.dailyBreakdowns.get(selectedCalDate);
+      document.getElementById("dayDetailDate").textContent = `${selectedCalDate} (${bd.strats.length} engines · ${bd.fills} fills)`;
+      const totEl = document.getElementById("dayDetailTotal");
+      totEl.textContent = fmtRs(bd.net);
+      totEl.className = `num ${bd.net >= 0 ? "pos" : "neg"}`;
+      document.getElementById("dayMarginVal").textContent = `₹${inr.format(Math.round(bd.margin))}`;
+      document.getElementById("dayCostVal").textContent = `-₹${inr.format(Math.round(bd.tax + bd.brok))}`;
+      document.getElementById("dayCostSub").textContent = `Brok ₹${Math.round(bd.brok)} · Tax ₹${Math.round(bd.tax)}`;
+      document.getElementById("dayDetailTrades").innerHTML = bd.strats.map(s => `
+        <div class="trade-item">
+          <div class="trade-left">
+            <div class="trade-top">
+              <span class="badge ${s.index === "SENSEX" ? "b-sensex" : "b-nifty"}">${s.index}</span>
+              ${s.name}
+            </div>
+            <div class="trade-meta num">${s.lot} Lots · ${s.fills} Fill${s.fills>1?"s":""} · Buy ₹${inr.format(Math.round(s.buyVal))} → Sell ₹${inr.format(Math.round(s.sellVal))}</div>
+          </div>
+          <div class="trade-right">
+            <div class="trade-pnl num ${s.net >= 0 ? "pos" : "neg"}">${fmtRs(s.net)}</div>
+            <div class="trade-meta num">Cost -₹${Math.round(s.tax + s.brok)}</div>
+          </div>
+        </div>
+      `).join("");
+      detailBox.style.display = "block";
+    } else {
+      detailBox.style.display = "none";
+    }
+  }
+
+  function stepCalMonth(dir) {
+    const idx = calMonthsList.indexOf(selectedCalMonth) + dir;
+    if (idx >= 0 && idx < calMonthsList.length) {
+      selectedCalMonth = calMonthsList[idx];
+      selectedCalDate = "";
+      renderCalendarTab();
+    }
+  }
+  function onCalMonthChange() {
+    selectedCalMonth = document.getElementById("calMonthSel").value;
+    selectedCalDate = "";
+    renderCalendarTab();
+  }
+  function selectCalDay(ds) {
+    selectedCalDate = (selectedCalDate === ds) ? "" : ds;
+    renderCalendarTab();
+  }
+
+  function renderQuantTab() {
+    const c = lastComputed;
+    const { slip, brok, taxFlag } = getParams();
+
+    document.getElementById("qLongDD").textContent = `${c.maxDDDur} cal days`;
+    document.getElementById("qStreaks").textContent = `${c.maxW}W / ${c.maxL}L days`;
+    document.getElementById("qBestWorst").innerHTML = `<span class="pos">${fmtCompact(c.bestDay)}</span> / <span class="neg">${fmtCompact(c.worstDay)}</span>`;
+    document.getElementById("qDayPf").textContent = c.pf.toFixed(2);
+    document.getElementById("qEx5").textContent = fmtRs(c.ex5);
+    document.getElementById("qEx10").textContent = fmtRs(c.ex10);
+
+    // Index Split
+    const totIdx = Math.abs(c.idxStats.NIFTY.pnl) + Math.abs(c.idxStats.SENSEX.pnl) || 1;
+    const nEl = document.getElementById("qNiftyPnl");
+    nEl.textContent = fmtRs(c.idxStats.NIFTY.pnl);
+    nEl.className = `audit-val num ${c.idxStats.NIFTY.pnl >= 0 ? "pos" : "neg"}`;
+    document.getElementById("qNiftyMeta").textContent = `${Math.round(c.idxStats.NIFTY.pnl / (c.net35 || 1) * 100)}% share · ${c.idxStats.NIFTY.fills} fills`;
+
+    const sEl = document.getElementById("qSensexPnl");
+    sEl.textContent = fmtRs(c.idxStats.SENSEX.pnl);
+    sEl.className = `audit-val num ${c.idxStats.SENSEX.pnl >= 0 ? "pos" : "neg"}`;
+    document.getElementById("qSensexMeta").textContent = `${Math.round(c.idxStats.SENSEX.pnl / (c.net35 || 1) * 100)}% share · ${c.idxStats.SENSEX.fills} fills`;
+
+    // Slippage Stress Table
+    const slipPts = [0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.0175, 0.02];
+    const stressRows = slipPts.map(sp => ({ sp, res: evaluateScenario(c.sc, sp, taxFlag, brok, false) }));
+    window._stressCache = stressRows;
+    document.getElementById("slipTableBody").innerHTML = stressRows.map(x => {
+      const isCur = Math.abs(x.sp - slip) < 0.0001;
+      return `<tr class="${isCur ? "active-row" : ""}">
+        <td class="num" style="font-weight:700;">${(x.sp * 100).toFixed(2)}%</td>
+        <td class="r num ${x.res.net35 >= 0 ? "pos" : "neg"}" style="font-weight:700;">${fmtRs(x.res.net35)}</td>
+        <td class="r num neg">-₹${inr.format(Math.round(x.res.maxDD))}</td>
+        <td class="r num" style="font-weight:700;">${x.res.annRMDD.toFixed(2)}</td>
+        <td class="r num">${x.res.greenMo}/${x.res.totalMo}</td>
+      </tr>`;
+    }).join("");
+
+    // Weekday Table
+    const wdHtml = [1,2,3,4,5].map(i => {
+      const d = c.wd[i];
+      const wr = d.active ? Math.round((d.wins / d.active) * 100) : 0;
+      const avg = d.active ? d.pnl / d.active : 0;
+      return `<tr>
+        <td style="font-weight:700;">${WEEKDAYS[i]}</td>
+        <td class="r num">${d.active}</td>
+        <td class="r num">${wr}%</td>
+        <td class="r num ${avg >= 0 ? "pos" : "neg"}">${fmtRs(avg)}</td>
+        <td class="r num ${d.pnl >= 0 ? "pos" : "neg"}" style="font-weight:700;">${fmtRs(d.pnl)}</td>
+      </tr>`;
+    }).join("");
+    document.getElementById("wdTableBody").innerHTML = wdHtml;
+
+    // 8x8 Correlation Matrix
+    const solo = evaluateSolo(slip, taxFlag, brok);
+    window._soloCache = solo;
+    const shortNames = DB.strategies.map((s, i) => `S${i+1}`);
+    let cHtml = `<thead><tr><th>Engine</th>` + shortNames.map(n => `<th>${n}</th>`).join("") + `</tr></thead><tbody>`;
+    for (let i = 0; i < 8; i++) {
+      cHtml += `<tr><td title="${DB.strategies[i].name}">S${i+1} ${DB.strategies[i].name.split(" ")[1] || ""}</td>`;
+      for (let j = 0; j < 8; j++) {
+        const val = i === j ? 1 : pearson(solo[i].series, solo[j].series);
+        let bg = "transparent", col = "var(--muted)";
+        if (i === j) { bg = "var(--card-2)"; col = "var(--muted)"; }
+        else if (val >= 0.25) { bg = "var(--red-bg)"; col = "var(--red)"; }
+        else if (val >= 0.10) { bg = "var(--amber-bg)"; col = "var(--amber)"; }
+        else if (val <= -0.05) { bg = "var(--green-bg)"; col = "var(--green)"; }
+        else { bg = "var(--accent-bg)"; col = "var(--text)"; }
+        cHtml += `<td class="num" style="background:${bg};color:${col};border-radius:4px;">${i===j ? "—" : val.toFixed(2)}</td>`;
+      }
+      cHtml += `</tr>`;
+    }
+    cHtml += `</tbody>`;
+    document.getElementById("corrTable").innerHTML = cHtml;
+  }
+
+  function renderStrategiesTab() {
+    const c = lastComputed;
+    const solo = window._soloCache || evaluateSolo(getParams().slip, selTax, getParams().brok);
+
+    document.getElementById("stratCardsList").innerHTML = DB.strategies.map((st, i) => {
+      const lot = c.sc.lots[i];
+      const isOff = lot === 0;
+      const scd = c.stratScaled[i];
+      const sl = solo[i];
+
+      const m1Lbl = stratView === "SCALED" ? "35M Net" : "1L Net";
+      const m1Val = stratView === "SCALED" ? fmtRs(scd.net) : fmtRs(sl.net);
+      const m1Cls = (stratView === "SCALED" ? scd.net : sl.net) >= 0 ? "pos" : "neg";
+
+      const m2Lbl = stratView === "SCALED" ? "Lots / Qty" : "Solo MDD";
+      const m2Val = stratView === "SCALED" ? `${lot}L (${lot * st.lotQty})` : `-₹${inr.format(Math.round(sl.mdd))}`;
+      const m2Cls = stratView === "SCALED" ? "" : "neg";
+
+      const m3Lbl = stratView === "SCALED" ? "Day Win %" : "Solo R/MDD";
+      const m3Val = stratView === "SCALED" ? `${scd.days ? Math.round(scd.wins / scd.days * 100) : 0}%` : sl.annRMDD.toFixed(2);
+
+      const m4Lbl = stratView === "SCALED" ? "Fills" : "PF / R:R";
+      const m4Val = stratView === "SCALED" ? scd.fills : `${sl.pf.toFixed(2)} · ${sl.rr.toFixed(1)}x`;
+
+      return `<div class="strat-card ${isOff && stratView === "SCALED" ? "paused" : ""}">
+        <div class="strat-top">
+          <div>
+            <div class="strat-name">S${i+1}. ${st.name}</div>
+            <div style="margin-top:4px;">
+              ${gradeBadge(st.grade)}
+              <span class="badge ${st.index === "SENSEX" ? "b-sensex" : "b-nifty"}">${st.index} ${st.dte}</span>
+              ${isOff ? `<span class="badge b-off">PAUSED</span>` : `<span class="badge b-ap">${lot}L ON</span>`}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="sm-lbl">Quality</div>
+            <div class="sm-val num">${st.qualityScore.toFixed(1)}/100</div>
+          </div>
+        </div>
+        <div class="strat-metrics">
+          <div><div class="sm-lbl">${m1Lbl}</div><div class="sm-val num ${m1Cls}">${m1Val}</div></div>
+          <div><div class="sm-lbl">${m2Lbl}</div><div class="sm-val num ${m2Cls}">${m2Val}</div></div>
+          <div><div class="sm-lbl">${m3Lbl}</div><div class="sm-val num">${m3Val}</div></div>
+          <div><div class="sm-lbl">${m4Lbl}</div><div class="sm-val num">${m4Val}</div></div>
+        </div>
+        <div class="strat-params">
+          <b>${st.activeDay}</b> (${st.window}) · <b>${st.strike}</b> · Mom: ${st.momType} ${st.momVal} · SL: ${st.sl} · Tgt/Trail: ${st.targetTrail} · Re: ${st.reEntry}
+        </div>
+      </div>`;
+    }).join("");
+
+    document.getElementById("checklistBox").innerHTML = (DB.checklist || []).map(ch => `
+      <div class="chk-item">
+        <div class="chk-t">${ch.title}</div>
+        <div class="chk-d">${ch.detail}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderMatrixTab() {
+    const { slip, brok, taxFlag } = getParams();
+    const activeKey = `${selCap}|${selPosture}`;
+    document.getElementById("matrixBody").innerHTML = DB.scenarios.map(sc => {
+      const r = evaluateScenario(sc, slip, taxFlag, brok, false);
+      const isAct = sc.key === activeKey;
+      return `<tr class="clickable ${isAct ? "active-row" : ""}" onclick="pickScenario('${sc.capLabel}','${sc.posture}')">
+        <td style="font-weight:800;">${sc.capLabel}</td>
+        <td style="font-weight:600;">${sc.posture}</td>
+        <td class="r num">${sc.totalLots}</td>
+        <td class="r num ${r.net35 >= 0 ? "pos" : "neg"}" style="font-weight:700;">${fmtRs(r.net35, false)}</td>
+        <td class="r num">${r.annRoi.toFixed(0)}%</td>
+        <td class="r num neg">-₹${inr.format(Math.round(r.maxDD))}</td>
+        <td class="r num" style="font-weight:800;">${r.annRMDD.toFixed(2)}</td>
+        <td class="r num">${r.greenMo}/${r.totalMo}</td>
+        <td class="r num">${r.p95CapPct.toFixed(1)}%</td>
+        <td class="r num pos">${fmtCompact(r.liveAnn)}/y</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function pickScenario(cap, post) {
+    selCap = cap;
+    selPosture = post;
+    buildControlPills();
+    onControlChange();
+    switchTab("overview");
+  }
+
+  /* Render only charts inside the currently visible tab */
+  function renderActiveTabCharts() {
+    if (!lastComputed) return;
+    const c = lastComputed;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const tickCol = isDark ? "#94a3b8" : "#64748b";
+    const gridCol = isDark ? "rgba(36,48,74,0.55)" : "rgba(148,163,184,0.22)";
+    const greenHex = isDark ? "#10b981" : "#059669";
+    const redHex = isDark ? "#ef4444" : "#dc2626";
+    const accentHex = isDark ? "#3b82f6" : "#2563eb";
+    const yCb = v => "₹" + (Math.abs(v) >= 100000 ? (v / 100000).toFixed(1) + "L" : (Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + "k" : v));
+
+    if (activeTab === "overview") {
+      if (eqChart) eqChart.destroy();
+      eqChart = new Chart(document.getElementById("eqChart").getContext("2d"), {
+        type: "line",
+        data: {
+          labels: c.eqLabels,
+          datasets: [{
+            data: c.eqVals, borderColor: c.net35 >= 0 ? greenHex : redHex,
+            backgroundColor: c.net35 >= 0 ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)",
+            borderWidth: 2, fill: true, pointRadius: 0, tension: 0.2
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickCol, maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } }
+          }
+        }
+      });
+
+      if (ddChart) ddChart.destroy();
+      ddChart = new Chart(document.getElementById("ddChart").getContext("2d"), {
+        type: "line",
+        data: {
+          labels: c.eqLabels,
+          datasets: [{
+            data: c.ddVals, borderColor: redHex, backgroundColor: "rgba(239,68,68,0.18)",
+            borderWidth: 1.5, fill: true, pointRadius: 0, tension: 0.15
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickCol, maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } }
+          }
+        }
+      });
+    }
+
+    if (activeTab === "quant") {
+      const stress = window._stressCache || [];
+      if (slipChart) slipChart.destroy();
+      slipChart = new Chart(document.getElementById("slipChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: stress.map(x => (x.sp * 100).toFixed(2) + "%"),
+          datasets: [{
+            data: stress.map(x => Math.round(x.res.net35)),
+            backgroundColor: stress.map(x => x.res.net35 >= 0 ? accentHex : redHex),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickCol, font: { size: 9.5 } }, grid: { display: false } },
+            y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } }
+          }
+        }
+      });
+
+      const wdVals = [1,2,3,4,5].map(i => Math.round(c.wd[i].pnl));
+      if (wdChart) wdChart.destroy();
+      wdChart = new Chart(document.getElementById("wdChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ["Mon","Tue","Wed","Thu","Fri"],
+          datasets: [{
+            data: wdVals,
+            backgroundColor: wdVals.map(v => v >= 0 ? greenHex : redHex),
+            borderRadius: 5, maxBarThickness: 38
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickCol, font: { size: 10.5 } }, grid: { display: false } },
+            y: { ticks: { color: tickCol, font: { size: 10 }, callback: yCb }, grid: { color: gridCol } }
+          }
+        }
+      });
+    }
+  }
+
+  /* Auth, Cache & Sync */
+  function cleanUrl(raw) { return String(raw || "").trim().split("?")[0]; }
+  function showLogin(prefill = false) {
+    document.getElementById("loginView").style.display = "flex";
+    document.getElementById("appView").style.display = "none";
+    document.getElementById("tabBar").style.display = "none";
+    document.getElementById("loginErr").textContent = "";
+    if (prefill) {
+      document.getElementById("apiUrlInput").value = localStorage.getItem(LS_URL) || "";
+      document.getElementById("pinInput").value = localStorage.getItem(LS_PIN) || "";
+    }
+  }
+  function openSettings() { showLogin(true); }
+
+  function bootWithData(json, fromCache = false) {
+    DB = json;
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("appView").style.display = "block";
+    document.getElementById("tabBar").style.display = "grid";
+    document.getElementById("loadingBox").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("lastSync").textContent =
+      (fromCache ? "Cached · " : `Synced ${t} · `) + `${DB.days.length} days · 8 engines`;
+    buildControlPills();
+    onControlChange();
+  }
+
+  async function saveAndConnect() {
+    const url = cleanUrl(document.getElementById("apiUrlInput").value);
+    const pin = document.getElementById("pinInput").value.trim();
+    const err = document.getElementById("loginErr");
+    const btn = document.getElementById("connectBtn");
+    if (!url.startsWith("https://script.google.com/")) {
+      err.textContent = "Sahi Apps Script Web App URL dalein."; return;
+    }
+    if (!pin) { err.textContent = "Secret PIN dalein."; return; }
+    err.textContent = ""; btn.textContent = "Connecting..."; btn.disabled = true;
+    try {
+      const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
+      const json = await res.json();
+      if (json.status !== "ok" || !json.days) {
+        err.textContent = json.message || "Wrong PIN ya deployment update nahi hua."; return;
+      }
+      localStorage.setItem(LS_URL, url);
+      localStorage.setItem(LS_PIN, pin);
+      try { localStorage.setItem(LS_CACHE, JSON.stringify(json)); } catch (e) {}
+      bootWithData(json, false);
+    } catch (e) {
+      err.textContent = "Connect nahi ho paya. URL aur internet check karein.";
+    } finally {
+      btn.textContent = "Connect Quant Terminal"; btn.disabled = false;
+    }
+  }
+
+  async function loadData(forceFresh = false) {
+    const url = localStorage.getItem(LS_URL);
+    const pin = localStorage.getItem(LS_PIN);
+    if (!url || !pin) { showLogin(); return; }
+
+    // Instant offline-first boot from cache
+    if (!forceFresh) {
+      const cached = localStorage.getItem(LS_CACHE);
+      if (cached) {
+        try { bootWithData(JSON.parse(cached), true); } catch (e) {}
+      }
+    }
+
+    if (!DB) {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appView").style.display = "block";
+      document.getElementById("loadingBox").style.display = "block";
+      document.getElementById("mainContent").style.display = "none";
+    } else {
+      document.getElementById("lastSync").textContent = "Syncing...";
+    }
+
+    try {
+      const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
+      const json = await res.json();
+      if (json.status !== "ok" || !json.days) { showLogin(true); return; }
+      try { localStorage.setItem(LS_CACHE, JSON.stringify(json)); } catch (e) {}
+      bootWithData(json, false);
+    } catch (e) {
+      if (!DB) document.getElementById("loadingBox").textContent = "Data load nahi hua. ↻ Sync tap karein.";
+      else document.getElementById("lastSync").textContent = "Offline (cached data)";
+    }
+  }
+
+  // Init
+  applyTheme(localStorage.getItem(LS_THEME) || "light");
+  if (localStorage.getItem(LS_URL) && localStorage.getItem(LS_PIN)) loadData(false);
+  else showLogin();
+</script>
+</body>
+</html>
