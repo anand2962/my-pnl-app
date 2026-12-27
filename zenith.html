@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Zenith 8 Pro" />
+  <meta id="themeColorMeta" name="theme-color" content="#f4f6f9" />
+  <title>Zenith 8 Pro — Forward Test P&L</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    /* Default Light White Theme */
+    :root {
+      --bg: #f4f6f9;
+      --topbar-bg: rgba(244, 246, 249, 0.92);
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --hero-bg: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      --border: #e2e8f0;
+      --row-border: #eef2f6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.11);
+      --accent: #2563eb;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --cal-empty: #f8fafc;
+      --cal-pos-1: #d1fae5; --cal-pos-1-txt: #065f46;
+      --cal-pos-2: #6ee7b7; --cal-pos-2-txt: #064e3b;
+      --cal-pos-3: #10b981; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: #fee2e2; --cal-neg-1-txt: #991b1b;
+      --cal-neg-2: #fca5a5; --cal-neg-2-txt: #7f1d1d;
+      --cal-neg-3: #ef4444; --cal-neg-3-txt: #ffffff;
+    }
+
+    /* Dark Theme */
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --topbar-bg: rgba(11, 15, 25, 0.92);
+      --card: #131a2a;
+      --card-2: #1a2338;
+      --hero-bg: linear-gradient(145deg, #152036 0%, #101726 100%);
+      --border: #24304a;
+      --row-border: rgba(36, 48, 74, 0.55);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --accent: #3b82f6;
+      --shadow: none;
+      --cal-empty: #161f32;
+      --cal-pos-1: rgba(16, 185, 129, 0.18); --cal-pos-1-txt: #6ee7b7;
+      --cal-pos-2: rgba(16, 185, 129, 0.42); --cal-pos-2-txt: #ecfdf5;
+      --cal-pos-3: #059669; --cal-pos-3-txt: #ffffff;
+      --cal-neg-1: rgba(239, 68, 68, 0.18); --cal-neg-1-txt: #fca5a5;
+      --cal-neg-2: rgba(239, 68, 68, 0.42); --cal-neg-2-txt: #fef2f2;
+      --cal-neg-3: #dc2626; --cal-neg-3-txt: #ffffff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(30px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:active { opacity: 0.85; }
+    .err-msg { color: var(--red); font-size: 13px; margin-top: 10px; text-align: center; }
+
+    /* Main App */
+    .app { max-width: 760px; margin: 0 auto; padding: 10px 14px; display: none; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 2px 12px;
+      position: sticky;
+      top: 0;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 25;
+    }
+    .topbar h2 { margin: 0; font-size: 18px; letter-spacing: -0.2px; }
+    .topbar small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .icon-btns { display: flex; gap: 7px; }
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    /* Controls Card */
+    .sim-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .toggle-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ctrl-item label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .seg-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .seg-btn.active-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .ctrl-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .filter-select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .filters-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--row-border);
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+    .hero-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .hero-val { font-size: 31px; font-weight: 800; margin: 6px 0 8px; letter-spacing: -0.6px; }
+    .hero-costs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--row-border);
+    }
+    .hero-sub { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+
+    /* KPI Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .kpi-val { font-size: 18px; font-weight: 700; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Cards & Charts */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .chart-box { position: relative; height: 215px; width: 100%; }
+
+    /* Calendar Heatmap */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cal-arrow {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cal-arrow:disabled { opacity: 0.35; cursor: default; }
+    .cal-select { flex: 1; text-align: center; }
+    .cal-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-weekdays div {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 8px;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--cal-empty);
+      border: 1px solid transparent;
+      user-select: none;
+    }
+    .cal-cell.blank { background: transparent; }
+    .cal-cell.has-trade { cursor: pointer; }
+    .cal-cell.selected { border: 2px solid var(--accent); transform: scale(1.03); }
+    .cal-day { font-size: 10px; font-weight: 700; opacity: 0.85; line-height: 1.1; }
+    .cal-pnl {
+      font-size: 9.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .cal-p1 { background: var(--cal-pos-1); color: var(--cal-pos-1-txt); }
+    .cal-p2 { background: var(--cal-pos-2); color: var(--cal-pos-2-txt); }
+    .cal-p3 { background: var(--cal-pos-3); color: var(--cal-pos-3-txt); }
+    .cal-n1 { background: var(--cal-neg-1); color: var(--cal-neg-1-txt); }
+    .cal-n2 { background: var(--cal-neg-2); color: var(--cal-neg-2-txt); }
+    .cal-n3 { background: var(--cal-neg-3); color: var(--cal-neg-3-txt); }
+
+    .day-detail {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .day-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .day-margin-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .day-margin-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .day-margin-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .day-margin-val {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+    .day-margin-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Split Row */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .split-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+    .b-nifty { background: rgba(37, 99, 235, 0.14); color: var(--accent); }
+    .b-sensex { background: rgba(147, 51, 234, 0.14); color: #9333ea; }
+    [data-theme="dark"] .b-sensex { color: #c084fc; }
+    .b-ce { background: var(--green-bg); color: var(--green); }
+    .b-pe { background: var(--red-bg); color: var(--red); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    td { padding: 9px 6px; border-bottom: 1px solid var(--row-border); }
+    th.r, td.r { text-align: right; }
+
+    /* Trade Rows */
+    .trade-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--row-border);
+      gap: 8px;
+    }
+    .trade-item:last-child { border-bottom: none; }
+    .trade-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .trade-top { font-size: 13px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+    .trade-strat { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .trade-prices { font-size: 11.5px; font-weight: 600; color: var(--text); }
+    .trade-meta { font-size: 10.5px; color: var(--muted); }
+    .trade-right { text-align: right; flex-shrink: 0; }
+    .trade-pnl { font-size: 14.5px; font-weight: 700; }
+    .trade-cost { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login / Setup View -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h1>Zenith 8 Pro Journal</h1>
+      <p>Zenith 8 Pro Forward Test ka Apps Script Web App URL aur Secret PIN dalein. Ye sirf aapke device me save rahega.</p>
+      <label for="apiUrlInput">Apps Script Web App URL</label>
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+      <label for="pinInput">Secret PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Apna PIN dalein" />
+      <button class="btn" id="connectBtn" onclick="saveAndConnect()">Connect Dashboard</button>
+      <div id="loginErr" class="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="appView" class="app">
+    <div class="topbar">
+      <div>
+        <h2>Zenith 8 Pro FT</h2>
+        <small id="lastSync">Loading...</small>
+      </div>
+      <div class="icon-btns">
+        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Switch Light/Dark">🌙</button>
+        <button class="icon-btn" onclick="loadData()">↻ Sync</button>
+        <button class="icon-btn" onclick="openSettings()">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Brokerage, Taxes & Filters Controls (No Slippage) -->
+    <div class="sim-card">
+      <div class="toggle-row">
+        <div class="ctrl-item">
+          <label>Brokerage / Order</label>
+          <div class="seg-3">
+            <button id="btnBrok0" class="seg-btn" onclick="setBrokerage(0)">₹0</button>
+            <button id="btnBrok10" class="seg-btn active" onclick="setBrokerage(10)">₹10</button>
+            <button id="btnBrok20" class="seg-btn" onclick="setBrokerage(20)">₹20</button>
+          </div>
+        </div>
+        <div class="ctrl-item">
+          <label>2026 Taxes</label>
+          <div class="seg-2">
+            <button id="btnTaxOn" class="seg-btn active-green" onclick="setTaxes(true)">ON</button>
+            <button id="btnTaxOff" class="seg-btn" onclick="setTaxes(false)">OFF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-grid-2">
+        <div class="ctrl-item">
+          <label for="fLots">Lots Multiplier</label>
+          <select id="fLots" class="filter-select" onchange="renderAll()">
+            <option value="1">1× (Actual FT)</option>
+            <option value="2">2× Lots</option>
+            <option value="3">3× Lots</option>
+            <option value="4">4× Lots</option>
+            <option value="5">5× Lots</option>
+            <option value="10">10× Lots</option>
+          </select>
+        </div>
+        <div class="ctrl-item">
+          <label for="fSensexQty">Sensex Lot</label>
+          <select id="fSensexQty" class="filter-select" onchange="renderAll()">
+            <option value="20">20 Qty (Base)</option>
+            <option value="25">25 Qty (1.25×)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <select id="fInstrument" class="filter-select" onchange="renderAll()">
+          <option value="ALL">All Index</option>
+          <option value="NIFTY">NIFTY</option>
+          <option value="SENSEX">SENSEX</option>
+        </select>
+        <select id="fStrategy" class="filter-select" onchange="renderAll()">
+          <option value="ALL">All Strategies</option>
+        </select>
+        <select id="fType" class="filter-select" onchange="renderAll()">
+          <option value="ALL">CE + PE</option>
+          <option value="CE">CE Only</option>
+          <option value="PE">PE Only</option>
+        </select>
+        <select id="fYear" class="filter-select" onchange="renderAll()">
+          <option value="ALL">All Years</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="loadingBox" class="loading">Google Sheet se live data aa raha hai...</div>
+
+    <div id="dashContent" style="display:none;">
+      <!-- Hero P&L -->
+      <div class="hero">
+        <div class="hero-top">
+          <div id="heroLabel" class="hero-label">Net P&L (After Brok & Taxes)</div>
+          <div id="heroTag" class="hero-tag">₹10/ord · Tax ON</div>
+        </div>
+        <div id="kTotalPnl" class="hero-val num">₹0</div>
+        <div class="hero-costs">
+          <span id="kGrossRef" class="num">Gross: ₹0</span>
+          <span id="kBrokRef" class="num">Brok: -₹0</span>
+          <span id="kTaxRef" class="num">Taxes: -₹0</span>
+        </div>
+        <div class="hero-sub">
+          <span id="kTradesCount">0 Trades</span>
+          <span id="kDaysCount">0 Days</span>
+          <span id="kGreenDays">0% Green</span>
+          <span id="kStreaks">Streak: 0W / 0L</span>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid">
+        <div class="kpi">
+          <div class="kpi-label">Win Rate</div>
+          <div id="kWinRate" class="kpi-val num">0%</div>
+          <div id="kWinLoss" class="kpi-sub">0W / 0L</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Max Drawdown</div>
+          <div id="kMdd" class="kpi-val num neg">₹0</div>
+          <div id="kReturnMdd" class="kpi-sub">Ret/MDD: 0x</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Profit Factor</div>
+          <div id="kPf" class="kpi-val num">0.00</div>
+          <div id="kAvgWL" class="kpi-sub">Avg: ₹0 / ₹0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Best / Worst Day</div>
+          <div id="kBestDay" class="kpi-val num pos" style="font-size:15px;">₹0</div>
+          <div id="kWorstDay" class="kpi-sub neg num">Worst: ₹0</div>
+        </div>
+      </div>
+
+      <!-- Daily P&L Calendar Heatmap -->
+      <div class="card">
+        <div class="card-title">Daily P&L Calendar <span>Tap any date for trades</span></div>
+        <div class="cal-nav">
+          <button id="calPrevBtn" class="cal-arrow" onclick="stepCalMonth(-1)">◀</button>
+          <select id="calMonthSel" class="filter-select cal-select" onchange="onCalMonthChange()"></select>
+          <button id="calNextBtn" class="cal-arrow" onclick="stepCalMonth(1)">▶</button>
+        </div>
+        <div class="cal-summary">
+          <span id="calMoPnl" class="num" style="font-weight:700;">₹0</span>
+          <span id="calMoStats" style="color:var(--muted);">0G / 0R days</span>
+        </div>
+        <div class="cal-weekdays">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+
+        <div id="dayDetailBox" class="day-detail">
+          <div class="day-detail-head">
+            <span id="dayDetailDate">Date</span>
+            <span id="dayDetailTotal" class="num">₹0</span>
+          </div>
+          <div class="day-margin-bar">
+            <div class="day-margin-pill">
+              <div class="day-margin-lbl">Peak Req. Margin</div>
+              <div id="dayPeakMargin" class="day-margin-val num">₹0</div>
+              <div id="dayPeakSub" class="day-margin-sub">Simultaneous open</div>
+            </div>
+            <div class="day-margin-pill">
+              <div class="day-margin-lbl">Total Day Margin</div>
+              <div id="dayTotalMargin" class="day-margin-val num">₹0</div>
+              <div id="dayTotalSub" class="day-margin-sub">All active trades</div>
+            </div>
+          </div>
+          <div id="dayDetailTrades"></div>
+        </div>
+      </div>
+
+      <!-- NIFTY vs SENSEX Split -->
+      <div class="card">
+        <div class="card-title">Index Breakdown</div>
+        <div class="split">
+          <div class="split-box">
+            <span class="badge b-nifty">NIFTY</span>
+            <div id="sNiftyPnl" class="kpi-val num" style="margin-top:8px;font-size:17px;">₹0</div>
+            <div id="sNiftyMeta" class="kpi-sub">0 trades · 0% WR</div>
+          </div>
+          <div class="split-box">
+            <span class="badge b-sensex">SENSEX</span>
+            <div id="sSensexPnl" class="kpi-val num" style="margin-top:8px;font-size:17px;">₹0</div>
+            <div id="sSensexMeta" class="kpi-sub">0 trades · 0% WR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategy Breakdown Table -->
+      <div class="card">
+        <div class="card-title">Strategy Breakdown</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th class="r">Trades</th>
+                <th class="r">Win %</th>
+                <th class="r">P&L (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="stratTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Equity Curve -->
+      <div class="card">
+        <div class="card-title">Equity Curve <span>Daily Cumulative</span></div>
+        <div class="chart-box"><canvas id="eqChart"></canvas></div>
+      </div>
+
+      <!-- Monthly Chart -->
+      <div class="card">
+        <div class="card-title">Monthly P&L <span>Bar Chart</span></div>
+        <div class="chart-box"><canvas id="moChart"></canvas></div>
+      </div>
+
+      <!-- Monthly Table -->
+      <div class="card">
+        <div class="card-title">Monthly Summary</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="r">Trades</th>
+                <th class="r">Win %</th>
+                <th class="r">P&L (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="moTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Trades -->
+      <div class="card">
+        <div class="card-title">Recent Trades <span id="recentLabel">Latest 50</span></div>
+        <div id="tradesList"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Separate localStorage keys so V2 P&L app stays untouched
+  const LS_URL = "z8_pnl_api_url";
+  const LS_PIN = "z8_pnl_api_pin";
+  const LS_THEME = "z8_pnl_theme";
+
+  let allTrades = [];
+  let brokPerOrder = 10; // 0, 10, or 20
+  let taxesOn = true;    // true or false
+  let calMonthsList = [];
+  let selectedCalMonth = "";
+  let selectedCalDate = "";
+  let currentDailyTrades = new Map();
+  let eqChartInst = null;
+  let moChartInst = null;
+
+  const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+  const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  function fmtRs(val, showPlus = true) {
+    const num = Math.round(Number(val) || 0);
+    const abs = inr.format(Math.abs(num));
+    if (num < 0) return `-₹${abs}`;
+    if (num > 0 && showPlus) return `+₹${abs}`;
+    return `₹${abs}`;
+  }
+
+  function fmtPrice(val) {
+    return (Number(val) || 0).toFixed(2);
+  }
+
+  function shortTime(str) {
+    return String(str || "").trim().replace(/:00(\s*(?:AM|PM))$/i, "$1");
+  }
+
+  function parseTimeToSec(str) {
+    const s = String(str || "").trim().toUpperCase();
+    const m = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/);
+    if (!m) return null;
+    let h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    const sec = parseInt(m[3] || "0", 10);
+    const ap = m[4];
+    if (ap === "PM" && h < 12) h += 12;
+    if (ap === "AM" && h === 12) h = 0;
+    return h * 3600 + min * 60 + sec;
+  }
+
+  function calcDayMarginStats(list) {
+    let totalMargin = 0;
+    const events = [];
+    let hasValidTimes = true;
+
+    list.forEach(t => {
+      const m = t.margin || 0;
+      totalMargin += m;
+      const s = parseTimeToSec(t.entryTime);
+      const e = parseTimeToSec(t.exitTime);
+      if (s !== null && e !== null) {
+        const endSec = e >= s ? e : s;
+        events.push({ time: s, delta: m, cnt: 1 });
+        events.push({ time: endSec, delta: -m, cnt: -1 });
+      } else {
+        hasValidTimes = false;
+      }
+    });
+
+    if (!events.length) {
+      return { peakMargin: totalMargin, totalMargin, maxConcurrent: list.length };
+    }
+
+    events.sort((a, b) => a.time - b.time || b.cnt - a.cnt);
+
+    let curM = 0, peakM = 0, curC = 0, maxC = 0;
+    events.forEach(ev => {
+      curM += ev.delta;
+      curC += ev.cnt;
+      if (curM > peakM) peakM = curM;
+      if (curC > maxC) maxC = curC;
+    });
+
+    if (!hasValidTimes && totalMargin > peakM) peakM = totalMargin;
+    return { peakMargin: peakM, totalMargin, maxConcurrent: maxC };
+  }
+
+  function fmtCompact(val) {
+    const num = Math.round(Number(val) || 0);
+    const sign = num > 0 ? "+" : (num < 0 ? "-" : "");
+    const abs = Math.abs(num);
+    if (abs >= 100000) return `${sign}${(abs / 100000).toFixed(1)}L`;
+    if (abs >= 10000) return `${sign}${(abs / 1000).toFixed(0)}k`;
+    if (abs >= 1000) return `${sign}${(abs / 1000).toFixed(1)}k`;
+    return `${sign}${abs}`;
+  }
+
+  function fmtMonthLabel(ym) {
+    const parts = ym.split("-");
+    if (parts.length !== 2) return ym;
+    const mIdx = parseInt(parts[1], 10) - 1;
+    return `${monthNames[mIdx] || parts[1]} ${parts[0]}`;
+  }
+
+  /* Theme */
+  function applyTheme(theme) {
+    const t = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    localStorage.setItem(LS_THEME, t);
+    const btn = document.getElementById("themeBtn");
+    if (btn) btn.textContent = t === "dark" ? "☀️" : "🌙";
+    const meta = document.getElementById("themeColorMeta");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0b0f19" : "#f4f6f9");
+  }
+
+  function toggleTheme() {
+    const curr = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(curr === "dark" ? "light" : "dark");
+    if (allTrades.length) renderAll();
+  }
+
+  /* Brokerage & Tax Toggles */
+  function setBrokerage(val) {
+    brokPerOrder = val;
+    document.getElementById("btnBrok0").classList.toggle("active", val === 0);
+    document.getElementById("btnBrok10").classList.toggle("active", val === 10);
+    document.getElementById("btnBrok20").classList.toggle("active", val === 20);
+    renderAll();
+  }
+
+  function setTaxes(isOn) {
+    taxesOn = isOn;
+    document.getElementById("btnTaxOn").classList.toggle("active-green", isOn);
+    document.getElementById("btnTaxOff").classList.toggle("active", !isOn);
+    renderAll();
+  }
+
+  function cleanUrl(raw) {
+    return String(raw || "").trim().split("?")[0];
+  }
+
+  function showLogin(prefill = false) {
+    document.getElementById("loginView").style.display = "flex";
+    document.getElementById("appView").style.display = "none";
+    document.getElementById("loginErr").textContent = "";
+    if (prefill) {
+      document.getElementById("apiUrlInput").value = localStorage.getItem(LS_URL) || "";
+      document.getElementById("pinInput").value = localStorage.getItem(LS_PIN) || "";
+    }
+  }
+
+  function openSettings() { showLogin(true); }
+
+  async function saveAndConnect() {
+    const url = cleanUrl(document.getElementById("apiUrlInput").value);
+    const pin = document.getElementById("pinInput").value.trim();
+    const err = document.getElementById("loginErr");
+    const btn = document.getElementById("connectBtn");
+
+    if (!url.startsWith("https://script.google.com/")) {
+      err.textContent = "Sahi Apps Script Web App URL dalein (https://script.google.com/.../exec)";
+      return;
+    }
+    if (!pin) {
+      err.textContent = "Secret PIN khali nahi ho sakta.";
+      return;
+    }
+
+    err.textContent = "";
+    btn.textContent = "Connecting...";
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
+      const json = await res.json();
+      if (json.status !== "ok") {
+        err.textContent = json.message || "Wrong PIN ya data error.";
+        return;
+      }
+      localStorage.setItem(LS_URL, url);
+      localStorage.setItem(LS_PIN, pin);
+      allTrades = normalizeTrades(json.trades || []);
+      populateFilters();
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appView").style.display = "block";
+      document.getElementById("loadingBox").style.display = "none";
+      document.getElementById("dashContent").style.display = "block";
+      updateSyncTime();
+      renderAll();
+    } catch (e) {
+      err.textContent = "Connect nahi ho paya. URL aur internet check karein.";
+    } finally {
+      btn.textContent = "Connect Dashboard";
+      btn.disabled = false;
+    }
+  }
+
+  function normalizeTrades(list) {
+    return list
+      .map(t => ({
+        ...t,
+        strategy: String(t.strategy || "Unknown").trim(),
+        pnl: Number(t.pnl) || 0,
+        strike: Number(t.strike) || 0,
+        qty: Number(t.qty) || 0,
+        entryPrice: Number(t.entryPrice) || 0,
+        exitPrice: Number(t.exitPrice) || 0,
+        date: String(t.date || "").trim(),
+        sortKey: String(t.sortKey || t.date || "")
+      }))
+      .sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  }
+
+  function updateSyncTime() {
+    const now = new Date();
+    const t = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("lastSync").textContent = `Synced ${t} · ${allTrades.length} trades`;
+  }
+
+  async function loadData() {
+    const url = localStorage.getItem(LS_URL);
+    const pin = localStorage.getItem(LS_PIN);
+    if (!url || !pin) { showLogin(); return; }
+
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("appView").style.display = "block";
+    document.getElementById("loadingBox").style.display = "block";
+    document.getElementById("dashContent").style.display = "none";
+
+    try {
+      const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
+      const json = await res.json();
+      if (json.status !== "ok") { showLogin(true); return; }
+      allTrades = normalizeTrades(json.trades || []);
+      populateFilters();
+      document.getElementById("loadingBox").style.display = "none";
+      document.getElementById("dashContent").style.display = "block";
+      updateSyncTime();
+      renderAll();
+    } catch (e) {
+      document.getElementById("loadingBox").textContent = "Data load nahi hua. Sync dabayein ya ⚙️ se URL check karein.";
+    }
+  }
+
+  function populateFilters() {
+    const ySel = document.getElementById("fYear");
+    const prevY = ySel.value;
+    const years = Array.from(new Set(allTrades.map(t => t.date.slice(0, 4)).filter(y => /^\d{4}$/.test(y)))).sort().reverse();
+    ySel.innerHTML = `<option value="ALL">All Years</option>` + years.map(y => `<option value="${y}">${y}</option>`).join("");
+    if (years.includes(prevY)) ySel.value = prevY;
+
+    const sSel = document.getElementById("fStrategy");
+    const prevS = sSel.value;
+    const strats = Array.from(new Set(allTrades.map(t => t.strategy).filter(Boolean))).sort();
+    sSel.innerHTML = `<option value="ALL">All Strategies</option>` + strats.map(s => `<option value="${s}">${s}</option>`).join("");
+    if (strats.includes(prevS)) sSel.value = prevS;
+  }
+
+  /*
+    Screenshot Equity Options Tax Model (No Slippage):
+    - Brokerage: Flat ₹0 / ₹10 / ₹20 per executed order (×2 for Entry + Exit)
+    - STT: 0.15% on sell side (premium)
+    - Exchange Txn Charges: NSE 0.03553%, BSE 0.0325% on total turnover (buy + sell)
+    - SEBI Turnover Fee: ₹10 per crore (0.0001%) on total turnover
+    - Stamp Duty: 0.003% (₹300/crore) on buy side
+    - GST: 18% on (Brokerage + Exchange + SEBI charges)
+  */
+  function computeTrade(t, opts) {
+    const sensexScale = (t.instrument === "SENSEX" && opts.sensexQty === 25 && t.qty === 20) ? 1.25 : 1;
+    const scale = opts.lotMult * sensexScale;
+    const qty = Math.round(t.qty * scale);
+    const isSell = String(t.side || "").toLowerCase().startsWith("s");
+
+    const grossPnl = t.pnl * scale;
+    const buyVal = (isSell ? t.exitPrice : t.entryPrice) * qty;
+    const sellVal = (isSell ? t.entryPrice : t.exitPrice) * qty;
+    const turnover = buyVal + sellVal;
+    const margin = t.entryPrice * qty;
+
+    const brok = opts.brokPerOrder * 2; // 2 executed orders (Entry + Exit)
+
+    let taxes = 0;
+    if (opts.taxesOn) {
+      const stt = sellVal * 0.0015;
+      const exch = turnover * (t.instrument === "SENSEX" ? 0.000325 : 0.0003553);
+      const sebi = turnover * 0.000001;
+      const stamp = buyVal * 0.00003;
+      const gst = (brok + exch + sebi) * 0.18;
+      taxes = stt + exch + sebi + stamp + gst;
+    }
+
+    const charges = brok + taxes;
+    const displayPnl = grossPnl - charges;
+
+    return { ...t, qty, margin, grossPnl, brok, taxes, charges, displayPnl };
+  }
+
+  function renderAll() {
+    const fInst = document.getElementById("fInstrument").value;
+    const fStrat = document.getElementById("fStrategy").value;
+    const fType = document.getElementById("fType").value;
+    const fYear = document.getElementById("fYear").value;
+    const opts = {
+      brokPerOrder,
+      taxesOn,
+      lotMult: parseInt(document.getElementById("fLots").value, 10) || 1,
+      sensexQty: parseInt(document.getElementById("fSensexQty").value, 10) || 20
+    };
+
+    const trades = allTrades
+      .filter(t => {
+        if (fInst !== "ALL" && t.instrument !== fInst) return false;
+        if (fStrat !== "ALL" && t.strategy !== fStrat) return false;
+        if (fType !== "ALL" && t.type !== fType) return false;
+        if (fYear !== "ALL" && !t.date.startsWith(fYear)) return false;
+        return true;
+      })
+      .map(t => computeTrade(t, opts));
+
+    let totalDisplay = 0, totalGross = 0, totalBrok = 0, totalTaxes = 0;
+    let wins = 0, losses = 0, grossWin = 0, grossLoss = 0;
+    const dailyMap = new Map();
+    const monthMap = new Map();
+    const stratMap = new Map();
+    currentDailyTrades = new Map();
+    const instStats = { NIFTY: { pnl: 0, n: 0, w: 0 }, SENSEX: { pnl: 0, n: 0, w: 0 } };
+
+    trades.forEach(t => {
+      totalDisplay += t.displayPnl;
+      totalGross += t.grossPnl;
+      totalBrok += t.brok;
+      totalTaxes += t.taxes;
+
+      if (t.displayPnl > 0) { wins++; grossWin += t.displayPnl; }
+      else if (t.displayPnl < 0) { losses++; grossLoss += Math.abs(t.displayPnl); }
+
+      const d = t.date || "Unknown";
+      dailyMap.set(d, (dailyMap.get(d) || 0) + t.displayPnl);
+      if (!currentDailyTrades.has(d)) currentDailyTrades.set(d, []);
+      currentDailyTrades.get(d).push(t);
+
+      const ym = d.length >= 7 ? d.slice(0, 7) : "Unknown";
+      if (!monthMap.has(ym)) monthMap.set(ym, { pnl: 0, n: 0, w: 0 });
+      const mo = monthMap.get(ym);
+      mo.pnl += t.displayPnl; mo.n += 1; if (t.displayPnl > 0) mo.w += 1;
+
+      if (!stratMap.has(t.strategy)) stratMap.set(t.strategy, { pnl: 0, n: 0, w: 0 });
+      const sm = stratMap.get(t.strategy);
+      sm.pnl += t.displayPnl; sm.n += 1; if (t.displayPnl > 0) sm.w += 1;
+
+      if (instStats[t.instrument]) {
+        instStats[t.instrument].pnl += t.displayPnl;
+        instStats[t.instrument].n += 1;
+        if (t.displayPnl > 0) instStats[t.instrument].w += 1;
+      }
+    });
+
+    const sortedDays = Array.from(dailyMap.keys()).sort();
+    let cum = 0, peak = 0, maxDD = 0, greenDays = 0;
+    let bestDay = -Infinity, worstDay = Infinity;
+    let curW = 0, curL = 0, maxW = 0, maxL = 0;
+    const eqLabels = [], eqData = [];
+
+    sortedDays.forEach(d => {
+      const dp = dailyMap.get(d);
+      cum += dp;
+      if (cum > peak) peak = cum;
+      const dd = peak - cum;
+      if (dd > maxDD) maxDD = dd;
+
+      if (dp > 0) {
+        greenDays++;
+        curW++; curL = 0;
+        if (curW > maxW) maxW = curW;
+      } else if (dp < 0) {
+        curL++; curW = 0;
+        if (curL > maxL) maxL = curL;
+      }
+
+      if (dp > bestDay) bestDay = dp;
+      if (dp < worstDay) worstDay = dp;
+      eqLabels.push(d.slice(2));
+      eqData.push(Math.round(cum));
+    });
+
+    // Hero Card
+    let modeTitle = "Total Gross P&L";
+    if (opts.brokPerOrder > 0 && opts.taxesOn) modeTitle = "Net P&L (After Brok & Taxes)";
+    else if (opts.brokPerOrder > 0) modeTitle = "P&L (After Brokerage Only)";
+    else if (opts.taxesOn) modeTitle = "P&L (After Taxes Only)";
+
+    document.getElementById("heroLabel").textContent = modeTitle;
+    document.getElementById("heroTag").textContent = `₹${opts.brokPerOrder}/ord · Tax ${opts.taxesOn ? "ON" : "OFF"}`;
+
+    const totalEl = document.getElementById("kTotalPnl");
+    totalEl.textContent = fmtRs(totalDisplay);
+    totalEl.className = `hero-val num ${totalDisplay >= 0 ? "pos" : "neg"}`;
+
+    document.getElementById("kGrossRef").textContent = `Gross: ${fmtRs(totalGross)}`;
+    document.getElementById("kBrokRef").textContent = `Brok: -₹${inr.format(Math.round(totalBrok))}`;
+    document.getElementById("kTaxRef").textContent = `Taxes: -₹${inr.format(Math.round(totalTaxes))}`;
+
+    const dayCount = sortedDays.length;
+    document.getElementById("kTradesCount").textContent = `${trades.length} Trades`;
+    document.getElementById("kDaysCount").textContent = `${dayCount} Days`;
+    document.getElementById("kGreenDays").textContent = `${dayCount ? Math.round((greenDays / dayCount) * 100) : 0}% Green`;
+    document.getElementById("kStreaks").textContent = `Max Streak: ${maxW}W / ${maxL}L`;
+
+    // KPI Cards
+    const wr = trades.length ? ((wins / trades.length) * 100).toFixed(1) : "0.0";
+    document.getElementById("kWinRate").textContent = `${wr}%`;
+    document.getElementById("kWinLoss").textContent = `${wins}W / ${losses}L`;
+
+    document.getElementById("kMdd").textContent = maxDD > 0 ? `-₹${inr.format(Math.round(maxDD))}` : "₹0";
+    const rmdd = maxDD > 0 ? (totalDisplay / maxDD).toFixed(2) : "0.00";
+    document.getElementById("kReturnMdd").textContent = `Ret/MDD: ${rmdd}x`;
+
+    const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : (grossWin > 0 ? "∞" : "0.00");
+    const avgW = wins ? Math.round(grossWin / wins) : 0;
+    const avgL = losses ? Math.round(grossLoss / losses) : 0;
+    document.getElementById("kPf").textContent = pf;
+    document.getElementById("kAvgWL").textContent = `Avg: +₹${inr.format(avgW)} / -₹${inr.format(avgL)}`;
+
+    document.getElementById("kBestDay").textContent = dayCount ? fmtRs(bestDay) : "₹0";
+    document.getElementById("kWorstDay").textContent = `Worst: ${dayCount ? fmtRs(worstDay) : "₹0"}`;
+
+    // Calendar Setup
+    const sortedMonths = Array.from(monthMap.keys()).filter(m => /^\d{4}-\d{2}$/.test(m)).sort();
+    calMonthsList = sortedMonths;
+    const calSel = document.getElementById("calMonthSel");
+    calSel.innerHTML = sortedMonths.slice().reverse().map(m =>
+      `<option value="${m}">${fmtMonthLabel(m)}</option>`
+    ).join("") || `<option value="">No Data</option>`;
+
+    if (!sortedMonths.includes(selectedCalMonth)) {
+      selectedCalMonth = sortedMonths[sortedMonths.length - 1] || "";
+      selectedCalDate = "";
+    }
+    if (selectedCalMonth) calSel.value = selectedCalMonth;
+    renderCalendar(dailyMap);
+
+    // Index Split
+    ["NIFTY", "SENSEX"].forEach(idx => {
+      const s = instStats[idx];
+      const pEl = document.getElementById(idx === "NIFTY" ? "sNiftyPnl" : "sSensexPnl");
+      const mEl = document.getElementById(idx === "NIFTY" ? "sNiftyMeta" : "sSensexMeta");
+      pEl.textContent = fmtRs(s.pnl);
+      pEl.className = `kpi-val num ${s.pnl >= 0 ? "pos" : "neg"}`;
+      const swr = s.n ? ((s.w / s.n) * 100).toFixed(1) : "0.0";
+      mEl.textContent = `${s.n} trades · ${swr}% WR`;
+    });
+
+    // Strategy Table
+    const stratRows = Array.from(stratMap.entries()).sort((a, b) => b[1].pnl - a[1].pnl);
+    document.getElementById("stratTableBody").innerHTML = stratRows.map(([name, d]) => {
+      const swr = d.n ? Math.round((d.w / d.n) * 100) : 0;
+      const cls = d.pnl >= 0 ? "pos" : "neg";
+      return `<tr>
+        <td style="font-weight:600;">${name}</td>
+        <td class="r num">${d.n}</td>
+        <td class="r num">${swr}%</td>
+        <td class="r num ${cls}" style="font-weight:700;">${fmtRs(d.pnl)}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No data</td></tr>`;
+
+    // Chart Colors
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const tickCol = isDark ? "#94a3b8" : "#64748b";
+    const gridCol = isDark ? "rgba(36, 48, 74, 0.55)" : "rgba(148, 163, 184, 0.25)";
+    const greenHex = isDark ? "#10b981" : "#059669";
+    const redHex = isDark ? "#ef4444" : "#dc2626";
+
+    // Equity Curve Chart
+    if (eqChartInst) eqChartInst.destroy();
+    const eqCtx = document.getElementById("eqChart").getContext("2d");
+    eqChartInst = new Chart(eqCtx, {
+      type: "line",
+      data: {
+        labels: eqLabels,
+        datasets: [{
+          data: eqData,
+          borderColor: totalDisplay >= 0 ? greenHex : redHex,
+          backgroundColor: totalDisplay >= 0 ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)",
+          borderWidth: 2,
+          fill: true,
+          pointRadius: eqData.length <= 20 ? 3 : 0,
+          tension: 0.2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: tickCol, maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
+          y: { ticks: { color: tickCol, font: { size: 10 }, callback: v => "₹" + (Math.abs(v) >= 100000 ? (v / 100000).toFixed(1) + "L" : (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + "k" : v)) }, grid: { color: gridCol } }
+        }
+      }
+    });
+
+    // Monthly Bar Chart & Table
+    const moData = sortedMonths.map(m => Math.round(monthMap.get(m).pnl));
+    if (moChartInst) moChartInst.destroy();
+    const moCtx = document.getElementById("moChart").getContext("2d");
+    moChartInst = new Chart(moCtx, {
+      type: "bar",
+      data: {
+        labels: sortedMonths.map(m => m.slice(2)),
+        datasets: [{
+          data: moData,
+          backgroundColor: moData.map(v => v >= 0 ? greenHex : redHex),
+          borderRadius: 4,
+          maxBarThickness: 42
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: tickCol, maxTicksLimit: 8, font: { size: 10 } }, grid: { display: false } },
+          y: { ticks: { color: tickCol, font: { size: 10 }, callback: v => "₹" + (Math.abs(v) >= 100000 ? (v / 100000).toFixed(1) + "L" : (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + "k" : v)) }, grid: { color: gridCol } }
+        }
+      }
+    });
+
+    const moTbody = document.getElementById("moTableBody");
+    moTbody.innerHTML = sortedMonths.slice().reverse().map(m => {
+      const d = monthMap.get(m);
+      const mwr = d.n ? Math.round((d.w / d.n) * 100) : 0;
+      const cls = d.pnl >= 0 ? "pos" : "neg";
+      return `<tr>
+        <td class="num">${fmtMonthLabel(m)}</td>
+        <td class="r num">${d.n}</td>
+        <td class="r num">${mwr}%</td>
+        <td class="r num ${cls}" style="font-weight:700;">${fmtRs(d.pnl)}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No data</td></tr>`;
+
+    // Recent Trades List
+    const recent = trades.slice().reverse().slice(0, 50);
+    document.getElementById("recentLabel").textContent = `Latest ${recent.length} of ${trades.length}`;
+    document.getElementById("tradesList").innerHTML = recent.map(t => renderTradeRow(t, true)).join("") ||
+      `<div style="text-align:center;color:var(--muted);padding:16px;">No trades found</div>`;
+  }
+
+  function renderTradeRow(t, showDate = true) {
+    const iCls = t.instrument === "SENSEX" ? "b-sensex" : "b-nifty";
+    const tCls = t.type === "CE" ? "b-ce" : "b-pe";
+    const pCls = t.displayPnl >= 0 ? "pos" : "neg";
+
+    const costParts = [];
+    if (t.brok > 0) costParts.push(`Brk -₹${Math.round(t.brok)}`);
+    if (t.taxes > 0) costParts.push(`Tax -₹${Math.round(t.taxes)}`);
+    const costSub = costParts.length ? `<div class="trade-cost num">${costParts.join(" · ")}</div>` : "";
+    const datePart = showDate ? `${t.date} · ` : "";
+
+    return `<div class="trade-item">
+      <div class="trade-left">
+        <div class="trade-top">
+          <span class="badge ${iCls}">${t.instrument}</span>
+          <span class="badge ${tCls}">${t.strike} ${t.type}</span>
+          <span class="trade-strat">${t.strategy}</span>
+        </div>
+        <div class="trade-prices num">Entry ₹${fmtPrice(t.entryPrice)} → Exit ₹${fmtPrice(t.exitPrice)} · Qty ${t.qty}</div>
+        <div class="trade-meta num">${datePart}${shortTime(t.entryTime)} → ${shortTime(t.exitTime)} · Margin ₹${inr.format(Math.round(t.margin))}</div>
+      </div>
+      <div class="trade-right">
+        <div class="trade-pnl num ${pCls}">${fmtRs(t.displayPnl)}</div>
+        ${costSub}
+      </div>
+    </div>`;
+  }
+
+  /* Calendar Functions */
+  function stepCalMonth(dir) {
+    const idx = calMonthsList.indexOf(selectedCalMonth);
+    const nextIdx = idx + dir;
+    if (nextIdx >= 0 && nextIdx < calMonthsList.length) {
+      selectedCalMonth = calMonthsList[nextIdx];
+      selectedCalDate = "";
+      document.getElementById("calMonthSel").value = selectedCalMonth;
+      renderAll();
+    }
+  }
+
+  function onCalMonthChange() {
+    selectedCalMonth = document.getElementById("calMonthSel").value;
+    selectedCalDate = "";
+    renderAll();
+  }
+
+  function renderCalendar(dailyMap) {
+    const grid = document.getElementById("calGrid");
+    const detailBox = document.getElementById("dayDetailBox");
+    if (!selectedCalMonth) {
+      grid.innerHTML = "";
+      detailBox.style.display = "none";
+      return;
+    }
+
+    const idx = calMonthsList.indexOf(selectedCalMonth);
+    document.getElementById("calPrevBtn").disabled = idx <= 0;
+    document.getElementById("calNextBtn").disabled = idx >= calMonthsList.length - 1;
+
+    const [y, m] = selectedCalMonth.split("-").map(Number);
+    const daysInMonth = new Date(y, m, 0).getDate();
+    const firstDow = new Date(y, m - 1, 1).getDay();
+    const startOffset = (firstDow + 6) % 7;
+
+    let moPnl = 0, gDays = 0, rDays = 0, maxAbs = 2000;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      if (dailyMap.has(ds)) {
+        const val = dailyMap.get(ds);
+        moPnl += val;
+        if (val > 0) gDays++;
+        else if (val < 0) rDays++;
+        if (Math.abs(val) > maxAbs) maxAbs = Math.abs(val);
+      }
+    }
+
+    const moPnlEl = document.getElementById("calMoPnl");
+    moPnlEl.textContent = fmtRs(moPnl);
+    moPnlEl.className = `num ${moPnl >= 0 ? "pos" : "neg"}`;
+    document.getElementById("calMoStats").textContent = `${gDays} Green · ${rDays} Red days`;
+
+    let html = "";
+    for (let i = 0; i < startOffset; i++) {
+      html += `<div class="cal-cell blank"></div>`;
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      if (dailyMap.has(ds)) {
+        const val = dailyMap.get(ds);
+        const ratio = Math.min(1, Math.abs(val) / maxAbs);
+        let shade = "";
+        if (val >= 0) shade = ratio > 0.62 ? "cal-p3" : (ratio > 0.25 ? "cal-p2" : "cal-p1");
+        else shade = ratio > 0.62 ? "cal-n3" : (ratio > 0.25 ? "cal-n2" : "cal-n1");
+        const selCls = selectedCalDate === ds ? "selected" : "";
+        html += `<div class="cal-cell has-trade ${shade} ${selCls}" onclick="selectCalDay('${ds}')">
+          <div class="cal-day num">${d}</div>
+          <div class="cal-pnl num">${fmtCompact(val)}</div>
+        </div>`;
+      } else {
+        html += `<div class="cal-cell"><div class="cal-day num" style="color:var(--muted);opacity:0.45;">${d}</div></div>`;
+      }
+    }
+    grid.innerHTML = html;
+
+    if (selectedCalDate && currentDailyTrades.has(selectedCalDate)) {
+      showDayDetail(selectedCalDate);
+    } else {
+      detailBox.style.display = "none";
+    }
+  }
+
+  function selectCalDay(dateStr) {
+    selectedCalDate = (selectedCalDate === dateStr) ? "" : dateStr;
+    renderAll();
+  }
+
+  function showDayDetail(dateStr) {
+    const list = currentDailyTrades.get(dateStr) || [];
+    const sum = list.reduce((acc, t) => acc + t.displayPnl, 0);
+    const mStats = calcDayMarginStats(list);
+    const tradeWord = list.length === 1 ? "trade" : "trades";
+
+    document.getElementById("dayDetailDate").textContent = `${dateStr} (${list.length} ${tradeWord})`;
+    const totEl = document.getElementById("dayDetailTotal");
+    totEl.textContent = fmtRs(sum);
+    totEl.className = `num ${sum >= 0 ? "pos" : "neg"}`;
+
+    document.getElementById("dayPeakMargin").textContent = `₹${inr.format(Math.round(mStats.peakMargin))}`;
+    document.getElementById("dayPeakSub").textContent = `Max ${mStats.maxConcurrent} active at once`;
+
+    document.getElementById("dayTotalMargin").textContent = `₹${inr.format(Math.round(mStats.totalMargin))}`;
+    document.getElementById("dayTotalSub").textContent = `All ${list.length} ${tradeWord} combined`;
+
+    document.getElementById("dayDetailTrades").innerHTML = list.map(t => renderTradeRow(t, false)).join("");
+    document.getElementById("dayDetailBox").style.display = "block";
+  }
+
+  // Init
+  applyTheme(localStorage.getItem(LS_THEME) || "light");
+  if (localStorage.getItem(LS_URL) && localStorage.getItem(LS_PIN)) {
+    loadData();
+  } else {
+    showLogin();
+  }
+</script>
+</body>
+</html>
