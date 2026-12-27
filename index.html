@@ -370,7 +370,7 @@
 
     .day-detail {
       margin-top: 12px;
-      padding-top: 10px;
+      padding-top: 11px;
       border-top: 1px solid var(--border);
       display: none;
     }
@@ -378,9 +378,39 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .day-margin-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .day-margin-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .day-margin-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .day-margin-val {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+    .day-margin-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     /* Split Row */
@@ -429,9 +459,10 @@
       gap: 8px;
     }
     .trade-item:last-child { border-bottom: none; }
-    .trade-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .trade-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .trade-top { font-size: 13px; font-weight: 600; }
-    .trade-meta { font-size: 11px; color: var(--muted); }
+    .trade-prices { font-size: 11.5px; font-weight: 600; color: var(--text); }
+    .trade-meta { font-size: 10.5px; color: var(--muted); }
     .trade-right { text-align: right; flex-shrink: 0; }
     .trade-pnl { font-size: 14.5px; font-weight: 700; }
     .trade-cost { font-size: 10px; color: var(--muted); margin-top: 2px; }
@@ -596,6 +627,18 @@
             <span id="dayDetailDate">Date</span>
             <span id="dayDetailTotal" class="num">₹0</span>
           </div>
+          <div class="day-margin-bar">
+            <div class="day-margin-pill">
+              <div class="day-margin-lbl">Peak Req. Margin</div>
+              <div id="dayPeakMargin" class="day-margin-val num">₹0</div>
+              <div id="dayPeakSub" class="day-margin-sub">Simultaneous open</div>
+            </div>
+            <div class="day-margin-pill">
+              <div class="day-margin-lbl">Total Day Margin</div>
+              <div id="dayTotalMargin" class="day-margin-val num">₹0</div>
+              <div id="dayTotalSub" class="day-margin-sub">All active trades</div>
+            </div>
+          </div>
           <div id="dayDetailTrades"></div>
         </div>
       </div>
@@ -678,6 +721,65 @@
     if (num < 0) return `-₹${abs}`;
     if (num > 0 && showPlus) return `+₹${abs}`;
     return `₹${abs}`;
+  }
+
+  function fmtPrice(val) {
+    return (Number(val) || 0).toFixed(2);
+  }
+
+  function shortTime(str) {
+    return String(str || "").trim().replace(/:00(\s*(?:AM|PM))$/i, "$1");
+  }
+
+  function parseTimeToSec(str) {
+    const s = String(str || "").trim().toUpperCase();
+    const m = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/);
+    if (!m) return null;
+    let h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    const sec = parseInt(m[3] || "0", 10);
+    const ap = m[4];
+    if (ap === "PM" && h < 12) h += 12;
+    if (ap === "AM" && h === 12) h = 0;
+    return h * 3600 + min * 60 + sec;
+  }
+
+  function calcDayMarginStats(list) {
+    let totalMargin = 0;
+    const events = [];
+    let hasValidTimes = true;
+
+    list.forEach(t => {
+      const m = t.margin || 0;
+      totalMargin += m;
+      const s = parseTimeToSec(t.entryTime);
+      const e = parseTimeToSec(t.exitTime);
+      if (s !== null && e !== null) {
+        const endSec = e >= s ? e : s;
+        events.push({ time: s, delta: m, cnt: 1 });
+        events.push({ time: endSec, delta: -m, cnt: -1 });
+      } else {
+        hasValidTimes = false;
+      }
+    });
+
+    if (!events.length) {
+      return { peakMargin: totalMargin, totalMargin, maxConcurrent: list.length };
+    }
+
+    // Same timestamp par conservative peak ke liye entry (+1) ko exit (-1) se pehle count karein
+    events.sort((a, b) => a.time - b.time || b.cnt - a.cnt);
+
+    let curM = 0, peakM = 0, curC = 0, maxC = 0;
+    events.forEach(ev => {
+      curM += ev.delta;
+      curC += ev.cnt;
+      if (curM > peakM) peakM = curM;
+      if (curC > maxC) maxC = curC;
+    });
+
+    if (!hasValidTimes && totalMargin > peakM) peakM = totalMargin;
+    return { peakMargin: peakM, totalMargin, maxConcurrent: maxC };
   }
 
   function fmtCompact(val) {
@@ -859,6 +961,7 @@
     const buyVal = (isSell ? adjExit : adjEntry) * qty;
     const sellVal = (isSell ? adjEntry : adjExit) * qty;
     const turnover = buyVal + sellVal;
+    const margin = adjEntry * qty; // Option buying capital/margin required
 
     const brok = 20; // ₹10/order × 2 orders
     const stt = sellVal * 0.0015;
@@ -871,7 +974,7 @@
     const netPnl = grossPnl - charges;
     const displayPnl = opts.mode === "NET" ? netPnl : grossPnl;
 
-    return { ...t, qty, grossPnl, charges, netPnl, displayPnl };
+    return { ...t, qty, adjEntry, adjExit, margin, grossPnl, charges, netPnl, displayPnl };
   }
 
   function renderAll() {
@@ -1092,22 +1195,24 @@
     // Recent Trades List (Latest 50)
     const recent = trades.slice().reverse().slice(0, 50);
     document.getElementById("recentLabel").textContent = `Latest ${recent.length} of ${trades.length}`;
-    document.getElementById("tradesList").innerHTML = recent.map(renderTradeRow).join("") ||
+    document.getElementById("tradesList").innerHTML = recent.map(t => renderTradeRow(t, true)).join("") ||
       `<div style="text-align:center;color:var(--muted);padding:16px;">No trades found</div>`;
   }
 
-  function renderTradeRow(t) {
+  function renderTradeRow(t, showDate = true) {
     const iCls = t.instrument === "SENSEX" ? "b-sensex" : "b-nifty";
     const tCls = t.type === "CE" ? "b-ce" : "b-pe";
     const pCls = t.displayPnl >= 0 ? "pos" : "neg";
     const costSub = pnlMode === "NET" ? `<div class="trade-cost num">Tax: -₹${Math.round(t.charges)}</div>` : "";
+    const datePart = showDate ? `${t.date} · ` : "";
     return `<div class="trade-item">
       <div class="trade-left">
         <div class="trade-top">
           <span class="badge ${iCls}">${t.instrument}</span>
           <span class="badge ${tCls}">${t.strike} ${t.type}</span>
         </div>
-        <div class="trade-meta num">${t.date} · ${t.entryTime} → ${t.exitTime} · Qty ${t.qty}</div>
+        <div class="trade-prices num">Entry ₹${fmtPrice(t.adjEntry)} → Exit ₹${fmtPrice(t.adjExit)} · Qty ${t.qty}</div>
+        <div class="trade-meta num">${datePart}${shortTime(t.entryTime)} → ${shortTime(t.exitTime)} · Margin ₹${inr.format(Math.round(t.margin))}</div>
       </div>
       <div class="trade-right">
         <div class="trade-pnl num ${pCls}">${fmtRs(t.displayPnl)}</div>
@@ -1208,11 +1313,21 @@
   function showDayDetail(dateStr) {
     const list = currentDailyTrades.get(dateStr) || [];
     const sum = list.reduce((acc, t) => acc + t.displayPnl, 0);
-    document.getElementById("dayDetailDate").textContent = `${dateStr} (${list.length} trades)`;
+    const mStats = calcDayMarginStats(list);
+    const tradeWord = list.length === 1 ? "trade" : "trades";
+
+    document.getElementById("dayDetailDate").textContent = `${dateStr} (${list.length} ${tradeWord})`;
     const totEl = document.getElementById("dayDetailTotal");
     totEl.textContent = fmtRs(sum);
     totEl.className = `num ${sum >= 0 ? "pos" : "neg"}`;
-    document.getElementById("dayDetailTrades").innerHTML = list.map(renderTradeRow).join("");
+
+    document.getElementById("dayPeakMargin").textContent = `₹${inr.format(Math.round(mStats.peakMargin))}`;
+    document.getElementById("dayPeakSub").textContent = `Max ${mStats.maxConcurrent} active at once`;
+
+    document.getElementById("dayTotalMargin").textContent = `₹${inr.format(Math.round(mStats.totalMargin))}`;
+    document.getElementById("dayTotalSub").textContent = `All ${list.length} ${tradeWord} combined`;
+
+    document.getElementById("dayDetailTrades").innerHTML = list.map(t => renderTradeRow(t, false)).join("");
     document.getElementById("dayDetailBox").style.display = "block";
   }
 
