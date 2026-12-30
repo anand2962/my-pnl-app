@@ -9,7 +9,7 @@
   <meta id="themeColorMeta" name="theme-color" content="#eeede8" />
   <link id="appleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favIcon" rel="icon" type="image/png" href="" />
-  <title>ZENITH-8 PRO — Hardware Quant Instrument (v5.1)</title>
+  <title>ZENITH-8 PRO — Hardware Quant Instrument (v5.2)</title>
   <script>
     // Precision Hardware Z8 Ceramic/Graphite Vector Icon (512x512)
     (function() {
@@ -456,6 +456,68 @@
     }
     .slot-alert-bar.urgent { background: var(--red-bg); border-color: var(--red); color: var(--red); font-weight: 700; }
 
+    
+    /* ===== V5.2 TOPBAR DROPDOWN & RUNNING MARKET TICKER ===== */
+    .pf-sel { max-width: 136px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+    .top-menu-wrap { position: relative; }
+    .top-drop {
+      position: absolute; right: 0; top: calc(100% + 7px); min-width: 196px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 5px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), var(--chassis-shadow);
+      z-index: 80; display: none; animation: panelIn 0.14s ease-out;
+    }
+    .top-drop.open { display: block; }
+    .drop-item {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      display: flex; align-items: center; gap: 9px; padding: 9px 10px;
+      border-radius: 9px; font-size: 11.5px; font-family: var(--mono); font-weight: 800;
+      text-align: left; cursor: pointer;
+    }
+    .drop-item:active { background: var(--well); }
+    .drop-item.accent { color: var(--accent); }
+    .drop-sep { height: 1px; background: var(--border); margin: 4px 6px; opacity: 0.7; }
+
+    .mkt-card {
+      display: flex; align-items: stretch; height: 34px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+      margin-bottom: 8px; box-shadow: var(--chassis-shadow); cursor: pointer;
+      user-select: none;
+    }
+    .mkt-date-pill {
+      flex-shrink: 0; display: flex; align-items: center; gap: 5px;
+      background: var(--well); border-right: 1px solid var(--border);
+      padding: 0 9px; font-family: var(--mono); font-size: 9.5px; font-weight: 800;
+      letter-spacing: 0.25px; color: var(--text); white-space: nowrap;
+    }
+    .mkt-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0;
+    }
+    .mkt-dot.live { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .mkt-track {
+      flex: 1; overflow: hidden; display: flex; align-items: center; position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+    .mkt-marquee {
+      display: flex; align-items: center; width: max-content;
+      animation: tickerLtr 22s linear infinite;
+      will-change: transform;
+    }
+    .mkt-card:hover .mkt-marquee,
+    .mkt-card:active .mkt-marquee,
+    .mkt-card.paused .mkt-marquee { animation-play-state: paused; }
+    @keyframes tickerLtr {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .mkt-seq {
+      display: inline-flex; align-items: center; gap: 14px; padding-right: 14px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 800; white-space: nowrap;
+    }
+    .mkt-item { display: inline-flex; align-items: center; gap: 5px; }
+    .mkt-sym { color: var(--muted); font-size: 9.5px; letter-spacing: 0.3px; }
+    .mkt-sep { color: var(--border); font-weight: 400; }
+
     /* Modals */
     .modal-bg { position: fixed; inset: 0; background: rgba(19, 21, 25, 0.68); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; padding: 10px; }
     .modal-bg.open { display: flex; }
@@ -503,21 +565,41 @@
   <!-- Main App -->
   <div id="appView" class="app">
     <div class="topbar">
-      <div>
+      <div style="min-width:0;">
         <h2>
           <span class="hw-led"></span>
           <select id="pfSwitcher" class="pf-sel" onchange="onPortfolioSwitch(this.value)" title="Switch Portfolio"></select>
-          <span class="pro-pill">INST·V5.1</span>
+          <span class="pro-pill">INST·V5.2</span>
         </h2>
         <small id="lastSync">BOOTING...</small>
       </div>
       <div class="icon-btns">
-        <button class="icon-btn" onclick="openOpsModal('slots')" title="Slots, CSV, Ledger & Backup">🧰</button>
-        <button class="icon-btn" onclick="openShareModal('summary')" title="Share P&L Card">📸</button>
-        <button id="addTradeTopBtn" class="icon-btn primary" onclick="openAddTradeModal()" style="display:none;">+ TRD</button>
-        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Theme">🌙</button>
         <button class="icon-btn" onclick="loadAllData(true)" title="Sync">↻</button>
-        <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Theme">🌙</button>
+        <div id="topMenuWrap" class="top-menu-wrap">
+          <button id="topMenuBtn" class="icon-btn" onclick="toggleTopMenu(event)" title="More Options">••• ▾</button>
+          <div id="topDropMenu" class="top-drop">
+            <button class="drop-item" onclick="closeTopMenu();openOpsModal('slots')">🧰 Ops &amp; Utilities</button>
+            <button class="drop-item" onclick="closeTopMenu();openShareModal('summary')">📸 Share P&amp;L Card</button>
+            <button id="addTradeMenuBtn" class="drop-item accent" onclick="closeTopMenu();openAddTradeModal()" style="display:none;">➕ Quick Add Trade</button>
+            <div class="drop-sep"></div>
+            <button class="drop-item" onclick="closeTopMenu();openSettings()">⚙️ Sheet URLs &amp; PIN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left Date Pill + Left-to-Right Running Market Ticker (NIFTY 50, SENSEX, INDIA VIX) -->
+    <div id="marketTickerCard" class="mkt-card" onclick="toggleTickerPause()" title="Tap to Pause / Resume Ticker">
+      <div class="mkt-date-pill">
+        <span id="mktDot" class="mkt-dot"></span>
+        <span id="mktDateTxt">WEDNESDAY, 30 DEC</span>
+      </div>
+      <div class="mkt-track">
+        <div id="mktMarquee" class="mkt-marquee">
+          <div id="mktSeq1" class="mkt-seq"><span class="mkt-sym">SYNCING NIFTY 50 · SENSEX · INDIA VIX...</span></div>
+          <div id="mktSeq2" class="mkt-seq" aria-hidden="true"><span class="mkt-sym">SYNCING NIFTY 50 · SENSEX · INDIA VIX...</span></div>
+        </div>
       </div>
     </div>
 
@@ -1315,7 +1397,7 @@
     FT_URL: "z8m_ft_url", FT_PIN: "z8m_ft_pin", FT_CACHE: "z8m_ft_cache",
     THEME: "z8m_theme", FT_CAP: "z8m_ft_cap", FT_KILL: "z8m_ft_kill",
     GATE_MANUAL: "z8m_gate_manual_v1", FT_SUBSET: "z8m_ft_subset_v1",
-    INFRA: "z8m_infra_v5", EVENTS: "z8m_events_v5", SLOTS: "z8m_slots_v5", LEDGER: "z8m_ledger_v5"
+    INFRA: "z8m_infra_v5", EVENTS: "z8m_events_v5", SLOTS: "z8m_slots_v5", LEDGER: "z8m_ledger_v5", TICKER_CACHE: "z8m_ticker_v5"
   };
   function applyPortfolioKeys() {
     const p = getActivePf().prefix || "z8m_";
@@ -1323,7 +1405,7 @@
     K.FT_URL = p + "ft_url"; K.FT_PIN = p + "ft_pin"; K.FT_CACHE = p + "ft_cache";
     K.FT_CAP = p + "ft_cap"; K.FT_KILL = p + "ft_kill";
     K.GATE_MANUAL = p + "gate_manual_v1"; K.FT_SUBSET = p + "ft_subset_v1";
-    K.INFRA = p + "infra_v5"; K.EVENTS = p + "events_v5"; K.SLOTS = p + "slots_v5"; K.LEDGER = p + "ledger_v5";
+    K.INFRA = p + "infra_v5"; K.EVENTS = p + "events_v5"; K.SLOTS = p + "slots_v5"; K.LEDGER = p + "ledger_v5"; K.TICKER_CACHE = p + "ticker_v5";
   }
   function renderPortfolioSwitcher() {
     const sel = document.getElementById("pfSwitcher");
@@ -1474,7 +1556,7 @@
     document.getElementById("auditView").style.display = isAudit ? "block" : "none";
     document.getElementById("btCtrlWrap").style.display = (m === "BT" && BT) ? "block" : "none";
     document.getElementById("ftCtrlWrap").style.display = (m === "FT" && FT) ? "block" : "none";
-    document.getElementById("addTradeTopBtn").style.display = (FT && (m === "FT" || m === "AUDIT")) ? "inline-block" : "none";
+    const atm = document.getElementById("addTradeMenuBtn"); if (atm) atm.style.display = (FT && (m === "FT" || m === "AUDIT")) ? "flex" : "none";
     selectedCalDate = ""; selectedCalMonth = "";
     recomputeAndRender();
   }
@@ -2581,6 +2663,7 @@
         if (j2.status !== "ok" || !j2.trades) throw new Error("Forward Test URL/PIN error");
         FT = j2; localStorage.setItem(K.FT_URL, ftU); localStorage.setItem(K.FT_PIN, ftP);
         try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j2)); } catch (e) {}
+        if (Array.isArray(j2.ticker)) saveAndRenderTicker(j2.ticker);
       }
       mode = (BT && FT) ? "AUDIT" : (BT ? "BT" : "FT");
       const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
@@ -2613,7 +2696,11 @@
         if (j.status === "ok" && j.days) { BT = j; anyFresh = true; try { localStorage.setItem(K.BT_CACHE, JSON.stringify(j)); } catch (e) {} }
       }));
       if (ftU) jobs.push(fetch(`${ftU}?pin=${encodeURIComponent(ftP)}&_t=${ts}`, { cache: "no-store" }).then(r => r.json()).then(j => {
-        if (j.status === "ok" && j.trades) { FT = j; anyFresh = true; try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j)); } catch (e) {} }
+        if (j.status === "ok" && j.trades) {
+          FT = j; anyFresh = true;
+          try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j)); } catch (e) {}
+          if (Array.isArray(j.ticker)) saveAndRenderTicker(j.ticker);
+        }
       }));
       await Promise.allSettled(jobs);
       if (anyFresh) {
@@ -3454,11 +3541,140 @@
     }
   }
 
+
+  /* ================================================================== */
+  /* V5.2 TOPBAR DROPDOWN & LEFT-TO-RIGHT RUNNING MARKET TICKER         */
+  /* ================================================================== */
+  const inrDec = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let tickerItems = [];
+  let tickerPollTimer = null;
+
+  function toggleTopMenu(ev) {
+    if (ev) ev.stopPropagation();
+    const m = document.getElementById("topDropMenu");
+    if (m) m.classList.toggle("open");
+  }
+  function closeTopMenu() {
+    const m = document.getElementById("topDropMenu");
+    if (m) m.classList.remove("open");
+  }
+  document.addEventListener("click", function(e) {
+    const wrap = document.getElementById("topMenuWrap");
+    if (wrap && !wrap.contains(e.target)) closeTopMenu();
+  });
+
+  function toggleTickerPause() {
+    const card = document.getElementById("marketTickerCard");
+    if (!card) return;
+    const paused = card.classList.toggle("paused");
+    showToast(paused ? "TICKER PAUSED (TAP TO RESUME)" : "TICKER RESUMED");
+  }
+
+  function getIstClockInfo() {
+    const now = new Date();
+    const istStr = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+    const ist = new Date(istStr);
+    const days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+    const dNum = String(ist.getDate()).padStart(2, "0");
+    const mName = MONTHS[ist.getMonth()].toUpperCase();
+    const dateLabel = `${days[ist.getDay()]}, ${dNum} ${mName}`;
+    const yyyy = ist.getFullYear(), mm = String(ist.getMonth() + 1).padStart(2, "0");
+    const isoDate = `${yyyy}-${mm}-${dNum}`;
+    const dow = ist.getDay();
+    const mins = ist.getHours() * 60 + ist.getMinutes();
+    const isHol = NSE_HOLIDAYS.some(h => h.d === isoDate);
+    const isOpen = (dow >= 1 && dow <= 5) && !isHol && (mins >= 555 && mins <= 935); // 09:15 - 15:35 IST
+    return { dateLabel, isOpen };
+  }
+
+  function updateTickerDateBadge() {
+    const info = getIstClockInfo();
+    const dEl = document.getElementById("mktDateTxt");
+    const dotEl = document.getElementById("mktDot");
+    if (dEl) dEl.textContent = info.dateLabel;
+    if (dotEl) dotEl.className = "mkt-dot" + (info.isOpen ? " live" : "");
+    return info;
+  }
+
+  function saveAndRenderTicker(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    tickerItems = list;
+    try { localStorage.setItem(K.TICKER_CACHE, JSON.stringify(list)); } catch (e) {}
+    renderMarketTicker();
+  }
+
+  function loadCachedTicker() {
+    try {
+      const c = JSON.parse(localStorage.getItem(K.TICKER_CACHE) || "null");
+      if (Array.isArray(c) && c.length) tickerItems = c;
+    } catch (e) {}
+    renderMarketTicker();
+  }
+
+  function renderMarketTicker() {
+    const info = updateTickerDateBadge();
+    const s1 = document.getElementById("mktSeq1"), s2 = document.getElementById("mktSeq2");
+    if (!s1 || !s2) return;
+
+    if (!tickerItems.length) {
+      const emptyHtml = `<span class="mkt-sym">NIFTY 50 · SENSEX · INDIA VIX (ADD 'TICKER' TAB &amp; SYNC ↻)</span>`;
+      s1.innerHTML = emptyHtml; s2.innerHTML = emptyHtml;
+      return;
+    }
+
+    const parts = tickerItems.map(it => {
+      const name = String(it.name || "").toUpperCase();
+      const price = Number(it.price);
+      const chg = Number(it.changePct);
+      if (isNaN(price) || price <= 0) {
+        return `<span class="mkt-item"><span class="mkt-sym">${name}</span><span>—</span></span>`;
+      }
+      const pFmt = inrDec.format(price);
+      const hasChg = !isNaN(chg);
+      const sign = hasChg && chg > 0 ? "+" : "";
+      const chgTxt = hasChg ? `(${sign}${chg.toFixed(2)}%)` : "";
+
+      if (name.indexOf("VIX") !== -1) {
+        const vixCls = price > 18 ? "neg" : (price >= 14 ? "amber" : "pos");
+        return `<span class="mkt-item"><span class="mkt-sym">${name}</span><span class="${vixCls}">${pFmt}</span>${chgTxt ? `<span class="${vixCls}">${chgTxt}</span>` : ""}</span>`;
+      }
+      const cls = !hasChg ? "" : (chg >= 0 ? "pos" : "neg");
+      return `<span class="mkt-item"><span class="mkt-sym">${name}</span><span>${pFmt}</span>${chgTxt ? `<span class="${cls}">${chgTxt}</span>` : ""}</span>`;
+    });
+
+    const statusTag = `<span class="mkt-item"><span class="mkt-sym">${info.isOpen ? "● LIVE IST" : "● EOD"}</span></span>`;
+    const seqHtml = parts.concat([statusTag]).join(`<span class="mkt-sep">•</span>`) + `<span class="mkt-sep">•</span>`;
+    s1.innerHTML = seqHtml;
+    s2.innerHTML = seqHtml;
+  }
+
+  async function refreshTickerOnly() {
+    const info = updateTickerDateBadge();
+    if (!info.isOpen) return; // Save battery & quota outside market hours
+    if (document.visibilityState && document.visibilityState !== "visible") return;
+    const ftU = localStorage.getItem(K.FT_URL), ftP = localStorage.getItem(K.FT_PIN);
+    if (!ftU) return;
+    try {
+      const res = await fetch(`${ftU}?pin=${encodeURIComponent(ftP)}&onlyTicker=1&_t=${Date.now()}`, { cache: "no-store" });
+      const j = await res.json();
+      if (j && j.status === "ok" && Array.isArray(j.ticker) && j.ticker.length) {
+        saveAndRenderTicker(j.ticker);
+      }
+    } catch (e) {}
+  }
+
+  function startTickerAutoPoll() {
+    if (tickerPollTimer) clearInterval(tickerPollTimer);
+    tickerPollTimer = setInterval(refreshTickerOnly, 180000); // Every 3 min during market hours
+  }
+
   // Init
   loadPortfolios();
   renderPortfolioSwitcher();
   applyTheme(localStorage.getItem(K.THEME) || "light");
   loadV5LocalState();
+  loadCachedTicker();
+  startTickerAutoPoll();
   loadGateManual();
   loadFtSubset();
   loadAllData(false);
