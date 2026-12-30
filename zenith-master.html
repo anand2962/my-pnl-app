@@ -9,7 +9,7 @@
   <meta id="themeColorMeta" name="theme-color" content="#eeede8" />
   <link id="appleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favIcon" rel="icon" type="image/png" href="" />
-  <title>ZENITH-8 PRO — Hardware Quant Instrument (v4)</title>
+  <title>ZENITH-8 PRO — Hardware Quant Instrument (v5)</title>
   <script>
     // Precision Hardware Z8 Ceramic/Graphite Vector Icon (512x512)
     (function() {
@@ -373,6 +373,65 @@
     .mc-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 9.5px; font-family: var(--mono); color: var(--muted); margin-top: 7px; font-weight: 700; }
     .mc-subhead { font-size: 10px; font-family: var(--mono); font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
 
+    
+    /* ===== V5 HARDWARE MODULES CSS ===== */
+    .pf-sel {
+      background: transparent; border: none; color: var(--text); font-size: 15px; font-weight: 800;
+      letter-spacing: -0.2px; outline: none; cursor: pointer; padding: 0; max-width: 152px; font-family: inherit;
+    }
+    .holiday-strip {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--amber);
+      border-radius: 11px; padding: 7px 11px; margin-bottom: 10px; font-size: 10.5px; font-family: var(--mono);
+      box-shadow: var(--chassis-shadow); cursor: pointer;
+    }
+    .holiday-strip.is-shift { border-left-color: var(--accent); background: var(--accent-bg); }
+    .holiday-strip.is-calm { border-left-color: var(--green); }
+    .event-alarm {
+      background: var(--red); color: #fff; border-radius: 10px; padding: 9px 11px; margin-bottom: 9px;
+      font-size: 11px; font-family: var(--mono); font-weight: 800; display: none;
+      box-shadow: 0 3px 0 #991b1b; animation: pulseBorder 1.8s infinite;
+    }
+    @keyframes pulseBorder { 0%,100% { opacity: 1; } 50% { opacity: 0.86; } }
+    .pb-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 9px; }
+    .pb-btn {
+      border: 1px solid var(--border); background: var(--key-face); color: var(--muted);
+      font-size: 10px; font-family: var(--mono); font-weight: 800; padding: 5px 2px; border-radius: 7px;
+      cursor: pointer; box-shadow: 0 2px 0 var(--key-edge);
+    }
+    .pb-btn.active { background: var(--accent); border-color: var(--accent-edge); color: #fff; box-shadow: 0 1px 0 var(--accent-edge); transform: translateY(1px); }
+    .pb-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 11px; gap: 6px; }
+    .pb-row:last-child { border-bottom: none; }
+    .infra-row {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .infra-row label { margin: 0; font-size: 9.5px; }
+    .infra-row input { width: 110px; margin: 0; padding: 5px 8px; font-size: 12px; font-family: var(--mono); font-weight: 800; text-align: right; }
+    .true-net-strip {
+      margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border);
+      font-size: 10.5px; font-family: var(--mono); color: var(--accent); font-weight: 800; display: none;
+    }
+    .attr-bar-bg { height: 7px; background: var(--well); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-top: 5px; }
+    .attr-bar-fill { height: 100%; border-radius: 3px; }
+    .ops-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--well); border: 1px solid var(--border); border-radius: 10px; padding: 4px; margin-bottom: 12px; box-shadow: var(--well-shadow); }
+    .ops-tab { border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 9.5px; font-family: var(--mono); font-weight: 800; padding: 7px 2px; border-radius: 7px; cursor: pointer; text-transform: uppercase; }
+    .ops-tab.active { background: var(--key-face); color: var(--accent); border-color: var(--border); box-shadow: 0 2px 0 var(--key-edge); }
+    .ops-pane { display: none; }
+    .ops-pane.active { display: block; }
+    .drop-zone {
+      border: 2px dashed var(--border); background: var(--well); border-radius: 12px;
+      padding: 18px 12px; text-align: center; cursor: pointer; margin-bottom: 10px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    }
+    .drop-zone:active { border-color: var(--accent); }
+    .ledger-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 11.5px; gap: 6px; }
+    .ledger-row:last-child { border-bottom: none; }
+    .del-x { background: var(--well); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .vault-box { font-family: var(--mono); font-size: 10.5px; word-break: break-all; background: var(--well); border: 1px solid var(--border); border-radius: 9px; padding: 9px; margin-bottom: 8px; max-height: 82px; overflow-y: auto; }
+    .ev-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--key-face); border: 1px solid var(--border); border-radius: 7px; padding: 3px 7px; font-size: 10px; font-family: var(--mono); font-weight: 700; margin: 2px; }
+    .ev-chip button { border: none; background: none; color: var(--red); font-weight: 800; cursor: pointer; padding: 0; font-size: 11px; }
+
     /* Modals */
     .modal-bg { position: fixed; inset: 0; background: rgba(19, 21, 25, 0.68); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; padding: 10px; }
     .modal-bg.open { display: flex; }
@@ -421,16 +480,27 @@
   <div id="appView" class="app">
     <div class="topbar">
       <div>
-        <h2><span class="hw-led"></span>ZENITH-8 PRO <span class="pro-pill">INST·V4</span></h2>
+        <h2>
+          <span class="hw-led"></span>
+          <select id="pfSwitcher" class="pf-sel" onchange="onPortfolioSwitch(this.value)" title="Switch Portfolio"></select>
+          <span class="pro-pill">INST·V5</span>
+        </h2>
         <small id="lastSync">BOOTING...</small>
       </div>
       <div class="icon-btns">
+        <button class="icon-btn" onclick="openOpsModal('slots')" title="Slots, CSV, Ledger & Backup">🧰</button>
         <button class="icon-btn" onclick="openShareModal('summary')" title="Share P&L Card">📸</button>
         <button id="addTradeTopBtn" class="icon-btn primary" onclick="openAddTradeModal()" style="display:none;">+ TRD</button>
         <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="Theme">🌙</button>
         <button class="icon-btn" onclick="loadAllData(true)" title="Sync">↻</button>
         <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
       </div>
+    </div>
+
+    <!-- NSE/BSE Holiday & Expiry Shift Badge -->
+    <div id="holidayStrip" class="holiday-strip is-calm" onclick="openOpsModal('slots')">
+      <span id="holidayTxt">📅 CHECKING NSE/BSE HOLIDAY CALENDAR...</span>
+      <span id="holidayBadge" class="badge b-ap">SLOTS ▸</span>
     </div>
 
     <!-- 3-Way Hardware Rocker Switch -->
@@ -498,6 +568,11 @@
             <div><label for="ftCapIn">Deployed Capital (₹)</label><input id="ftCapIn" type="number" value="100000" step="10000" style="margin:0;padding:7px 9px;font-size:12.5px;" onchange="onCapInputChange()" /></div>
             <div><label for="ftKillIn">Kill-Switch DD Limit (₹)</label><input id="ftKillIn" type="number" value="45000" step="1000" style="margin:0;padding:7px 9px;font-size:12.5px;" onchange="onCapInputChange()" /></div>
           </div>
+        </div>
+
+        <div class="infra-row">
+          <label for="infraCostIn">Monthly Infra / AlgoTest Credits (₹)</label>
+          <input id="infraCostIn" type="number" value="0" min="0" step="250" placeholder="0" onchange="onInfraCostChange()" />
         </div>
 
         <div class="range-bar">
@@ -641,6 +716,26 @@
     <div id="mainContent" style="display:none;">
       <!-- TAB 1: OVERVIEW -->
       <div id="tab-overview" class="tab-pane active">
+        <!-- ACTIVE PLAYBOOK + EVENT-DAY GUARD -->
+        <div id="playbookCard" class="card" style="padding:12px 13px;">
+          <div class="card-title" style="margin-bottom:8px;">
+            <span style="color:var(--text);font-weight:800;font-size:11.5px;text-transform:uppercase;">⚡ Today Playbook &amp; Event Guard</span>
+            <button class="ctrl-toggle-btn" onclick="toggleEventEditor()">EVENTS ⚙</button>
+          </div>
+          <div id="eventAlarmBox" class="event-alarm"></div>
+          <div class="pb-days" id="pbDayPills"></div>
+          <div id="pbStratList"></div>
+          <div id="pbFooter" class="num" style="font-size:10px;color:var(--muted);margin-top:7px;padding-top:6px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
+          <div id="eventEditorBox" style="display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);">
+            <label>Event Lockout Dates (Budget / RBI / FOMC / Election)</label>
+            <div id="evChipList" style="margin-bottom:7px;"></div>
+            <div class="form-2">
+              <input id="evDateIn" type="date" style="margin:0;padding:6px 8px;font-size:11.5px;" />
+              <input id="evLblIn" type="text" placeholder="e.g. Union Budget" style="margin:0;padding:6px 8px;font-size:11.5px;" />
+            </div>
+            <button class="icon-btn primary" style="width:100%;margin-top:6px;font-size:11px;font-family:var(--mono);" onclick="addEventLockout()">+ ADD EVENT LOCKOUT</button>
+          </div>
+        </div>
         <div class="hero">
           <div class="hero-screen">
             <div class="hero-top">
@@ -659,6 +754,7 @@
               <span id="hGreenMo">0 Green Mo</span>
               <span id="hDays">0 Days</span>
             </div>
+            <div id="hTrueNetStrip" class="true-net-strip"></div>
           </div>
         </div>
 
@@ -666,6 +762,20 @@
           <div class="ks-top"><span>🛡️ DD Kill-Switch Telemetry</span><span id="ksStatus" class="num pos">0% · SAFE</span></div>
           <div id="ksLedStrip" class="led-strip"></div>
           <div class="ks-meta num"><span id="ksCurDD">Current DD: ₹0</span><span id="ksMaxDD">Max DD: ₹0</span><span id="ksLimit">Limit: -₹45,000</span></div>
+        </div>
+
+        <!-- LIVE CAPITAL SCALING LADDER -->
+        <div id="scalingCard" class="ks-card">
+          <div class="ks-top">
+            <span>🪜 Capital Scaling Ladder</span>
+            <span id="scTierBadge" class="num" style="color:var(--accent);">TIER ₹1L → ₹2L</span>
+          </div>
+          <div id="scLedStrip" class="led-strip"></div>
+          <div class="ks-meta num">
+            <span id="scCushion">Cushion: ₹0 / ₹50,000</span>
+            <span id="scUpgrade">Next Unlock: ₹50,000</span>
+            <span id="scDerisk" class="neg">De-Risk DD: -₹20,000</span>
+          </div>
         </div>
 
         <div class="grid-2">
@@ -790,6 +900,33 @@
             <span><b style="color:var(--amber);">╌</b> 25th</span>
             <span><b style="color:var(--red);">╌</b> 5th WORST</span>
           </div>
+        </div>
+
+        <!-- V5: CE vs PE & INDEX ATTRIBUTION -->
+        <div id="attrCard" class="card">
+          <div class="card-title">CE vs PE &amp; Index Attribution <span>NIFTY / SENSEX · Side Split</span></div>
+          <div class="audit-grid" id="attrIndexGrid" style="margin-bottom:8px;"></div>
+          <div class="audit-grid" id="attrSideGrid"></div>
+        </div>
+
+        <!-- V5: ROLLING EXPECTANCY & REGIME DECAY RADAR -->
+        <div id="rollingCard" class="card">
+          <div class="card-title">
+            Rolling Expectancy &amp; Decay Radar
+            <span id="rollBadge" class="badge b-ap">ROBUST</span>
+          </div>
+          <div class="chart-box-sm"><canvas id="rollingChart"></canvas></div>
+          <div id="rollingMeta" class="mc-legend"></div>
+        </div>
+
+        <!-- V5: INTRADAY MARGIN OVERLAP TIMELINE (09:15 - 15:15) -->
+        <div id="overlapCard" class="card">
+          <div class="card-title">
+            Intraday Margin Overlap (09:15–15:15)
+            <span id="overlapPeakTag">Peak Bottleneck</span>
+          </div>
+          <div class="chart-box-sm"><canvas id="overlapChart"></canvas></div>
+          <div id="overlapMeta" class="mc-legend"></div>
         </div>
 
         <div class="card">
@@ -963,13 +1100,222 @@
     </div>
   </div>
 
+  <!-- MODAL 4: OPERATIONS & UTILITIES HUB (SLOTS, CSV UPLOAD, LEDGER/PDF, BACKUP) -->
+  <div id="opsModal" class="modal-bg" onclick="if(event.target===this)closeModal('opsModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>🧰 Ops &amp; Utilities Hub</h3>
+        <button class="close-x" onclick="closeModal('opsModal')">✕</button>
+      </div>
+
+      <div class="ops-tabs">
+        <button id="otSlots" class="ops-tab active" onclick="switchOpsTab('slots')">Slots</button>
+        <button id="otCsv" class="ops-tab" onclick="switchOpsTab('csv')">CSV Up</button>
+        <button id="otLedger" class="ops-tab" onclick="switchOpsTab('ledger')">Ledger</button>
+        <button id="otBackup" class="ops-tab" onclick="switchOpsTab('backup')">Backup</button>
+      </div>
+
+      <!-- OPS TAB 1: ALGOTEST SLOT & EXPIRY SHIFT PLANNER -->
+      <div id="op-slots" class="ops-pane active">
+        <div class="audit-grid" style="margin-bottom:9px;">
+          <div class="audit-item">
+            <div class="audit-lbl">Current Plan Expiry</div>
+            <div id="slDaysLeft" class="audit-val num pos">11d LEFT</div>
+            <div id="slExpLabel" class="kpi-sub num">Expires: 2027-01-10</div>
+          </div>
+          <div class="audit-item">
+            <div class="audit-lbl">Recommended Slots</div>
+            <div id="slRecTotal" class="audit-val num" style="color:var(--accent);">5 SLOTS</div>
+            <div id="slCreditsReq" class="kpi-sub num">250 Credits (50/slot)</div>
+          </div>
+        </div>
+        <div id="slLedStrip" class="led-strip"></div>
+        <div id="slShiftAlert" style="font-size:10.5px;font-family:var(--mono);padding:8px 10px;border-radius:9px;background:var(--well);border:1px solid var(--border);margin:8px 0 10px;line-height:1.45;"></div>
+
+        <div class="form-2">
+          <div><label>Active Forward Slots</label><input id="slCurSlots" type="number" min="1" max="25" value="4" onchange="saveSlotConfig()" /></div>
+          <div><label>Slots Expiry Date</label><input id="slExpDate" type="date" value="2027-01-10" onchange="saveSlotConfig()" /></div>
+        </div>
+        <div class="form-2">
+          <div><label>Credits / Strategy</label><input id="slCredPer" type="number" min="10" step="10" value="50" onchange="saveSlotConfig()" /></div>
+          <div><label>Buffer Slots (1–2)</label>
+            <select id="slBuffer" class="sel" style="margin-bottom:10px;" onchange="saveSlotConfig()">
+              <option value="0">0 Buffer</option>
+              <option value="1" selected>+1 Buffer Slot</option>
+              <option value="2">+2 Buffer Slots</option>
+            </select>
+          </div>
+        </div>
+        <div id="slHolidayList" style="font-size:10px;font-family:var(--mono);color:var(--muted);padding-top:6px;border-top:1px dashed var(--border);"></div>
+      </div>
+
+      <!-- OPS TAB 2: DIRECT ALGOTEST CSV UPLOAD -->
+      <div id="op-csv" class="ops-pane">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:9px;line-height:1.45;">
+          iPhone me AlgoTest se aaj/hafte ka Forward Test <b>.CSV</b> download karein aur seedha yahan select karein. App khud duplicates filter karke sirf naye rows Google Sheet ke next row me append kar dega.
+        </div>
+        <input id="csvFileIn" type="file" accept=".csv,text/csv" style="display:none;" onchange="handleCsvFile(this)" />
+        <div class="drop-zone" onclick="triggerCsvPicker()">
+          <div style="font-size:20px;margin-bottom:4px;">📂</div>
+          <div id="csvFileName" style="font-weight:800;color:var(--text);">TAP TO SELECT ALGOTEST .CSV</div>
+          <div style="font-size:10px;margin-top:3px;">Auto-checks duplicate StrategyID + Symbol + TriggerTime</div>
+        </div>
+        <div id="csvPreviewBox" style="display:none;">
+          <div class="audit-grid" style="margin-bottom:8px;">
+            <div class="audit-item"><div class="audit-lbl">New Rows Ready</div><div id="csvNewCnt" class="audit-val num pos">0</div></div>
+            <div class="audit-item"><div class="audit-lbl">Duplicates Blocked</div><div id="csvDupCnt" class="audit-val num amber">0</div></div>
+          </div>
+          <div id="csvSampleList" style="font-size:10px;font-family:var(--mono);background:var(--well);border:1px solid var(--border);border-radius:9px;padding:8px;margin-bottom:10px;max-height:110px;overflow-y:auto;"></div>
+          <button id="csvPushBtn" class="btn" onclick="pushCsvToSheet()">PUSH NEW ROWS TO GOOGLE SHEET</button>
+        </div>
+      </div>
+
+      <!-- OPS TAB 3: CAPITAL LEDGER & MONTHLY PDF STATEMENT -->
+      <div id="op-ledger" class="ops-pane">
+        <div class="audit-grid" style="margin-bottom:9px;">
+          <div class="audit-item"><div class="audit-lbl">Net Capital Added</div><div id="lgAdded" class="audit-val num">₹0</div></div>
+          <div class="audit-item"><div class="audit-lbl">Profit Withdrawn</div><div id="lgWithdrawn" class="audit-val num pos">₹0</div></div>
+          <div class="audit-item"><div class="audit-lbl">Credits / Infra Paid</div><div id="lgCredits" class="audit-val num neg">₹0</div></div>
+          <div class="audit-item"><div class="audit-lbl">Net Pocket Exposure</div><div id="lgExposure" class="audit-val num">₹0</div></div>
+        </div>
+        <div class="form-2">
+          <div><label>Date</label><input id="lgDate" type="date" /></div>
+          <div><label>Entry Type</label>
+            <select id="lgType" class="sel" style="margin-bottom:10px;">
+              <option value="ADD">Capital Add (+)</option>
+              <option value="WITHDRAW">Profit Withdraw</option>
+              <option value="CREDITS">AlgoTest Credits / Infra</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-2">
+          <div><label>Amount (₹)</label><input id="lgAmt" type="number" min="1" placeholder="50000" /></div>
+          <div><label>Note</label><input id="lgNote" type="text" placeholder="e.g. Jan slots / topup" /></div>
+        </div>
+        <button class="icon-btn primary" style="width:100%;margin-bottom:10px;font-family:var(--mono);font-size:11.5px;" onclick="addLedgerEntry()">+ LOG CASHFLOW ENTRY</button>
+        <div id="lgList" style="max-height:140px;overflow-y:auto;margin-bottom:12px;"></div>
+
+        <div style="padding-top:10px;border-top:1px dashed var(--border);">
+          <label>Clean Monthly PDF Statement (Tax / Personal Record)</label>
+          <div class="form-2" style="align-items:center;">
+            <select id="pdfMonthSel" class="sel" style="margin:0;"></select>
+            <button class="icon-btn primary" style="font-family:var(--mono);font-size:11px;padding:8px;" onclick="generateMonthlyPdfStatement()">📄 PRINT / PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPS TAB 4: 1-TAP SETUP BACKUP & RESTORE VAULT -->
+      <div id="op-backup" class="ops-pane">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.45;">
+          Safari cache clear hone ya naye phone par shift karne ke liye apna poora setup (URLs, PINs, Portfolios, Slots, Ledger, Event Dates, Gate-1 counters) 1 tap me backup/restore karein.
+        </div>
+        <label>Your Portable Vault Code</label>
+        <div id="vaultCodeOut" class="vault-box">Tap Generate below...</div>
+        <button class="icon-btn primary" style="width:100%;margin-bottom:12px;font-family:var(--mono);font-size:11.5px;" onclick="copyVaultBackup()">📋 GENERATE &amp; COPY BACKUP CODE</button>
+
+        <label for="vaultRestoreIn">Restore From Saved Backup Code</label>
+        <textarea id="vaultRestoreIn" rows="3" placeholder="Z8V5:eyJ... yahan paste karein"></textarea>
+        <button class="btn" onclick="restoreVaultBackup()">RESTORE FULL SETUP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ADD NEW PORTFOLIO (MULTI-PORTFOLIO SWITCHER) -->
+  <div id="pfModal" class="modal-bg" onclick="if(event.target===this)closeModal('pfModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>+ Add New Portfolio</h3>
+        <button class="close-x" onclick="closeModal('pfModal')">✕</button>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
+        Har naye portfolio ka apna isolated storage rahega. Abhi Zenith-8 Pro default hai — future me jab Track 1B ya naya portfolio add karna ho tab yahan jodein.
+      </div>
+      <label>Portfolio Name</label>
+      <input id="npName" type="text" placeholder="e.g. TRACK 1B PRO" />
+      <label>Backtest Apps Script URL (Optional)</label>
+      <input id="npBtUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <label>Backtest PIN</label>
+      <input id="npBtPin" type="password" inputmode="numeric" placeholder="PIN" />
+      <label>Forward Test Apps Script URL (Optional)</label>
+      <input id="npFtUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <label>Forward Test PIN</label>
+      <input id="npFtPin" type="password" inputmode="numeric" placeholder="PIN" />
+      <button class="btn" onclick="createNewPortfolio()">CREATE &amp; SWITCH PORTFOLIO</button>
+    </div>
+  </div>
+
 <script>
+  const PF_LIST_KEY = "z8m_portfolios_v5";
+  const PF_ACTIVE_KEY = "z8m_active_pf_v5";
+  let portfolios = [{ id: "z8_pro", name: "ZENITH-8 PRO", prefix: "z8m_" }];
+  let activePfId = "z8_pro";
+
+  function loadPortfolios() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PF_LIST_KEY) || "null");
+      if (Array.isArray(saved) && saved.length) portfolios = saved;
+    } catch (e) {}
+    const act = localStorage.getItem(PF_ACTIVE_KEY);
+    if (act && portfolios.some(p => p.id === act)) activePfId = act;
+    applyPortfolioKeys();
+  }
+  function getActivePf() { return portfolios.find(p => p.id === activePfId) || portfolios[0]; }
   const K = {
     BT_URL: "z8m_bt_url", BT_PIN: "z8m_bt_pin", BT_CACHE: "z8m_bt_cache",
     FT_URL: "z8m_ft_url", FT_PIN: "z8m_ft_pin", FT_CACHE: "z8m_ft_cache",
     THEME: "z8m_theme", FT_CAP: "z8m_ft_cap", FT_KILL: "z8m_ft_kill",
-    GATE_MANUAL: "z8m_gate_manual_v1", FT_SUBSET: "z8m_ft_subset_v1"
+    GATE_MANUAL: "z8m_gate_manual_v1", FT_SUBSET: "z8m_ft_subset_v1",
+    INFRA: "z8m_infra_v5", EVENTS: "z8m_events_v5", SLOTS: "z8m_slots_v5", LEDGER: "z8m_ledger_v5"
   };
+  function applyPortfolioKeys() {
+    const p = getActivePf().prefix || "z8m_";
+    K.BT_URL = p + "bt_url"; K.BT_PIN = p + "bt_pin"; K.BT_CACHE = p + "bt_cache";
+    K.FT_URL = p + "ft_url"; K.FT_PIN = p + "ft_pin"; K.FT_CACHE = p + "ft_cache";
+    K.FT_CAP = p + "ft_cap"; K.FT_KILL = p + "ft_kill";
+    K.GATE_MANUAL = p + "gate_manual_v1"; K.FT_SUBSET = p + "ft_subset_v1";
+    K.INFRA = p + "infra_v5"; K.EVENTS = p + "events_v5"; K.SLOTS = p + "slots_v5"; K.LEDGER = p + "ledger_v5";
+  }
+  function renderPortfolioSwitcher() {
+    const sel = document.getElementById("pfSwitcher");
+    if (!sel) return;
+    sel.innerHTML = portfolios.map(p => `<option value="${p.id}" ${p.id === activePfId ? "selected" : ""}>${p.name}</option>`).join("")
+      + `<option value="__ADD__">+ ADD PORTFOLIO...</option>`;
+  }
+  function onPortfolioSwitch(val) {
+    if (val === "__ADD__") {
+      renderPortfolioSwitcher();
+      document.getElementById("pfModal").classList.add("open");
+      return;
+    }
+    activePfId = val;
+    localStorage.setItem(PF_ACTIVE_KEY, activePfId);
+    applyPortfolioKeys();
+    BT = null; FT = null; mcCacheKey = ""; mcResult = null;
+    loadV5LocalState();
+    loadGateManual();
+    loadFtSubset();
+    loadAllData(false);
+  }
+  function createNewPortfolio() {
+    const name = (document.getElementById("npName").value || "").trim().toUpperCase();
+    if (!name) { showToast("Portfolio naam dalein"); return; }
+    const id = "pf_" + Date.now();
+    const prefix = "z8m_" + id + "_";
+    portfolios.push({ id, name, prefix });
+    localStorage.setItem(PF_LIST_KEY, JSON.stringify(portfolios));
+    const btU = cleanUrl(document.getElementById("npBtUrl").value), btP = document.getElementById("npBtPin").value.trim();
+    const ftU = cleanUrl(document.getElementById("npFtUrl").value), ftP = document.getElementById("npFtPin").value.trim();
+    if (btU) { localStorage.setItem(prefix + "bt_url", btU); localStorage.setItem(prefix + "bt_pin", btP); }
+    if (ftU) { localStorage.setItem(prefix + "ft_url", ftU); localStorage.setItem(prefix + "ft_pin", ftP); }
+    closeModal("pfModal");
+    document.getElementById("npName").value = ""; document.getElementById("npBtUrl").value = ""; document.getElementById("npFtUrl").value = "";
+    activePfId = id; localStorage.setItem(PF_ACTIVE_KEY, id);
+    applyPortfolioKeys(); renderPortfolioSwitcher();
+    BT = null; FT = null; mcCacheKey = ""; mcResult = null;
+    loadV5LocalState(); loadGateManual(); loadFtSubset();
+    showToast("SWITCHED TO " + name);
+    loadAllData(true);
+  }
 
   const CAPS = ["₹50K", "₹1L", "₹2L", "₹3L", "₹5L"];
   const POSTURES = ["Defensive", "Conservative", "Balanced"];
@@ -994,7 +1340,7 @@
 
   let state = null, lastHeroVal = 0, heroAnimFrame = null;
   let eqChart = null, ddChart = null, wdChart = null, slipChart = null, paceChart = null;
-  let mcHistChart = null, mcConeChart = null;
+  let mcHistChart = null, mcConeChart = null, rollingChart = null, overlapChart = null;
   const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
   function fmtRs(v, plus = true) {
@@ -1047,6 +1393,7 @@
       else {
         renderActiveCharts();
         if (mode === "BT" && activeTab === "quant" && mcResult) renderMonteCarloCharts();
+        if (activeTab === "quant") renderV5QuantCharts();
       }
     }
   }
@@ -1634,6 +1981,9 @@
       const ys = a.yr[y]; html += `<td class="num ${ys.tot>=0?"pos":"neg"}" style="font-weight:800;">${fmtRs(ys.tot, false)}</td><td class="num neg">-₹${inr.format(Math.round(ys.mdd))}</td></tr>`;
     });
     document.getElementById("ymTable").innerHTML = html + `</tbody>`;
+    renderTrueNetStrip();
+    renderPlaybook();
+    renderScalingLadder();
   }
 
   function renderCalendar() {
@@ -1767,6 +2117,8 @@
       }
       document.getElementById("corrTable").innerHTML = cHtml + `</tbody>`;
     }
+    renderAttributionCard();
+    computeV5QuantSeries();
   }
   function pearson(x, y) { const n = x.length; let sx=0, sy=0, sxx=0, syy=0, sxy=0; for (let i=0;i<n;i++) { sx+=x[i]; sy+=y[i]; sxx+=x[i]*x[i]; syy+=y[i]*y[i]; sxy+=x[i]*y[i]; } const den = Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy)); return den > 0 ? (n*sxy-sx*sy)/den : 0; }
 
@@ -2008,6 +2360,7 @@
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickCol, font: monoFont }, grid: { display: false } }, y: { ticks: { color: tickCol, font: monoFont, callback: yCb }, grid: { color: gridCol } } } }
         });
       }
+      renderV5QuantCharts();
     }
   }
 
@@ -2216,10 +2569,772 @@
     }
   }
 
+
+  /* ================================================================== */
+  /* V5 MODULES: PLAYBOOK, HOLIDAYS, INFRA, SCALING, QUANT, OPS HUB     */
+  /* ================================================================== */
+  const NSE_HOLIDAYS = [
+    { d: "2026-12-25", name: "Christmas" },
+    { d: "2027-01-26", name: "Republic Day" },
+    { d: "2027-03-06", name: "Mahashivratri" },
+    { d: "2027-03-22", name: "Holi" },
+    { d: "2027-03-26", name: "Good Friday" },
+    { d: "2027-04-14", name: "Ambedkar Jayanti" },
+    { d: "2027-04-15", name: "Ram Navami" },
+    { d: "2027-04-19", name: "Mahavir Jayanti" },
+    { d: "2027-05-01", name: "Maharashtra Day" },
+    { d: "2027-05-18", name: "Bakri Id" },
+    { d: "2027-06-16", name: "Muharram" },
+    { d: "2027-08-15", name: "Independence Day" },
+    { d: "2027-09-04", name: "Ganesh Chaturthi" },
+    { d: "2027-10-02", name: "Gandhi Jayanti" },
+    { d: "2027-10-10", name: "Dussehra" },
+    { d: "2027-10-29", name: "Diwali Laxmi Pujan" },
+    { d: "2027-11-14", name: "Gurunanak Jayanti" },
+    { d: "2027-12-25", name: "Christmas" }
+  ];
+
+  const DEFAULT_EVENTS = [
+    { d: "2027-02-01", label: "Union Budget 2027" },
+    { d: "2027-02-05", label: "RBI MPC Policy" },
+    { d: "2027-04-09", label: "RBI MPC Policy" }
+  ];
+
+  const DEFAULT_PLAYBOOK_META = [
+    { name: "Sensex Morning Nova", index: "SENSEX", day: "Thursday", window: "10:30 – 12:45", strike: "OTM 2 CE", estMrg: 4500 },
+    { name: "Nifty Solar Flare", index: "NIFTY", day: "Tuesday", window: "11:00 – 12:45", strike: "ATM CE", estMrg: 9500 },
+    { name: "Sensex Dual Eclipse-CC", index: "SENSEX", day: "Tuesday", window: "10:30 – 15:15", strike: "OTM 1 PE", estMrg: 5500 },
+    { name: "Nifty Skyward Pulse", index: "NIFTY", day: "Wednesday", window: "10:30 – 15:15", strike: "ATM CE", estMrg: 9000 },
+    { name: "Sensex Iron Crest", index: "SENSEX", day: "Thursday", window: "10:30 – 15:15", strike: "OTM 1 PE", estMrg: 4500 },
+    { name: "Nifty Abyss Fang-CC", index: "NIFTY", day: "Wednesday", window: "10:00 – 15:15", strike: "ATM PE", estMrg: 12000 },
+    { name: "Nifty Zenith Sprint", index: "NIFTY", day: "Monday", window: "10:30 – 15:15", strike: "OTM 1 CE", estMrg: 10000 },
+    { name: "Nifty Dawn Viper", index: "NIFTY", day: "Tuesday", window: "09:20 – 15:15", strike: "ATM PE", estMrg: 10500 }
+  ];
+
+  let infraMonthly = 0;
+  let eventLockouts = [];
+  let slotConfig = { curSlots: 4, expDate: "2027-01-10", credPer: 50, buffer: 1 };
+  let capitalLedger = [];
+  let pbSelectedDay = 1;
+  let pendingCsvRows = [];
+  let v5RollSeries = null, v5OverlapSeries = null;
+
+  function loadV5LocalState() {
+    infraMonthly = Math.max(0, parseFloat(localStorage.getItem(K.INFRA)) || 0);
+    const infEl = document.getElementById("infraCostIn"); if (infEl) infEl.value = infraMonthly;
+
+    try {
+      const ev = JSON.parse(localStorage.getItem(K.EVENTS) || "null");
+      eventLockouts = Array.isArray(ev) ? ev : DEFAULT_EVENTS.slice();
+    } catch (e) { eventLockouts = DEFAULT_EVENTS.slice(); }
+
+    try {
+      const sc = JSON.parse(localStorage.getItem(K.SLOTS) || "null");
+      if (sc) slotConfig = { curSlots: Number(sc.curSlots) || 4, expDate: sc.expDate || "2027-01-10", credPer: Number(sc.credPer) || 50, buffer: Number(sc.buffer ?? 1) };
+    } catch (e) {}
+
+    try {
+      const lg = JSON.parse(localStorage.getItem(K.LEDGER) || "null");
+      capitalLedger = Array.isArray(lg) ? lg : [];
+    } catch (e) { capitalLedger = []; }
+
+    if (localStorage.getItem(K.FT_CAP)) document.getElementById("ftCapIn").value = localStorage.getItem(K.FT_CAP);
+    if (localStorage.getItem(K.FT_KILL)) document.getElementById("ftKillIn").value = localStorage.getItem(K.FT_KILL);
+
+    const dow = new Date().getDay();
+    pbSelectedDay = (dow >= 1 && dow <= 5) ? dow : 1;
+    renderHolidayStrip();
+  }
+
+  /* 1. NSE/BSE HOLIDAY & EXPIRY SHIFT BADGE */
+  function getUpcomingHolidayInfo() {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayMs = new Date(todayIso + "T00:00:00").getTime();
+    const next = NSE_HOLIDAYS.find(h => h.d >= todayIso);
+    if (!next) return null;
+    const hDate = new Date(next.d + "T00:00:00");
+    const daysAway = Math.round((hDate.getTime() - todayMs) / 86400000);
+    const dow = hDate.getDay();
+    let shiftNote = "";
+    if (dow === 2) shiftNote = "NIFTY EXPIRY SHIFTS TO MON";
+    else if (dow === 4) shiftNote = "SENSEX EXPIRY SHIFTS TO WED";
+    else if (dow === 1 || dow === 3 || dow === 5) shiftNote = "DTE SCHEDULE CHECK";
+    return { ...next, daysAway, dow, shiftNote, isExpiryShift: (dow === 2 || dow === 4) };
+  }
+
+  function renderHolidayStrip() {
+    const strip = document.getElementById("holidayStrip");
+    const txt = document.getElementById("holidayTxt");
+    const bdg = document.getElementById("holidayBadge");
+    if (!strip) return;
+    const info = getUpcomingHolidayInfo();
+    const sDays = Math.ceil((new Date(slotConfig.expDate + "T00:00:00").getTime() - new Date(new Date().toISOString().slice(0,10) + "T00:00:00").getTime()) / 86400000);
+    const slotTag = sDays >= 0 ? `${slotConfig.curSlots} SLOTS · ${sDays}d` : `SLOTS EXPIRED`;
+
+    if (info && info.daysAway <= 14) {
+      strip.className = `holiday-strip ${info.isExpiryShift ? "is-shift" : ""}`;
+      txt.innerHTML = `📅 <b>${info.d.slice(5)} ${info.name.toUpperCase()}</b> (${info.daysAway === 0 ? "TODAY" : "IN " + info.daysAway + "d"})${info.shiftNote ? " · <b>" + info.shiftNote + "</b>" : ""}`;
+      bdg.className = `badge ${info.isExpiryShift ? "b-c" : "b-b"}`;
+      bdg.textContent = slotTag;
+    } else if (info) {
+      strip.className = "holiday-strip is-calm";
+      txt.innerHTML = `📅 NEXT HOLIDAY: <b>${info.d.slice(5)} ${info.name}</b> (${info.daysAway}d)${info.isExpiryShift ? " · " + info.shiftNote : ""}`;
+      bdg.className = `badge ${sDays <= 3 ? "b-c" : "b-ap"}`;
+      bdg.textContent = slotTag;
+    } else {
+      strip.className = "holiday-strip is-calm";
+      txt.textContent = "📅 NO UPCOMING HOLIDAYS";
+      bdg.textContent = slotTag;
+    }
+  }
+
+  /* 2. ACTIVE PLAYBOOK + EVENT-DAY GUARD */
+  function toggleEventEditor() {
+    const b = document.getElementById("eventEditorBox");
+    b.style.display = b.style.display === "none" ? "block" : "none";
+    renderEventChips();
+  }
+  function renderEventChips() {
+    const el = document.getElementById("evChipList");
+    if (!el) return;
+    el.innerHTML = eventLockouts.sort((a,b) => a.d.localeCompare(b.d)).map((ev, i) =>
+      `<span class="ev-chip">${ev.d} · ${ev.label}<button onclick="removeEventLockout(${i})">×</button></span>`
+    ).join("") || `<span style="font-size:10px;color:var(--muted);">No event lockout dates saved.</span>`;
+  }
+  function addEventLockout() {
+    const d = document.getElementById("evDateIn").value, lbl = (document.getElementById("evLblIn").value || "Major Event").trim();
+    if (!d) { showToast("Date select karein"); return; }
+    eventLockouts.push({ d, label: lbl });
+    localStorage.setItem(K.EVENTS, JSON.stringify(eventLockouts));
+    document.getElementById("evDateIn").value = ""; document.getElementById("evLblIn").value = "";
+    renderEventChips(); renderPlaybook(); showToast("EVENT LOCKOUT ADDED");
+  }
+  function removeEventLockout(idx) {
+    eventLockouts.splice(idx, 1);
+    localStorage.setItem(K.EVENTS, JSON.stringify(eventLockouts));
+    renderEventChips(); renderPlaybook();
+  }
+
+  function renderPlaybook() {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const hitEv = eventLockouts.find(e => e.d === todayIso);
+    const alarm = document.getElementById("eventAlarmBox");
+    if (hitEv) {
+      alarm.style.display = "block";
+      alarm.style.background = "var(--red)";
+      alarm.textContent = `🚨 EVENT LOCKOUT TODAY (${hitEv.d} · ${hitEv.label.toUpperCase()}) — DO NOT DEPLOY LIVE ALGOS`;
+    } else {
+      const soonEv = eventLockouts.find(e => {
+        const diff = Math.round((new Date(e.d + "T00:00:00") - new Date(todayIso + "T00:00:00")) / 86400000);
+        return diff > 0 && diff <= 3;
+      });
+      if (soonEv) {
+        alarm.style.display = "block";
+        alarm.style.background = "var(--amber)";
+        alarm.textContent = `⚠️ UPCOMING EVENT LOCKOUT: ${soonEv.d} (${soonEv.label.toUpperCase()}) — PLAN TO PAUSE LIVE`;
+      } else {
+        alarm.style.display = "none";
+      }
+    }
+
+    const days = [[1,"MON"],[2,"TUE"],[3,"WED"],[4,"THU"],[5,"FRI"]];
+    document.getElementById("pbDayPills").innerHTML = days.map(([d, lbl]) =>
+      `<button class="pb-btn ${pbSelectedDay === d ? "active" : ""}" onclick="pbSelectedDay=${d};renderPlaybook()">${lbl}</button>`
+    ).join("");
+
+    const dayFull = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][pbSelectedDay];
+    const dayShort = dayFull.slice(0, 3).toLowerCase();
+
+    let list = [];
+    if (BT && BT.strategies && BT.strategies.length) {
+      const sc = getActiveScenario();
+      BT.strategies.forEach((st, idx) => {
+        const ad = String(st.activeDay || "").toLowerCase();
+        if (ad.indexOf(dayShort) !== -1 || ad.indexOf("daily") !== -1 || ad.indexOf("all") !== -1) {
+          const lot = (mode === "BT" && sc) ? sc.lots[idx] : 1;
+          if (mode === "BT" && lot === 0) return;
+          const defM = DEFAULT_PLAYBOOK_META[idx] ? DEFAULT_PLAYBOOK_META[idx].estMrg : 8000;
+          list.push({ name: st.name, index: st.index, window: st.window || "09:20–15:15", strike: st.strike || "", estMrg: defM * Math.max(1, lot), lot });
+        }
+      });
+    } else {
+      list = DEFAULT_PLAYBOOK_META.filter(s => s.day.toLowerCase().indexOf(dayShort) !== -1).map(s => ({ ...s, lot: 1 }));
+    }
+
+    const listEl = document.getElementById("pbStratList");
+    if (!list.length) {
+      listEl.innerHTML = `<div style="font-size:11px;font-family:var(--mono);color:var(--muted);padding:6px 0;">NO SCHEDULED STRATEGIES ON ${dayFull.toUpperCase()} — NO-TRADE DAY</div>`;
+      document.getElementById("pbFooter").innerHTML = `<span>0 ACTIVE ENGINES</span><span>EST PEAK MRG: ₹0</span>`;
+      return;
+    }
+
+    let sumMrg = 0;
+    listEl.innerHTML = list.map(s => {
+      sumMrg += s.estMrg;
+      return `<div class="pb-row">
+        <div>
+          <span class="badge ${s.index === "SENSEX" ? "b-sensex" : "b-nifty"}">${s.index}</span>
+          <b>${s.name}</b>
+          <span class="num" style="font-size:9.5px;color:var(--muted);margin-left:3px;">${s.strike}</span>
+        </div>
+        <div class="num" style="font-size:10px;color:var(--muted);font-weight:700;text-align:right;">
+          ${s.window} · ${s.lot}L
+        </div>
+      </div>`;
+    }).join("");
+    document.getElementById("pbFooter").innerHTML =
+      `<span><b>${list.length} ACTIVE</b> ON ${dayFull.toUpperCase()}</span><span>EST PEAK MRG: <b>₹${inr.format(Math.round(sumMrg))}</b></span>`;
+  }
+
+  /* 3. FIXED INFRA OVERHEAD & TRUE NET ROI */
+  function onInfraCostChange() {
+    infraMonthly = Math.max(0, parseFloat(document.getElementById("infraCostIn").value) || 0);
+    localStorage.setItem(K.INFRA, String(infraMonthly));
+    if (state) renderTrueNetStrip();
+  }
+
+  function renderTrueNetStrip() {
+    const el = document.getElementById("hTrueNetStrip");
+    if (!el || !state) return;
+    if (infraMonthly <= 0) { el.style.display = "none"; return; }
+    const a = state.agg;
+    const months = Math.max(1, a.totalMo || 1);
+    const totInfra = infraMonthly * months;
+    const trueNet = a.net - totInfra;
+    const trueMoRoi = a.capital ? ((trueNet / months) / a.capital) * 100 : 0;
+    const trueAnnRoi = trueMoRoi * 12;
+    el.style.display = "block";
+    el.innerHTML = `INFRA (${months}m × ₹${inr.format(infraMonthly)}): -₹${inr.format(Math.round(totInfra))} · TRUE NET: <span class="${trueNet >= 0 ? "pos" : "neg"}">${fmtRs(trueNet)}</span> · TRUE ROI: ${trueMoRoi.toFixed(1)}%/m (${trueAnnRoi.toFixed(0)}%/yr)`;
+  }
+
+  /* 4. LIVE CAPITAL SCALING LADDER */
+  function renderScalingLadder() {
+    if (!state) return;
+    const a = state.agg;
+    const tiers = [50000, 100000, 200000, 300000, 500000, 1000000];
+    const curCap = a.capital || 50000;
+    let tIdx = 0;
+    for (let i = 0; i < tiers.length - 1; i++) { if (curCap >= tiers[i]) tIdx = i; }
+    const nextCap = tiers[Math.min(tiers.length - 1, tIdx + 1)];
+    const cushionTarget = Math.max(25000, Math.round((nextCap - curCap) * 0.6));
+    const realized = a.net;
+    const pct = Math.max(0, Math.min(100, (realized / cushionTarget) * 100));
+    const rem = Math.max(0, cushionTarget - realized);
+    const deriskDD = Math.round(curCap * 0.20);
+
+    document.getElementById("scTierBadge").textContent = `₹${inr.format(curCap)} → ₹${inr.format(nextCap)} (${pct.toFixed(0)}%)`;
+    const ledCol = realized < -deriskDD ? "r" : (pct >= 100 ? "g" : (pct >= 40 ? "g" : "y"));
+    renderLedStrip("scLedStrip", Math.round((pct / 100) * 16), 16, ledCol);
+    document.getElementById("scCushion").textContent = `Cushion: ${fmtRs(realized)} / ₹${inr.format(cushionTarget)}`;
+    document.getElementById("scUpgrade").textContent = rem === 0 ? "READY TO SCALE UP!" : `Need +₹${inr.format(Math.round(rem))}`;
+    document.getElementById("scDerisk").textContent = `De-Risk DD: -₹${inr.format(deriskDD)}`;
+  }
+
+  /* 5. CE vs PE & INDEX ATTRIBUTION (BT & FT) */
+  function renderAttributionCard() {
+    if (!state) return;
+    const idxStats = { NIFTY: { net: 0, n: 0, w: 0 }, SENSEX: { net: 0, n: 0, w: 0 } };
+    const sideStats = { CE: { net: 0, n: 0, w: 0 }, PE: { net: 0, n: 0, w: 0 } };
+
+    if (mode === "FT" && state.ftEval) {
+      state.ftEval.trades.forEach(t => {
+        const ix = t.instrument === "SENSEX" ? "SENSEX" : "NIFTY";
+        idxStats[ix].net += t.net; idxStats[ix].n++; if (t.net > 0) idxStats[ix].w++;
+        const tp = String(t.type || "").toUpperCase() === "PE" ? "PE" : "CE";
+        sideStats[tp].net += t.net; sideStats[tp].n++; if (t.net > 0) sideStats[tp].w++;
+      });
+    } else if (mode === "BT" && state.btEval && BT) {
+      state.btEval.stratScaled.forEach((st, i) => {
+        const meta = BT.strategies[i] || {};
+        const ix = meta.index === "SENSEX" ? "SENSEX" : "NIFTY";
+        idxStats[ix].net += st.net; idxStats[ix].n += st.days; idxStats[ix].w += st.wins;
+        const strikeTxt = String(meta.strike || "").toUpperCase();
+        const tp = strikeTxt.indexOf("PE") !== -1 ? "PE" : "CE";
+        sideStats[tp].net += st.net; sideStats[tp].n += st.days; sideStats[tp].w += st.wins;
+      });
+    }
+
+    function buildPair(obj, k1, k2, c1, c2) {
+      const s1 = obj[k1], s2 = obj[k2];
+      const absTot = Math.abs(s1.net) + Math.abs(s2.net) || 1;
+      return [[k1, s1, c1], [k2, s2, c2]].map(([k, s, col]) => {
+        const wr = s.n ? Math.round((s.w / s.n) * 100) : 0;
+        const share = Math.round((Math.abs(s.net) / absTot) * 100);
+        return `<div class="audit-item">
+          <div class="audit-lbl">${k} · ${s.n} ${mode==="FT"?"TRD":"DAYS"} (${wr}% WR)</div>
+          <div class="audit-val num ${s.net >= 0 ? "pos" : "neg"}">${fmtRs(s.net)}</div>
+          <div class="attr-bar-bg"><div class="attr-bar-fill" style="width:${share}%;background:${col};"></div></div>
+        </div>`;
+      }).join("");
+    }
+    document.getElementById("attrIndexGrid").innerHTML = buildPair(idxStats, "NIFTY", "SENSEX", "var(--cobalt)", "var(--purple)");
+    document.getElementById("attrSideGrid").innerHTML = buildPair(sideStats, "CE", "PE", "var(--green)", "var(--red)");
+  }
+
+  /* 6. ROLLING 20-DAY EXPECTANCY & REGIME DECAY + INTRADAY MARGIN OVERLAP */
+  function computeV5QuantSeries() {
+    if (!state) return;
+
+    let pts = [];
+    if (mode === "BT" && state.btEval) {
+      pts = state.btEval.dailyRows.filter(r => r.fills > 0).map(r => ({ lbl: r.date.slice(2), val: r.net }));
+    } else if (mode === "FT" && state.ftEval) {
+      pts = state.ftEval.trades.map((t, i) => ({ lbl: t.date.slice(5) + " #" + (i+1), val: t.net }));
+    }
+    const winN = mode === "BT" ? Math.min(20, Math.max(5, Math.floor(pts.length / 2))) : Math.min(10, Math.max(3, Math.floor(pts.length / 2)));
+    const rLabels = [], rExp = [], rWr = [];
+    if (pts.length >= winN && winN >= 2) {
+      for (let i = winN - 1; i < pts.length; i++) {
+        let sum = 0, w = 0;
+        for (let j = i - winN + 1; j <= i; j++) { sum += pts[j].val; if (pts[j].val > 0) w++; }
+        rLabels.push(pts[i].lbl);
+        rExp.push(Math.round(sum / winN));
+        rWr.push(Math.round((w / winN) * 100));
+      }
+    }
+    const lastExp = rExp.length ? rExp[rExp.length - 1] : 0;
+    const negTail = rExp.length >= 3 && rExp[rExp.length - 1] < 0 && rExp[rExp.length - 2] < 0 && rExp[rExp.length - 3] < 0;
+    const rb = document.getElementById("rollBadge");
+    if (!rExp.length) { rb.className = "badge b-off"; rb.textContent = "LOW SAMPLE"; }
+    else if (negTail) { rb.className = "badge b-c"; rb.textContent = "DECAY ALERT"; }
+    else if (lastExp < 0) { rb.className = "badge b-b"; rb.textContent = "NORMAL DD"; }
+    else { rb.className = "badge b-ap"; rb.textContent = "ROBUST"; }
+    document.getElementById("rollingMeta").innerHTML = rExp.length
+      ? `<span>WINDOW: <b>${winN} ${mode==="BT"?"DAYS":"TRADES"}</b></span><span>LATEST EXP: <b class="${lastExp>=0?"pos":"neg"}">${fmtRs(lastExp)}</b></span><span>LATEST WR: <b>${rWr[rWr.length-1]}%</b></span>`
+      : `<span>Need at least 4 ${mode==="BT"?"active days":"trades"} for rolling decay radar.</span>`;
+    v5RollSeries = { labels: rLabels, exp: rExp, wr: rWr };
+
+    const buckets = [];
+    for (let m = 555; m < 915; m += 30) {
+      const hh = String(Math.floor(m / 60)).padStart(2, "0"), mm = String(m % 60).padStart(2, "0");
+      buckets.push({ start: m, end: m + 30, lbl: `${hh}:${mm}`, maxMrg: 0, maxCnt: 0 });
+    }
+
+    if (mode === "FT" && state.ftEval) {
+      state.ftEval.dailyRows.forEach(d => {
+        buckets.forEach(b => {
+          let bMrg = 0, bCnt = 0;
+          d.items.forEach(t => {
+            const s = t.entryMin ?? 570, e = t.exitMin ?? 900;
+            if (s < b.end && e >= b.start) { bMrg += t.margin; bCnt++; }
+          });
+          if (bMrg > b.maxMrg) b.maxMrg = bMrg;
+          if (bCnt > b.maxCnt) b.maxCnt = bCnt;
+        });
+      });
+    } else if (mode === "BT" && BT) {
+      const sc = getActiveScenario();
+      buckets.forEach(b => {
+        let bMrg = 0, bCnt = 0;
+        BT.strategies.forEach((st, idx) => {
+          const lot = sc ? sc.lots[idx] : 1;
+          if (lot <= 0) return;
+          const m = String(st.window || "10:30 - 15:15").match(/(\d{1,2}):(\d{2}).*?(\d{1,2}):(\d{2})/);
+          const sMin = m ? parseInt(m[1],10)*60 + parseInt(m[2],10) : 630;
+          const eMin = m ? parseInt(m[3],10)*60 + parseInt(m[4],10) : 915;
+          if (sMin < b.end && eMin >= b.start) {
+            const defM = DEFAULT_PLAYBOOK_META[idx] ? DEFAULT_PLAYBOOK_META[idx].estMrg : 8000;
+            bMrg += defM * lot; bCnt++;
+          }
+        });
+        b.maxMrg = bMrg; b.maxCnt = bCnt;
+      });
+    }
+
+    const peakB = buckets.reduce((best, cur) => cur.maxMrg > best.maxMrg ? cur : best, buckets[0]);
+    document.getElementById("overlapPeakTag").textContent = peakB && peakB.maxMrg > 0 ? `Peak @ ${peakB.lbl}` : "No Overlap";
+    document.getElementById("overlapMeta").innerHTML = peakB && peakB.maxMrg > 0
+      ? `<span>BOTTLENECK: <b>${peakB.lbl}</b></span><span>MAX CONCURRENT: <b>${peakB.maxCnt} ENGINES</b></span><span>PEAK BLOCK: <b>₹${inr.format(Math.round(peakB.maxMrg))}</b></span>`
+      : `<span>No intraday overlap data in selected range.</span>`;
+    v5OverlapSeries = buckets;
+  }
+
+  function renderV5QuantCharts() {
+    if (activeTab !== "quant" || !state) return;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const tickCol = isDark ? "#8f96a3" : "#666970", gridCol = isDark ? "rgba(255,255,255,0.06)" : "rgba(22,24,28,0.08)";
+    const accHex = "#ea580c", greenHex = isDark ? "#10b981" : "#059669", cobaltHex = isDark ? "#60a5fa" : "#2563eb";
+    const monoFont = { size: 9, family: "ui-monospace, Menlo, monospace" };
+    const yCb = v => "₹" + (Math.abs(v) >= 100000 ? (v / 100000).toFixed(1) + "L" : (Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + "k" : v));
+
+    if (rollingChart) rollingChart.destroy();
+    if (v5RollSeries && v5RollSeries.labels.length) {
+      rollingChart = new Chart(document.getElementById("rollingChart").getContext("2d"), {
+        type: "line",
+        data: {
+          labels: v5RollSeries.labels,
+          datasets: [
+            { label: "Exp ₹", data: v5RollSeries.exp, yAxisID: "y", borderColor: accHex, backgroundColor: "rgba(234,88,12,0.12)", borderWidth: 2, fill: true, pointRadius: 0, tension: 0.25 },
+            { label: "Win %", data: v5RollSeries.wr, yAxisID: "y1", borderColor: cobaltHex, borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0, tension: 0.25 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickCol, maxTicksLimit: 6, font: monoFont }, grid: { display: false } },
+            y: { position: "left", ticks: { color: tickCol, font: monoFont, callback: yCb }, grid: { color: gridCol } },
+            y1: { position: "right", min: 0, max: 100, ticks: { color: cobaltHex, font: monoFont, callback: v => v + "%" }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    if (overlapChart) overlapChart.destroy();
+    if (v5OverlapSeries && v5OverlapSeries.length) {
+      const maxVal = Math.max(...v5OverlapSeries.map(b => b.maxMrg), 1);
+      overlapChart = new Chart(document.getElementById("overlapChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: v5OverlapSeries.map(b => b.lbl),
+          datasets: [{
+            data: v5OverlapSeries.map(b => Math.round(b.maxMrg)),
+            backgroundColor: v5OverlapSeries.map(b => b.maxMrg >= maxVal * 0.85 ? accHex : (b.maxMrg >= maxVal * 0.5 ? cobaltHex : greenHex)),
+            borderRadius: 3
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickCol, font: monoFont }, grid: { display: false } },
+            y: { ticks: { color: tickCol, font: monoFont, callback: yCb }, grid: { color: gridCol } }
+          }
+        }
+      });
+    }
+  }
+
+  /* ================================================================== */
+  /* 7. OPS HUB MODAL (SLOTS, CSV UPLOAD, LEDGER/PDF, BACKUP VAULT)     */
+  /* ================================================================== */
+  function openOpsModal(tab = "slots") {
+    document.getElementById("opsModal").classList.add("open");
+    switchOpsTab(tab);
+  }
+  function switchOpsTab(tab) {
+    ["slots","csv","ledger","backup"].forEach(t => {
+      document.getElementById("op-" + t).classList.toggle("active", t === tab);
+      const bId = "ot" + t.charAt(0).toUpperCase() + t.slice(1);
+      document.getElementById(bId).classList.toggle("active", t === tab);
+    });
+    if (tab === "slots") renderSlotPlanner();
+    if (tab === "ledger") renderLedgerTab();
+  }
+  function triggerCsvPicker() { document.getElementById("csvFileIn").click(); }
+
+  /* 7A. AlgoTest Slot & Expiry Shift Planner */
+  function saveSlotConfig() {
+    slotConfig = {
+      curSlots: Math.max(1, parseInt(document.getElementById("slCurSlots").value, 10) || 4),
+      expDate: document.getElementById("slExpDate").value || "2027-01-10",
+      credPer: Math.max(10, parseInt(document.getElementById("slCredPer").value, 10) || 50),
+      buffer: Math.max(0, parseInt(document.getElementById("slBuffer").value, 10) || 0)
+    };
+    localStorage.setItem(K.SLOTS, JSON.stringify(slotConfig));
+    renderSlotPlanner();
+    renderHolidayStrip();
+  }
+
+  function renderSlotPlanner() {
+    document.getElementById("slCurSlots").value = slotConfig.curSlots;
+    document.getElementById("slExpDate").value = slotConfig.expDate;
+    document.getElementById("slCredPer").value = slotConfig.credPer;
+    document.getElementById("slBuffer").value = String(slotConfig.buffer);
+
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const daysLeft = Math.ceil((new Date(slotConfig.expDate + "T00:00:00") - new Date(todayIso + "T00:00:00")) / 86400000);
+    const dlEl = document.getElementById("slDaysLeft");
+    dlEl.textContent = daysLeft >= 0 ? `${daysLeft}d LEFT` : `EXPIRED ${Math.abs(daysLeft)}d`;
+    dlEl.className = `audit-val num ${daysLeft > 7 ? "pos" : (daysLeft >= 3 ? "amber" : "neg")}`;
+    document.getElementById("slExpLabel").textContent = `Expiry: ${slotConfig.expDate}`;
+
+    const lit = daysLeft <= 0 ? 16 : Math.max(1, Math.min(16, Math.round((daysLeft / 30) * 16)));
+    renderLedStrip("slLedStrip", lit, 16, daysLeft > 7 ? "g" : (daysLeft >= 3 ? "y" : "r"));
+
+    const baseMaxSameDay = 3;
+    const info = getUpcomingHolidayInfo();
+    const shiftExtra = (info && info.daysAway <= 30 && info.isExpiryShift) ? 1 : 0;
+    const recSlots = Math.max(slotConfig.curSlots, baseMaxSameDay + shiftExtra + slotConfig.buffer);
+    const creditsNeed = recSlots * slotConfig.credPer;
+
+    document.getElementById("slRecTotal").textContent = `${recSlots} SLOTS`;
+    document.getElementById("slCreditsReq").textContent = `${creditsNeed} Credits (${slotConfig.credPer}/strat)`;
+
+    const alertBox = document.getElementById("slShiftAlert");
+    if (shiftExtra > 0 && info) {
+      alertBox.style.borderColor = "var(--accent)";
+      alertBox.innerHTML = `⚠️ <b>EXPIRY SHIFT ALERT (${info.d} · ${info.name}):</b> ${info.shiftNote}. Shifted expiry par extra strategies same day overlap ho sakti hain — <b>${baseMaxSameDay} base + ${shiftExtra} shift + ${slotConfig.buffer} buffer = ${recSlots} slots</b> (${creditsNeed} cr) ready rakhein.`;
+    } else {
+      alertBox.style.borderColor = "var(--border)";
+      alertBox.innerHTML = `✅ <b>NORMAL SCHEDULE:</b> Max ${baseMaxSameDay} same-day engines + ${slotConfig.buffer} buffer = <b>${recSlots} slots</b> (${creditsNeed} credits @ ${slotConfig.credPer}/strat). Active ${slotConfig.curSlots} slots ${daysLeft >= 0 ? daysLeft + " din baad renew honge." : "expire ho chuke hain!"}`;
+    }
+
+    const next3 = NSE_HOLIDAYS.filter(h => h.d >= todayIso).slice(0, 3);
+    document.getElementById("slHolidayList").innerHTML = `<b>UPCOMING NSE/BSE HOLIDAYS:</b><br/>` +
+      next3.map(h => {
+        const dObj = new Date(h.d + "T00:00:00");
+        const dw = WEEKDAYS[dObj.getDay()];
+        const sh = dObj.getDay() === 2 ? " [NIFTY EXP→MON]" : (dObj.getDay() === 4 ? " [SENSEX EXP→WED]" : "");
+        return `• ${h.d} (${dw}) — ${h.name}${sh}`;
+      }).join("<br/>");
+  }
+
+  /* 7B. Direct AlgoTest CSV Upload */
+  function parseCsvText(text) {
+    const rows = []; let row = [], cur = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], nxt = text[i + 1];
+      if (inQ) {
+        if (ch === '"' && nxt === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQ = false;
+        else cur += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === ',') { row.push(cur.trim()); cur = ""; }
+        else if (ch === '\n' || ch === '\r') {
+          if (ch === '\r' && nxt === '\n') i++;
+          row.push(cur.trim());
+          if (row.some(c => c !== "")) rows.push(row);
+          row = []; cur = "";
+        } else cur += ch;
+      }
+    }
+    if (cur !== "" || row.length) { row.push(cur.trim()); if (row.some(c => c !== "")) rows.push(row); }
+    return rows;
+  }
+
+  function handleCsvFile(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    document.getElementById("csvFileName").textContent = file.name;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const allRows = parseCsvText(String(reader.result || ""));
+      if (allRows.length < 2) { showToast("CSV me valid trade rows nahi mile"); return; }
+
+      const startIdx = /strategy/i.test(allRows[0][0] || "") ? 1 : 0;
+      const dataRows = allRows.slice(startIdx);
+
+      const existing = new Set();
+      ((FT && FT.trades) || []).forEach(t => {
+        const sym = String(t.symbol || "").trim().toUpperCase();
+        const strat = String(t.strategy || "").trim().toLowerCase();
+        existing.add(`${strat}|${sym}|${t.date}|entry|${t.qty}`);
+        existing.add(`${strat}|${sym}|${t.date}|exit|${t.qty}`);
+      });
+
+      const fresh = []; let dups = 0;
+      dataRows.forEach(r => {
+        if (r.length < 10) return;
+        const padded = r.slice(0, 21);
+        while (padded.length < 21) padded.push("");
+        const strat = String(padded[1] || "").trim().toLowerCase();
+        const sym = String(padded[3] || "").trim().toUpperCase();
+        const qty = String(padded[8] || "").trim();
+        const act = String(padded[9] || "").trim().toLowerCase();
+        const tRaw = String(padded[14] || padded[18] || "").trim();
+        const dm = tRaw.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+        const isoD = dm ? `${dm[3]}-${dm[2].padStart(2,"0")}-${dm[1].padStart(2,"0")}` : tRaw.slice(0, 10);
+        const sig = `${strat}|${sym}|${isoD}|${act}|${qty}`;
+        if (existing.has(sig)) { dups++; return; }
+        existing.add(sig);
+        fresh.push(padded);
+      });
+
+      pendingCsvRows = fresh;
+      document.getElementById("csvPreviewBox").style.display = "block";
+      document.getElementById("csvNewCnt").textContent = fresh.length;
+      document.getElementById("csvDupCnt").textContent = dups;
+      document.getElementById("csvSampleList").innerHTML = fresh.length
+        ? fresh.slice(0, 6).map(r => `• ${r[1]} · ${r[3]} · ${r[9]} @ ₹${r[7]} (Qty ${r[8]})`).join("<br/>") + (fresh.length > 6 ? `<br/>... +${fresh.length - 6} more rows` : "")
+        : "Saare rows pehle se sheet me maujood hain (0 new rows).";
+      document.getElementById("csvPushBtn").disabled = fresh.length === 0;
+    };
+    reader.readAsText(file);
+  }
+
+  async function pushCsvToSheet() {
+    if (!pendingCsvRows.length) { showToast("Push karne ke liye koi naya row nahi hai"); return; }
+    const url = localStorage.getItem(K.FT_URL), pin = localStorage.getItem(K.FT_PIN);
+    if (!url) { showToast("Forward Test Apps Script URL connect karein (⚙️)"); return; }
+    const btn = document.getElementById("csvPushBtn");
+    btn.textContent = "UPLOADING TO SHEET..."; btn.disabled = true;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ pin, action: "importCsvRows", rows: pendingCsvRows })
+      });
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "Upload failed");
+      pendingCsvRows = [];
+      document.getElementById("csvPreviewBox").style.display = "none";
+      document.getElementById("csvFileIn").value = "";
+      document.getElementById("csvFileName").textContent = "TAP TO SELECT ALGOTEST .CSV";
+      closeModal("opsModal");
+      showToast(`UPLOADED ${json.added || 0} ROWS (${json.skipped || 0} DUPS SKIPPED)`);
+      loadAllData(true);
+    } catch (e) {
+      showToast("CSV UPLOAD FAIL: " + e.message);
+    } finally {
+      btn.textContent = "PUSH NEW ROWS TO GOOGLE SHEET"; btn.disabled = false;
+    }
+  }
+
+  /* 7C. Capital & Cashflow Ledger + Clean Monthly PDF Statement */
+  function renderLedgerTab() {
+    document.getElementById("lgDate").value = new Date().toISOString().slice(0, 10);
+    let added = 0, withdrawn = 0, credits = 0;
+    capitalLedger.forEach(e => {
+      if (e.type === "ADD") added += e.amt;
+      else if (e.type === "WITHDRAW") withdrawn += e.amt;
+      else if (e.type === "CREDITS") credits += e.amt;
+    });
+    const exposure = added + credits - withdrawn;
+    document.getElementById("lgAdded").textContent = `₹${inr.format(Math.round(added))}`;
+    document.getElementById("lgWithdrawn").textContent = `₹${inr.format(Math.round(withdrawn))}`;
+    document.getElementById("lgCredits").textContent = `-₹${inr.format(Math.round(credits))}`;
+    document.getElementById("lgExposure").textContent = `₹${inr.format(Math.round(exposure))}`;
+
+    document.getElementById("lgList").innerHTML = capitalLedger.slice().reverse().map((e, rIdx) => {
+      const origIdx = capitalLedger.length - 1 - rIdx;
+      const bCls = e.type === "WITHDRAW" ? "b-ap" : (e.type === "CREDITS" ? "b-c" : "b-nifty");
+      const lbl = e.type === "WITHDRAW" ? "WITHDRAW" : (e.type === "CREDITS" ? "CREDITS" : "CAP ADD");
+      return `<div class="ledger-row">
+        <div>
+          <span class="badge ${bCls}">${lbl}</span>
+          <b class="num">${e.date}</b>
+          <span style="color:var(--muted);font-size:10.5px;">${e.note ? " · " + e.note : ""}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <b class="num ${e.type==="WITHDRAW"?"pos":(e.type==="CREDITS"?"neg":"")}">₹${inr.format(Math.round(e.amt))}</b>
+          <button class="del-x" onclick="deleteLedgerEntry(${origIdx})">✕</button>
+        </div>
+      </div>`;
+    }).join("") || `<div style="text-align:center;color:var(--muted);font-size:11px;padding:10px;font-family:var(--mono);">NO CASHFLOW ENTRIES YET</div>`;
+
+    const pdfSel = document.getElementById("pdfMonthSel");
+    const mList = state ? Array.from(state.agg.monthMap.keys()).sort().reverse() : [];
+    pdfSel.innerHTML = mList.map(m => `<option value="${m}">${fmtMonthLabel(m)}</option>`).join("") || `<option value="">No Active Month</option>`;
+  }
+
+  function addLedgerEntry() {
+    const date = document.getElementById("lgDate").value;
+    const type = document.getElementById("lgType").value;
+    const amt = parseFloat(document.getElementById("lgAmt").value) || 0;
+    const note = (document.getElementById("lgNote").value || "").trim();
+    if (!date || amt <= 0) { showToast("Valid Date aur Amount dalein"); return; }
+    capitalLedger.push({ date, type, amt, note });
+    localStorage.setItem(K.LEDGER, JSON.stringify(capitalLedger));
+    document.getElementById("lgAmt").value = ""; document.getElementById("lgNote").value = "";
+    renderLedgerTab();
+    showToast("CASHFLOW LOGGED");
+  }
+  function deleteLedgerEntry(idx) {
+    capitalLedger.splice(idx, 1);
+    localStorage.setItem(K.LEDGER, JSON.stringify(capitalLedger));
+    renderLedgerTab();
+  }
+
+  function generateMonthlyPdfStatement() {
+    const ym = document.getElementById("pdfMonthSel").value;
+    if (!ym || !state) { showToast("Select a valid month first"); return; }
+    const pfName = getActivePf().name;
+    const modeTitle = mode === "BT" ? `BACKTEST (${selCap} ${selPosture})` : "FORWARD TEST / LIVE";
+
+    let items = [];
+    if (mode === "FT" && state.ftEval) items = state.ftEval.trades.filter(t => t.date.startsWith(ym));
+    else if (state.btEval) state.btEval.dailyRows.filter(r => r.date.startsWith(ym)).forEach(r => r.items.forEach(it => items.push(it)));
+
+    let gross = 0, brok = 0, tax = 0, net = 0;
+    items.forEach(t => { gross += t.gross; brok += t.brok; tax += t.tax; net += t.net; });
+    const moLedger = capitalLedger.filter(e => e.date.startsWith(ym));
+
+    const win = window.open("", "_blank");
+    if (!win) { showToast("Pop-up blocked — Safari Settings me Allow karein"); return; }
+    win.document.write(`<!DOCTYPE html><html><head><title>${pfName} Statement ${ym}</title>
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #16181c; padding: 24px; max-width: 820px; margin: 0 auto; }
+        .hd { display: flex; justify-content: space-between; border-bottom: 2px solid #16181c; padding-bottom: 10px; margin-bottom: 16px; }
+        .mono { font-family: ui-monospace, Menlo, monospace; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+        .box { border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; background: #f9fafb; }
+        .lbl { font-size: 10px; text-transform: uppercase; color: #6b7280; font-weight: 700; }
+        .val { font-size: 17px; font-weight: 800; margin-top: 4px; }
+        .pos { color: #059669; } .neg { color: #dc2626; }
+        table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 18px; }
+        th, td { border-bottom: 1px solid #e5e7eb; padding: 6px 5px; text-align: left; }
+        th { background: #f3f4f6; font-size: 10px; text-transform: uppercase; }
+        .r { text-align: right; }
+        @media print { .no-print { display: none; } body { padding: 0; } }
+      </style></head><body>
+      <div class="hd">
+        <div><h2 style="margin:0;">${pfName} — MONTHLY STATEMENT</h2><div class="mono" style="font-size:12px;color:#6b7280;">${modeTitle} · ${fmtMonthLabel(ym).toUpperCase()}</div></div>
+        <button class="no-print" onclick="window.print()" style="padding:8px 14px;background:#ea580c;color:#fff;border:none;border-radius:7px;font-weight:800;cursor:pointer;">PRINT / SAVE PDF</button>
+      </div>
+      <div class="grid">
+        <div class="box"><div class="lbl">Gross P&amp;L</div><div class="val mono">${fmtRs(gross)}</div></div>
+        <div class="box"><div class="lbl">Brokerage + 2026 Tax</div><div class="val mono neg">-₹${inr.format(Math.round(brok + tax))}</div></div>
+        <div class="box"><div class="lbl">Net P&amp;L</div><div class="val mono ${net>=0?"pos":"neg"}">${fmtRs(net)}</div></div>
+        <div class="box"><div class="lbl">Trades / Fills</div><div class="val mono">${items.length}</div></div>
+      </div>
+      <h4 style="margin:0 0 8px;">ITEMIZED EXECUTIONS</h4>
+      <table><thead><tr><th>Date</th><th>Strategy</th><th>Contract</th><th class="r">Qty/Lot</th><th class="r">Gross</th><th class="r">Cost</th><th class="r">Net P&amp;L</th></tr></thead><tbody>
+      ${items.map(t => `<tr>
+        <td class="mono">${t.date}</td>
+        <td>${t.strategy}</td>
+        <td class="mono">${t.source==="FT" ? t.instrument + " " + t.strike + " " + t.type : t.instrument}</td>
+        <td class="r mono">${t.source==="FT" ? t.qty : t.lot + "L"}</td>
+        <td class="r mono">${fmtRs(t.gross)}</td>
+        <td class="r mono">-₹${Math.round(t.brok + t.tax)}</td>
+        <td class="r mono ${t.net>=0?"pos":"neg"}" style="font-weight:800;">${fmtRs(t.net)}</td>
+      </tr>`).join("") || `<tr><td colspan="7" style="text-align:center;">No trades in ${fmtMonthLabel(ym)}</td></tr>`}
+      </tbody></table>
+      ${moLedger.length ? `<h4 style="margin:0 0 8px;">CASHFLOW LEDGER (${fmtMonthLabel(ym)})</h4><table><thead><tr><th>Date</th><th>Type</th><th>Note</th><th class="r">Amount</th></tr></thead><tbody>` +
+        moLedger.map(e => `<tr><td class="mono">${e.date}</td><td>${e.type}</td><td>${e.note || "—"}</td><td class="r mono">₹${inr.format(Math.round(e.amt))}</td></tr>`).join("") + `</tbody></table>` : ""}
+      <div class="mono" style="font-size:10px;color:#6b7280;margin-top:20px;border-top:1px dashed #d1d5db;padding-top:8px;">GENERATED BY ZENITH-8 PRO HARDWARE QUANT INSTRUMENT V5</div>
+    </body></html>`);
+    win.document.close();
+  }
+
+  /* 7D. 1-Tap Setup Backup & Restore Vault */
+  function copyVaultBackup() {
+    const dump = { v: 5, portfolios, activePfId, theme: localStorage.getItem(K.THEME) || "light", data: {} };
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("z8m_") && !k.endsWith("_cache")) {
+        dump.data[k] = localStorage.getItem(k);
+      }
+    }
+    const encoded = "Z8V5:" + btoa(unescape(encodeURIComponent(JSON.stringify(dump))));
+    document.getElementById("vaultCodeOut").textContent = encoded;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(encoded).then(() => showToast("VAULT CODE COPIED TO CLIPBOARD")).catch(() => showToast("VAULT CODE GENERATED — COPY MANUALLY"));
+    } else showToast("VAULT CODE GENERATED");
+  }
+
+  function restoreVaultBackup() {
+    const raw = (document.getElementById("vaultRestoreIn").value || "").trim();
+    if (!raw.startsWith("Z8V5:")) { showToast("Invalid Vault Code (Z8V5: se start hona chahiye)"); return; }
+    try {
+      const obj = JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));
+      if (!obj || !obj.data) throw new Error("Corrupt vault");
+      Object.keys(obj.data).forEach(k => { localStorage.setItem(k, obj.data[k]); });
+      if (Array.isArray(obj.portfolios)) localStorage.setItem(PF_LIST_KEY, JSON.stringify(obj.portfolios));
+      if (obj.activePfId) localStorage.setItem(PF_ACTIVE_KEY, obj.activePfId);
+      closeModal("opsModal");
+      loadPortfolios(); renderPortfolioSwitcher(); loadV5LocalState(); loadGateManual(); loadFtSubset();
+      showToast("VAULT RESTORED · SYNCING SHEETS");
+      loadAllData(true);
+    } catch (e) {
+      showToast("RESTORE FAILED: " + e.message);
+    }
+  }
+
   // Init
+  loadPortfolios();
+  renderPortfolioSwitcher();
   applyTheme(localStorage.getItem(K.THEME) || "light");
-  if (localStorage.getItem(K.FT_CAP)) document.getElementById("ftCapIn").value = localStorage.getItem(K.FT_CAP);
-  if (localStorage.getItem(K.FT_KILL)) document.getElementById("ftKillIn").value = localStorage.getItem(K.FT_KILL);
+  loadV5LocalState();
   loadGateManual();
   loadFtSubset();
   loadAllData(false);
