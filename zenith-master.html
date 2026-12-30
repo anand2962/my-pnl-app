@@ -9,7 +9,7 @@
   <meta id="themeColorMeta" name="theme-color" content="#eeede8" />
   <link id="appleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favIcon" rel="icon" type="image/png" href="" />
-  <title>ZENITH-8 PRO — Hardware Quant Instrument (v5)</title>
+  <title>ZENITH-8 PRO — Hardware Quant Instrument (v5.1)</title>
   <script>
     // Precision Hardware Z8 Ceramic/Graphite Vector Icon (512x512)
     (function() {
@@ -432,6 +432,30 @@
     .ev-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--key-face); border: 1px solid var(--border); border-radius: 7px; padding: 3px 7px; font-size: 10px; font-family: var(--mono); font-weight: 700; margin: 2px; }
     .ev-chip button { border: none; background: none; color: var(--red); font-weight: 800; cursor: pointer; padding: 0; font-size: 11px; }
 
+        .slot-card {
+      background: var(--card); border: 1.5px solid var(--border); border-left: 4px solid var(--green);
+      border-radius: 16px; padding: 13px 14px; margin-bottom: 11px; box-shadow: var(--chassis-shadow);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .slot-card.st-warn { border-left-color: var(--amber); }
+    .slot-card.st-urgent { border-color: var(--red); border-left-width: 4px; background: var(--card); }
+    .slot-card-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px dashed var(--border);
+    }
+    .slot-card-title { font-size: 11.5px; font-family: var(--mono); font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px; display: flex; align-items: center; gap: 6px; }
+    .slot-edit-btn {
+      font-size: 9.5px; font-family: var(--mono); font-weight: 800; color: var(--accent);
+      background: var(--well); border: 1px solid var(--border); border-radius: 6px;
+      padding: 4px 8px; cursor: pointer; white-space: nowrap;
+    }
+    .slot-edit-btn:active { transform: translateY(1px); }
+    .slot-alert-bar {
+      font-size: 10.5px; font-family: var(--mono); padding: 7px 9px; border-radius: 8px;
+      background: var(--well); border: 1px solid var(--border); margin-top: 8px; line-height: 1.4;
+    }
+    .slot-alert-bar.urgent { background: var(--red-bg); border-color: var(--red); color: var(--red); font-weight: 700; }
+
     /* Modals */
     .modal-bg { position: fixed; inset: 0; background: rgba(19, 21, 25, 0.68); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; padding: 10px; }
     .modal-bg.open { display: flex; }
@@ -483,7 +507,7 @@
         <h2>
           <span class="hw-led"></span>
           <select id="pfSwitcher" class="pf-sel" onchange="onPortfolioSwitch(this.value)" title="Switch Portfolio"></select>
-          <span class="pro-pill">INST·V5</span>
+          <span class="pro-pill">INST·V5.1</span>
         </h2>
         <small id="lastSync">BOOTING...</small>
       </div>
@@ -716,26 +740,6 @@
     <div id="mainContent" style="display:none;">
       <!-- TAB 1: OVERVIEW -->
       <div id="tab-overview" class="tab-pane active">
-        <!-- ACTIVE PLAYBOOK + EVENT-DAY GUARD -->
-        <div id="playbookCard" class="card" style="padding:12px 13px;">
-          <div class="card-title" style="margin-bottom:8px;">
-            <span style="color:var(--text);font-weight:800;font-size:11.5px;text-transform:uppercase;">⚡ Today Playbook &amp; Event Guard</span>
-            <button class="ctrl-toggle-btn" onclick="toggleEventEditor()">EVENTS ⚙</button>
-          </div>
-          <div id="eventAlarmBox" class="event-alarm"></div>
-          <div class="pb-days" id="pbDayPills"></div>
-          <div id="pbStratList"></div>
-          <div id="pbFooter" class="num" style="font-size:10px;color:var(--muted);margin-top:7px;padding-top:6px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
-          <div id="eventEditorBox" style="display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);">
-            <label>Event Lockout Dates (Budget / RBI / FOMC / Election)</label>
-            <div id="evChipList" style="margin-bottom:7px;"></div>
-            <div class="form-2">
-              <input id="evDateIn" type="date" style="margin:0;padding:6px 8px;font-size:11.5px;" />
-              <input id="evLblIn" type="text" placeholder="e.g. Union Budget" style="margin:0;padding:6px 8px;font-size:11.5px;" />
-            </div>
-            <button class="icon-btn primary" style="width:100%;margin-top:6px;font-size:11px;font-family:var(--mono);" onclick="addEventLockout()">+ ADD EVENT LOCKOUT</button>
-          </div>
-        </div>
         <div class="hero">
           <div class="hero-screen">
             <div class="hero-top">
@@ -764,8 +768,15 @@
           <div class="ks-meta num"><span id="ksCurDD">Current DD: ₹0</span><span id="ksMaxDD">Max DD: ₹0</span><span id="ksLimit">Limit: -₹45,000</span></div>
         </div>
 
+        <div class="grid-2">
+          <div class="kpi"><div class="kpi-label">Win Rate & R:R</div><div id="kWinRR" class="kpi-val num">0%</div><div id="kWinSub" class="kpi-sub num">0W / 0L</div></div>
+          <div class="kpi"><div class="kpi-label">Max DD & Ann R/MDD</div><div id="kMdd" class="kpi-val num neg">₹0</div><div id="kRMDD" class="kpi-sub num">R/MDD: 0.00</div></div>
+          <div class="kpi"><div class="kpi-label">Peak Margin % Cap</div><div id="kCapUse" class="kpi-val num">0%</div><div id="kMrgVal" class="kpi-sub num">Peak: ₹0</div></div>
+          <div class="kpi"><div class="kpi-label">Profit Factor / Best</div><div id="kPf" class="kpi-val num">0.00</div><div id="kBW" class="kpi-sub num">Best / Worst</div></div>
+        </div>
+
         <!-- LIVE CAPITAL SCALING LADDER -->
-        <div id="scalingCard" class="ks-card">
+        <div id="scalingCard" class="ks-card" style="display:none;">
           <div class="ks-top">
             <span>🪜 Capital Scaling Ladder</span>
             <span id="scTierBadge" class="num" style="color:var(--accent);">TIER ₹1L → ₹2L</span>
@@ -778,13 +789,6 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="kpi"><div class="kpi-label">Win Rate & R:R</div><div id="kWinRR" class="kpi-val num">0%</div><div id="kWinSub" class="kpi-sub num">0W / 0L</div></div>
-          <div class="kpi"><div class="kpi-label">Max DD & Ann R/MDD</div><div id="kMdd" class="kpi-val num neg">₹0</div><div id="kRMDD" class="kpi-sub num">R/MDD: 0.00</div></div>
-          <div class="kpi"><div class="kpi-label">Peak Margin % Cap</div><div id="kCapUse" class="kpi-val num">0%</div><div id="kMrgVal" class="kpi-sub num">Peak: ₹0</div></div>
-          <div class="kpi"><div class="kpi-label">Profit Factor / Best</div><div id="kPf" class="kpi-val num">0.00</div><div id="kBW" class="kpi-sub num">Best / Worst</div></div>
-        </div>
-
         <div class="card"><div class="card-title">Cumulative Equity Curve <span id="eqSub">Daily Net P&L</span></div><div class="chart-box"><canvas id="eqChart"></canvas></div></div>
         <div class="card"><div class="card-title">Underwater Drawdown <span id="ddMeta">Longest: 0d · Rec: 0d</span></div><div class="chart-box-sm"><canvas id="ddChart"></canvas></div></div>
         <div class="card"><div class="card-title">Year × Month P&L Matrix <span id="ymBadge">0G / 0R</span></div><div class="table-wrap"><table class="ym-table" id="ymTable"></table></div></div>
@@ -792,6 +796,52 @@
 
       <!-- TAB 2: CALENDAR -->
       <div id="tab-calendar" class="tab-pane">
+        <!-- ACTIVE PLAYBOOK + EVENT-DAY GUARD -->
+        <div id="playbookCard" class="card" style="padding:12px 13px;display:none;">
+          <div class="card-title" style="margin-bottom:8px;">
+            <span style="color:var(--text);font-weight:800;font-size:11.5px;text-transform:uppercase;">⚡ Today Playbook &amp; Event Guard</span>
+            <button class="ctrl-toggle-btn" onclick="toggleEventEditor()">EVENTS ⚙</button>
+          </div>
+          <div id="eventAlarmBox" class="event-alarm"></div>
+          <div class="pb-days" id="pbDayPills"></div>
+          <div id="pbStratList"></div>
+          <div id="pbFooter" class="num" style="font-size:10px;color:var(--muted);margin-top:7px;padding-top:6px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
+          <div id="eventEditorBox" style="display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);">
+            <label>Event Lockout Dates (Budget / RBI / FOMC / Election)</label>
+            <div id="evChipList" style="margin-bottom:7px;"></div>
+            <div class="form-2">
+              <input id="evDateIn" type="date" style="margin:0;padding:6px 8px;font-size:11.5px;" />
+              <input id="evLblIn" type="text" placeholder="e.g. Union Budget" style="margin:0;padding:6px 8px;font-size:11.5px;" />
+            </div>
+            <button class="icon-btn primary" style="width:100%;margin-top:6px;font-size:11px;font-family:var(--mono);" onclick="addEventLockout()">+ ADD EVENT LOCKOUT</button>
+          </div>
+        </div>
+
+        <!-- FT-ONLY READ-ONLY ACTIVE FORWARD SLOTS CARD (EDIT VIA 🧰 OPS) -->
+        <div id="ftSlotCard" class="slot-card" style="display:none;">
+          <div class="slot-card-top">
+            <div class="slot-card-title">
+              <span>🎛️ Active Forward Slots</span>
+              <span id="calSlotStatus" class="badge b-ap">HEALTHY</span>
+            </div>
+            <button class="slot-edit-btn" onclick="openOpsModal('slots')">EDIT IN 🧰 OPS ▸</button>
+          </div>
+          <div class="audit-grid">
+            <div class="audit-item">
+              <div class="audit-lbl">Active Slots</div>
+              <div id="calSlotCount" class="audit-val num">4 SLOTS</div>
+              <div id="calSlotMeta" class="kpi-sub num">200 Cr (50/strat) · +1 Buf</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-lbl">Expires In</div>
+              <div id="calSlotDays" class="audit-val num pos">11d LEFT</div>
+              <div id="calSlotExp" class="kpi-sub num">Last Date: 2027-01-10</div>
+            </div>
+          </div>
+          <div id="calSlotLed" class="led-strip"></div>
+          <div id="calSlotNote" class="slot-alert-bar"></div>
+        </div>
+
         <div class="card">
           <div class="card-title">
             Daily P&L Keycap Matrix
@@ -1987,6 +2037,8 @@
   }
 
   function renderCalendar() {
+    renderPlaybook();
+    renderCalSlotCard();
     const a = state.agg, months = Array.from(a.monthMap.keys()).sort(); calMonthsList = months;
     const sel = document.getElementById("calMonthSel"); sel.innerHTML = months.slice().reverse().map(m => `<option value="${m}">${fmtMonthLabel(m)}</option>`).join("") || `<option value="">No Data</option>`;
     if (!months.includes(selectedCalMonth)) { selectedCalMonth = months[months.length - 1] || ""; selectedCalDate = ""; }
@@ -2517,14 +2569,15 @@
     if (!btU && !ftU) { err.textContent = "Kam se kam ek Apps Script URL dalein."; return; }
     err.textContent = ""; btn.textContent = "CONNECTING..."; btn.disabled = true;
     try {
+      const ts = Date.now();
       if (btU) {
-        const j1 = await (await fetch(`${btU}?pin=${encodeURIComponent(btP)}`)).json();
+        const j1 = await (await fetch(`${btU}?pin=${encodeURIComponent(btP)}&_t=${ts}`, { cache: "no-store" })).json();
         if (j1.status !== "ok" || !j1.days) throw new Error("Backtest URL/PIN error");
         BT = j1; localStorage.setItem(K.BT_URL, btU); localStorage.setItem(K.BT_PIN, btP);
         try { localStorage.setItem(K.BT_CACHE, JSON.stringify(j1)); } catch (e) {}
       }
       if (ftU) {
-        const j2 = await (await fetch(`${ftU}?pin=${encodeURIComponent(ftP)}`)).json();
+        const j2 = await (await fetch(`${ftU}?pin=${encodeURIComponent(ftP)}&_t=${ts}`, { cache: "no-store" })).json();
         if (j2.status !== "ok" || !j2.trades) throw new Error("Forward Test URL/PIN error");
         FT = j2; localStorage.setItem(K.FT_URL, ftU); localStorage.setItem(K.FT_PIN, ftP);
         try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j2)); } catch (e) {}
@@ -2553,16 +2606,29 @@
     } else document.getElementById("lastSync").textContent = "SYNCING...";
 
     try {
+      const ts = Date.now();
+      let anyFresh = false;
       const jobs = [];
-      if (btU) jobs.push(fetch(`${btU}?pin=${encodeURIComponent(btP)}`).then(r => r.json()).then(j => {
-        if (j.status === "ok" && j.days) { BT = j; try { localStorage.setItem(K.BT_CACHE, JSON.stringify(j)); } catch (e) {} }
+      if (btU) jobs.push(fetch(`${btU}?pin=${encodeURIComponent(btP)}&_t=${ts}`, { cache: "no-store" }).then(r => r.json()).then(j => {
+        if (j.status === "ok" && j.days) { BT = j; anyFresh = true; try { localStorage.setItem(K.BT_CACHE, JSON.stringify(j)); } catch (e) {} }
       }));
-      if (ftU) jobs.push(fetch(`${ftU}?pin=${encodeURIComponent(ftP)}`).then(r => r.json()).then(j => {
-        if (j.status === "ok" && j.trades) { FT = j; try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j)); } catch (e) {} }
+      if (ftU) jobs.push(fetch(`${ftU}?pin=${encodeURIComponent(ftP)}&_t=${ts}`, { cache: "no-store" }).then(r => r.json()).then(j => {
+        if (j.status === "ok" && j.trades) { FT = j; anyFresh = true; try { localStorage.setItem(K.FT_CACHE, JSON.stringify(j)); } catch (e) {} }
       }));
-      await Promise.all(jobs);
-      const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-      showAppShell(`SYNCED · ${t}`);
+      await Promise.allSettled(jobs);
+      if (anyFresh) {
+        const t = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+        showAppShell(`SYNCED · ${t}`);
+        if (forceFresh && FT && FT.trades) {
+          const lastD = FT.trades.reduce((m, x) => x.date > m ? x.date : m, "");
+          showToast(`SYNCED · ${FT.trades.length} FT TRDS${lastD ? " (LAST " + lastD + ")" : ""}`);
+        }
+      } else if (BT || FT) {
+        document.getElementById("lastSync").textContent = "OFFLINE · CACHED";
+        if (forceFresh) showToast("SYNC FAILED — USING CACHE");
+      } else {
+        document.getElementById("loadingBox").textContent = "LOAD FAIL · TAP ↻ SYNC";
+      }
     } catch (e) {
       if (BT || FT) document.getElementById("lastSync").textContent = "OFFLINE · CACHED";
       else document.getElementById("loadingBox").textContent = "LOAD FAIL · TAP ↻ SYNC";
@@ -2679,7 +2745,7 @@
     } else if (info) {
       strip.className = "holiday-strip is-calm";
       txt.innerHTML = `📅 NEXT HOLIDAY: <b>${info.d.slice(5)} ${info.name}</b> (${info.daysAway}d)${info.isExpiryShift ? " · " + info.shiftNote : ""}`;
-      bdg.className = `badge ${sDays <= 3 ? "b-c" : "b-ap"}`;
+      bdg.className = `badge ${sDays <= 3 ? "b-c" : (sDays <= 7 ? "b-b" : "b-ap")}`;
       bdg.textContent = slotTag;
     } else {
       strip.className = "holiday-strip is-calm";
@@ -2716,6 +2782,9 @@
   }
 
   function renderPlaybook() {
+    const pbCard = document.getElementById("playbookCard");
+    if (pbCard) pbCard.style.display = (mode === "FT") ? "block" : "none";
+    if (mode !== "FT") return;
     const todayIso = new Date().toISOString().slice(0, 10);
     const hitEv = eventLockouts.find(e => e.d === todayIso);
     const alarm = document.getElementById("eventAlarmBox");
@@ -2809,6 +2878,9 @@
 
   /* 4. LIVE CAPITAL SCALING LADDER */
   function renderScalingLadder() {
+    const scCard = document.getElementById("scalingCard");
+    if (scCard) scCard.style.display = (mode === "FT") ? "block" : "none";
+    if (mode !== "FT") return;
     if (!state) return;
     const a = state.agg;
     const tiers = [50000, 100000, 200000, 300000, 500000, 1000000];
@@ -3032,7 +3104,59 @@
     localStorage.setItem(K.SLOTS, JSON.stringify(slotConfig));
     renderSlotPlanner();
     renderHolidayStrip();
+    renderCalSlotCard();
   }
+
+  function renderCalSlotCard() {
+    const card = document.getElementById("ftSlotCard");
+    if (!card) return;
+    if (mode !== "FT") { card.style.display = "none"; return; }
+    card.style.display = "block";
+
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const daysLeft = Math.ceil((new Date(slotConfig.expDate + "T00:00:00") - new Date(todayIso + "T00:00:00")) / 86400000);
+    const isUrgent = daysLeft <= 3; // 3, 2, 1, 0 or expired -> RED
+    const isWarn = !isUrgent && daysLeft <= 7;
+
+    card.className = "slot-card" + (isUrgent ? " st-urgent" : (isWarn ? " st-warn" : ""));
+
+    const stEl = document.getElementById("calSlotStatus");
+    if (daysLeft < 0) { stEl.className = "badge b-c"; stEl.textContent = "EXPIRED"; }
+    else if (isUrgent) { stEl.className = "badge b-c"; stEl.textContent = "URGENT · RENEW"; }
+    else if (isWarn) { stEl.className = "badge b-b"; stEl.textContent = "RENEW SOON"; }
+    else { stEl.className = "badge b-ap"; stEl.textContent = "HEALTHY"; }
+
+    const totCr = slotConfig.curSlots * slotConfig.credPer;
+    document.getElementById("calSlotCount").textContent = `${slotConfig.curSlots} SLOTS`;
+    document.getElementById("calSlotMeta").textContent = `${totCr} Cr (${slotConfig.credPer}/strat) · +${slotConfig.buffer} Buf`;
+
+    const dEl = document.getElementById("calSlotDays");
+    dEl.textContent = daysLeft < 0 ? `EXPIRED ${Math.abs(daysLeft)}d` : (daysLeft === 0 ? "EXPIRES TODAY" : `${daysLeft}d LEFT`);
+    dEl.className = `audit-val num ${isUrgent ? "neg" : (isWarn ? "amber" : "pos")}`;
+    document.getElementById("calSlotExp").textContent = `Last Date: ${slotConfig.expDate}`;
+
+    const lit = daysLeft <= 0 ? 16 : Math.max(1, Math.min(16, Math.round((daysLeft / 30) * 16)));
+    renderLedStrip("calSlotLed", lit, 16, isUrgent ? "r" : (isWarn ? "y" : "g"));
+
+    const baseMaxSameDay = 3;
+    const info = getUpcomingHolidayInfo();
+    const shiftExtra = (info && info.daysAway <= 30 && info.isExpiryShift) ? 1 : 0;
+    const recSlots = Math.max(slotConfig.curSlots, baseMaxSameDay + shiftExtra + slotConfig.buffer);
+    const recCr = recSlots * slotConfig.credPer;
+
+    const noteEl = document.getElementById("calSlotNote");
+    noteEl.className = "slot-alert-bar" + (isUrgent ? " urgent" : "");
+    if (daysLeft < 0) {
+      noteEl.innerHTML = `🚨 <b>SLOTS EXPIRED!</b> Renew <b>${recSlots} slots (${recCr} cr)</b> immediately in AlgoTest taaki forward test pause na ho.`;
+    } else if (isUrgent) {
+      noteEl.innerHTML = `🚨 <b>SIRF ${daysLeft} DIN BACHE HAIN!</b> Next cycle ke liye <b>${recSlots} slots (${recCr} cr)</b> ready rakhein${shiftExtra && info ? " (" + info.name + " shift included)" : ""}.`;
+    } else if (shiftExtra && info) {
+      noteEl.innerHTML = `⚠️ <b>EXPIRY SHIFT (${info.d} · ${info.name}):</b> ${info.shiftNote} — recommended <b>${recSlots} slots (${recCr} cr)</b> incl. +${slotConfig.buffer} buffer.`;
+    } else {
+      noteEl.innerHTML = `✅ Recommended next cycle: <b>${recSlots} slots (${recCr} cr)</b> (${baseMaxSameDay} max same-day + ${slotConfig.buffer} buffer).`;
+    }
+  }
+
 
   function renderSlotPlanner() {
     document.getElementById("slCurSlots").value = slotConfig.curSlots;
